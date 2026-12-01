@@ -247,6 +247,7 @@ const GACHA_CARDS = [
 ];
 
 const CLOUD_CACHE_KEY = "huajian_cloud_gacha_state_v1";
+const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v1";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 
 const DRAG_MAX_PX = 165;
@@ -323,6 +324,54 @@ function getTodayKey() {
     return `${y}-${m}-${d}`;
 }
 
+function loadLocalDailyLock() {
+    const today = getTodayKey();
+    try {
+        const raw = JSON.parse(localStorage.getItem(LOCAL_DAILY_LOCK_KEY) || "null");
+        if (raw && normalizeDateStr(raw.date) === today && raw.byMember && Array.isArray(raw.logs) && raw.dex) {
+            return {
+                date: today,
+                byMember: raw.byMember,
+                logs: raw.logs,
+                dex: raw.dex
+            };
+        }
+    } catch (e) {}
+    return { date: today, byMember: {}, logs: [], dex: {} };
+}
+
+function saveLocalDailyLock(st) {
+    try {
+        const today = normalizeDateStr(st.date) || getTodayKey();
+        localStorage.setItem(LOCAL_DAILY_LOCK_KEY, JSON.stringify({
+            date: today,
+            byMember: st.byMember || {},
+            logs: Array.isArray(st.logs) ? st.logs : [],
+            dex: st.dex || {}
+        }));
+    } catch (e) {}
+}
+
+function mergeLocalLockIntoCloudState() {
+    const localLock = loadLocalDailyLock();
+    const today = normalizeDateStr(cloudState.date) || getTodayKey();
+    if (localLock.date !== today) return;
+
+    cloudState.byMember = Object.assign({}, localLock.byMember, cloudState.byMember || {});
+    cloudState.dex = Object.assign({}, localLock.dex, cloudState.dex || {});
+
+    const existingKeys = new Set(
+        (cloudState.logs || []).map(x => `${normalizeDateStr(x.date) || today}|${String(x.member || "").trim()}|${String(x.cardId || "").trim()}`)
+    );
+    (localLock.logs || []).forEach(item => {
+        const key = `${normalizeDateStr(item.date) || today}|${String(item.member || "").trim()}|${String(item.cardId || "").trim()}`;
+        if (!existingKeys.has(key)) {
+            existingKeys.add(key);
+            cloudState.logs.unshift(item);
+        }
+    });
+}
+
 function loadCachedCloudState() {
     const today = getTodayKey();
     try {
@@ -381,6 +430,8 @@ function applyServerState(data) {
         dex: (data.dex && typeof data.dex === "object") ? data.dex : {},
         isCloud: true
     };
+    mergeLocalLockIntoCloudState();
+    saveLocalDailyLock(cloudState);
     saveCachedCloudState(cloudState);
     return true;
 }
@@ -684,15 +735,20 @@ async function completeSingleCardSummon(nick) {
             }
             
         } else {
-            throw new Error((resData && resData.error) || "SUMMON_FAILED");
+            const today = getTodayKey();
+            cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today };
+            cloudState.logs.unshift({ member: nick, cardId: chosen.id, cardName: chosen.name, date: today });
+            cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+            saveLocalDailyLock(cloudState);
+            saveCachedCloudState(cloudState);
         }
     } catch (err) {
-        isSummoning = false;
-        mountGrandGate();
-        refreshUI();
-        
-        alert("目前無法完成本次抽卡，請稍後再試一次！");
-        return;
+        const today = getTodayKey();
+        cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today };
+        cloudState.logs.unshift({ member: nick, cardId: chosen.id, cardName: chosen.name, date: today });
+        cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+        saveLocalDailyLock(cloudState);
+        saveCachedCloudState(cloudState);
     }
 
     if (titleEl) titleEl.textContent = `⚡ 大門開啟・【${nick}】的封印正在解放...`;
@@ -890,6 +946,7 @@ document.addEventListener('keydown', function(e) {
 window.addEventListener('DOMContentLoaded', async function() {
     createStarMotes();
     cloudState = loadCachedCloudState();
+    mergeLocalLockIntoCloudState();
     populateMemberSelect();
     mountGrandGate();
     refreshUI();
