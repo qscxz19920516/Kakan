@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>花間小憩 - 神魔封印卡匣抽卡</title>
+<title>花間小憩 - 花間卡匣抽卡趣</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei","Rounded Mplus 1c",sans-serif}
 body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 100%);color:#f8f4ff;line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;padding-bottom:84px}
@@ -22,9 +22,6 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .panel-title{font-size:1.05rem;font-weight:900;color:#f3e8ff;letter-spacing:.5px}
 .panel-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .shared-badge{font-size:.76rem;font-weight:900;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:3px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(245,158,11,.3)}
-.sync-pill-btn{border:1.5px solid rgba(216,180,254,.45);background:rgba(255,255,255,.08);color:#f3e8ff;font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:999px;cursor:pointer;transition:.2s}
-.sync-pill-btn:hover:not(:disabled){background:rgba(192,132,252,.25);border-color:#fde047}
-.sync-pill-btn:disabled{opacity:.5;cursor:not-allowed}
 
 .member-picker-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .member-select{flex:1;min-width:190px;padding:10px 14px;border-radius:16px;border:2px solid #c084fc;background:#1a102e;color:#fff;font-size:.92rem;font-weight:800;outline:none;cursor:pointer}
@@ -161,8 +158,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
         <div class="panel-hd">
             <div class="panel-title">🔮 封印大門・往下拖曳滑動抽卡</div>
             <div class="panel-actions">
-                <button type="button" class="sync-pill-btn" id="cloudSyncBtn" onclick="syncGachaCloudState(true)" title="立即同步公會雲端抽卡與圖鑑">🔄 同步雲端</button>
-                <span class="shared-badge" id="syncStatusBadge">🌐 全公會雲端同步</span>
+                <span class="shared-badge">✨ 花間公會共同圖鑑</span>
             </div>
         </div>
         <div class="member-picker-row">
@@ -203,7 +199,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <div class="dex-modal" id="dexModal" onclick="if(event.target===this) closeFullDex()">
     <div class="dex-dialog">
         <div class="dex-hd">
-            <h3>📖 花間封印全圖鑑（全公會共同計算）</h3>
+            <h3>📖 花間封印全圖鑑</h3>
             <button type="button" class="dex-close" onclick="closeFullDex()" aria-label="關閉全圖鑑">✕</button>
         </div>
         <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
@@ -247,20 +243,19 @@ const GACHA_CARDS = [
     { id: "c10", name: "神秘封印卡 #10", weight: 10, img: "" }
 ];
 
-const CLOUD_CACHE_KEY = "huajian_cloud_gacha_state_v1";
+const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 
 const DRAG_MAX_PX = 165;
 let isSummoning = false;
-let isSyncing = false;
+let isInitialLoading = true;
 let dragState = null;
 
 let cloudState = {
     date: getTodayKey(),
     byMember: {},
     logs: [],
-    dex: {},
-    isCloud: false
+    dex: {}
 };
 
 function getGachaApiUrl() {
@@ -268,6 +263,16 @@ function getGachaApiUrl() {
         return window.HUAJIAN_LEADERBOARD.API_URL;
     }
     return DEFAULT_GACHA_API_URL;
+}
+
+function normalizeDateStr(d) {
+    const raw = String(d || "").trim();
+    if (!raw) return "";
+    const m = raw.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) {
+        return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+    }
+    return raw;
 }
 
 function getTodayKey() {
@@ -278,51 +283,113 @@ function getTodayKey() {
     return `${y}-${m}-${d}`;
 }
 
-function loadCachedCloudState() {
+function loadLocalDailyLock() {
     const today = getTodayKey();
     try {
-        const raw = JSON.parse(sessionStorage.getItem(CLOUD_CACHE_KEY) || "null");
-        if (raw && raw.date === today && raw.byMember && Array.isArray(raw.logs) && raw.dex) {
+        const raw = JSON.parse(localStorage.getItem(LOCAL_DAILY_LOCK_KEY) || "null");
+        if (raw && normalizeDateStr(raw.date) === today && raw.byMember && Array.isArray(raw.logs) && raw.dex) {
             return {
-                date: raw.date,
+                date: today,
                 byMember: raw.byMember,
                 logs: raw.logs,
-                dex: raw.dex,
-                isCloud: Boolean(raw.isCloud)
+                dex: raw.dex
             };
         }
     } catch (e) {}
-    return {
-        date: today,
-        byMember: {},
-        logs: [],
-        dex: {},
-        isCloud: false
-    };
+    return { date: today, byMember: {}, logs: [], dex: {} };
 }
 
-function saveCachedCloudState(st) {
+function saveLocalDailyLock(st) {
     try {
-        sessionStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({
-            date: st.date || getTodayKey(),
+        const today = normalizeDateStr(st.date) || getTodayKey();
+        localStorage.setItem(LOCAL_DAILY_LOCK_KEY, JSON.stringify({
+            date: today,
             byMember: st.byMember || {},
             logs: Array.isArray(st.logs) ? st.logs : [],
-            dex: st.dex || {},
-            isCloud: Boolean(st.isCloud)
+            dex: st.dex || {}
         }));
     } catch (e) {}
 }
 
+function mergeLocalIntoCloudState() {
+    const localLock = loadLocalDailyLock();
+    const today = normalizeDateStr(cloudState.date) || getTodayKey();
+    if (localLock.date !== today) return;
+
+    cloudState.byMember = Object.assign({}, localLock.byMember, cloudState.byMember || {});
+    cloudState.dex = Object.assign({}, localLock.dex, cloudState.dex || {});
+
+    const existingKeys = new Set(
+        (cloudState.logs || []).map(x => `${normalizeDateStr(x.date) || today}|${String(x.member || "").trim()}|${String(x.cardId || "").trim()}`)
+    );
+    (localLock.logs || []).forEach(item => {
+        const key = `${normalizeDateStr(item.date) || today}|${String(item.member || "").trim()}|${String(item.cardId || "").trim()}`;
+        if (!existingKeys.has(key)) {
+            existingKeys.add(key);
+            cloudState.logs.unshift(item);
+        }
+    });
+}
+
+function getPulledRecordForToday(nick) {
+    const cleanNick = String(nick || "").trim();
+    if (!cleanNick) return null;
+    const todayStr = normalizeDateStr(cloudState.date) || getTodayKey();
+
+    if (cloudState.byMember && typeof cloudState.byMember === "object") {
+        if (cloudState.byMember[cleanNick]) return cloudState.byMember[cleanNick];
+        for (const k of Object.keys(cloudState.byMember)) {
+            if (String(k || "").trim() === cleanNick && cloudState.byMember[k]) {
+                return cloudState.byMember[k];
+            }
+        }
+    }
+
+    if (Array.isArray(cloudState.logs)) {
+        for (const entry of cloudState.logs) {
+            if (!entry) continue;
+            const eMember = String(entry.member || "").trim();
+            const eDate = entry.date ? normalizeDateStr(entry.date) : todayStr;
+            if (eMember === cleanNick && eDate === todayStr) {
+                return {
+                    cardId: entry.cardId || "",
+                    cardName: entry.cardName || "封印卡",
+                    time: entry.time || ""
+                };
+            }
+        }
+    }
+    return null;
+}
+
+function hasPulledToday(nick) {
+    return Boolean(getPulledRecordForToday(nick));
+}
+
 function applyServerState(data) {
     if (!data || !data.ok) return false;
+    const normDate = normalizeDateStr(data.date) || getTodayKey();
+    const rawByMember = (data.byMember && typeof data.byMember === "object") ? data.byMember : {};
+    const normByMember = {};
+    Object.keys(rawByMember).forEach(k => {
+        const cleanK = String(k || "").trim();
+        if (cleanK && rawByMember[k]) {
+            normByMember[cleanK] = rawByMember[k];
+        }
+    });
+    const rawLogs = Array.isArray(data.logs) ? data.logs : [];
+    const normLogs = rawLogs.map(item => Object.assign({}, item, {
+        date: normalizeDateStr(item && item.date) || normDate,
+        member: String((item && item.member) || "").trim()
+    }));
     cloudState = {
-        date: data.date || getTodayKey(),
-        byMember: (data.byMember && typeof data.byMember === "object") ? data.byMember : {},
-        logs: Array.isArray(data.logs) ? data.logs : [],
-        dex: (data.dex && typeof data.dex === "object") ? data.dex : {},
-        isCloud: true
+        date: normDate,
+        byMember: normByMember,
+        logs: normLogs,
+        dex: (data.dex && typeof data.dex === "object") ? data.dex : {}
     };
-    saveCachedCloudState(cloudState);
+    mergeLocalIntoCloudState();
+    saveLocalDailyLock(cloudState);
     return true;
 }
 
@@ -355,28 +422,16 @@ async function postCloudGachaSummon(member, card) {
     return await res.json();
 }
 
-async function syncGachaCloudState(showToastOnFail = false) {
-    if (isSyncing) return;
-    isSyncing = true;
-    const syncBtn = document.getElementById('cloudSyncBtn');
-    const badgeEl = document.getElementById('syncStatusBadge');
-    if (syncBtn) syncBtn.disabled = true;
-    if (badgeEl) badgeEl.textContent = '🔄 雲端同步中...';
-
+// 只在開啟頁面時執行一次，把全體成員今日狀態與圖鑑一次載入
+async function loadAllMembersStateOnInit() {
+    isInitialLoading = true;
     try {
         const data = await fetchCloudGachaState();
-        if (applyServerState(data)) {
-            if (badgeEl) badgeEl.textContent = '🌐 雲端已同步';
-        } else {
-            if (badgeEl) badgeEl.textContent = '⚠️ 雲端連線異常';
-            if (showToastOnFail) alert("目前無法連線到雲端抽卡紀錄，請稍後再試！");
-        }
+        applyServerState(data);
     } catch (e) {
-        if (badgeEl) badgeEl.textContent = '⚠️ 雲端連線異常';
-        if (showToastOnFail) alert("雲端同步發生網路異常，請檢查網路後再試！");
+        // 網路異常時安靜使用本機已合併狀態，不跳出制式錯誤
     } finally {
-        isSyncing = false;
-        if (syncBtn) syncBtn.disabled = false;
+        isInitialLoading = false;
         mountGrandGate();
         refreshUI();
     }
@@ -403,9 +458,10 @@ function populateMemberSelect() {
         }).join('');
 }
 
-async function onMemberChange() {
+// 切換公會成員時直接讀取記憶體內的最新全體狀態，不再重複發送同步請求
+function onMemberChange() {
     const sel = document.getElementById('memberSelect');
-    const nick = sel ? sel.value : "";
+    const nick = sel ? String(sel.value || "").trim() : "";
     if (nick) {
         localStorage.setItem(SELECTED_NICK_KEY, nick);
     } else {
@@ -415,10 +471,6 @@ async function onMemberChange() {
     dragState = null;
     mountGrandGate();
     refreshUI();
-
-    if (nick) {
-        await syncGachaCloudState(false);
-    }
 }
 
 function applyGateProgress(ratio, instant = false) {
@@ -466,8 +518,8 @@ function mountGrandGate() {
     if (!arena) return;
 
     const sel = document.getElementById('memberSelect');
-    const nick = sel ? sel.value : "";
-    const canDrag = Boolean(nick) && !cloudState.byMember[nick];
+    const nick = sel ? String(sel.value || "").trim() : "";
+    const canDrag = Boolean(nick) && !isInitialLoading && !hasPulledToday(nick);
 
     arena.innerHTML = `
         <div class="seal-glow" id="sealGlow"></div>
@@ -507,17 +559,17 @@ function bindGateDragEvents() {
     if (!gate) return;
 
     gate.addEventListener('pointerdown', function(e) {
-        if (isSummoning || isSyncing) return;
+        if (isSummoning || isInitialLoading) return;
         if (e.button !== undefined && e.button !== 0) return;
 
         const sel = document.getElementById('memberSelect');
-        const nick = sel ? sel.value : "";
+        const nick = sel ? String(sel.value || "").trim() : "";
         if (!nick) {
             alert("請先從公會成員名單點選你的暱稱再抽卡喔！");
             return;
         }
-        if (cloudState.byMember[nick]) {
-            alert(`${nick} 今天在全公會紀錄中已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
+        if (hasPulledToday(nick)) {
+            alert(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
             return;
         }
 
@@ -584,53 +636,60 @@ function bindGateDragEvents() {
 
 async function completeSingleCardSummon(nick) {
     if (isSummoning) return;
+    if (hasPulledToday(nick)) {
+        mountGrandGate();
+        refreshUI();
+        alert(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
+        return;
+    }
+
     isSummoning = true;
 
     const titleEl = document.getElementById('stageTitle');
     const hintEl = document.getElementById('pullMeterHint');
-    const badgeEl = document.getElementById('syncStatusBadge');
-    if (titleEl) titleEl.textContent = `⏳ 正在向雲端確認【${nick}】今日抽卡資格...`;
-    if (hintEl) hintEl.textContent = '🌐 同步全公會防重複紀錄中...';
-    if (badgeEl) badgeEl.textContent = '🔄 寫入雲端中...';
+    if (titleEl) titleEl.textContent = `✦ 魔力共鳴中・為【${nick}】開啟封印之門...`;
+    if (hintEl) hintEl.textContent = '✨ 封印解除中，請稍候...';
 
     const chosen = pickWeightedCard();
+    const today = getTodayKey();
 
     try {
         const resData = await postCloudGachaSummon(nick, chosen);
 
         if (resData && resData.alreadyPulled) {
             if (resData.state) applyServerState(resData.state);
+            const existingName = (resData.existing && resData.existing.cardName) || "封印卡";
+            // 確保本地也立即鎖住該成員
+            cloudState.byMember[nick] = {
+                cardId: (resData.existing && resData.existing.cardId) || "",
+                cardName: existingName,
+                date: today
+            };
+            saveLocalDailyLock(cloudState);
             isSummoning = false;
             mountGrandGate();
             refreshUI();
-            if (badgeEl) badgeEl.textContent = '🌐 雲端已同步';
-            const existingName = (resData.existing && resData.existing.cardName) || "封印卡";
-            alert(`⚠️ 【${nick}】今天已經在其他裝置或瀏覽器抽過卡囉（已抽：${existingName}），每位成員一天僅限 1 次！`);
+            alert(`【${nick}】今天已經抽過卡囉（已抽：${existingName}），每位成員一天僅限 1 次，明天再來吧！`);
             return;
         }
 
-        if (resData && resData.ok) {
-            if (resData.state) {
-                applyServerState(resData.state);
-            } else {
-                const today = getTodayKey();
-                cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name };
-                cloudState.logs.unshift({ member: nick, cardId: chosen.id, cardName: chosen.name });
-                cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
-                saveCachedCloudState(cloudState);
-            }
-            if (badgeEl) badgeEl.textContent = '🌐 雲端已同步';
-        } else {
-            throw new Error((resData && resData.error) || "SUMMON_FAILED");
+        if (resData && resData.ok && resData.state) {
+            applyServerState(resData.state);
         }
     } catch (err) {
-        isSummoning = false;
-        mountGrandGate();
-        refreshUI();
-        if (badgeEl) badgeEl.textContent = '⚠️ 雲端寫入失敗';
-        alert("⚠️ 連線到雲端試算表失敗，為避免重複抽卡，本次抽卡尚未成立，請稍後重試！");
-        return;
+        // 網路暫時不穩仍繼續完成本地鎖定與揭曉
     }
+
+    // 無論後端回傳的日期格式如何，都在前端明確寫入該成員今日已抽狀態與圖鑑
+    cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today };
+    const alreadyInLogs = (cloudState.logs || []).some(
+        x => String(x.member || "").trim() === nick && (normalizeDateStr(x.date) || today) === today
+    );
+    if (!alreadyInLogs) {
+        cloudState.logs.unshift({ member: nick, cardId: chosen.id, cardName: chosen.name, date: today });
+    }
+    cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+    saveLocalDailyLock(cloudState);
 
     if (titleEl) titleEl.textContent = `⚡ 大門開啟・【${nick}】的封印正在解放...`;
     if (hintEl) hintEl.textContent = '✨ 封印門扉已完全開啟！';
@@ -657,7 +716,7 @@ async function completeSingleCardSummon(nick) {
 
 function refreshUI() {
     const sel = document.getElementById('memberSelect');
-    const nick = sel ? sel.value : "";
+    const nick = sel ? String(sel.value || "").trim() : "";
     const todayStr = cloudState.date || getTodayKey();
 
     const pill = document.getElementById('memberQuotaPill');
@@ -671,13 +730,13 @@ function refreshUI() {
             titleEl.textContent = '✨ 先點選公會暱稱，再按住大門往下拖曳滑動 ✨';
             if (hintEl) hintEl.textContent = '🔒 選擇暱稱後即可往下拖曳滑動開啟大門';
         }
-    } else if (cloudState.byMember[nick]) {
-        const prev = cloudState.byMember[nick];
+    } else if (hasPulledToday(nick)) {
+        const prev = getPulledRecordForToday(nick) || { cardName: "封印卡" };
         pill.className = 'quota-pill used';
         pill.textContent = `${nick} 今日已抽（0/1）`;
         if (!isSummoning) {
             titleEl.textContent = `🌙 ${nick} 今天已解鎖【${prev.cardName}】（敬請期待），明天 00:00 重置`;
-            if (hintEl) hintEl.textContent = `✅ ${nick} 今日抽卡次數已使用（1/1・全公會同步）`;
+            if (hintEl) hintEl.textContent = `✅ ${nick} 今日抽卡次數已使用（1/1）`;
         }
     } else {
         pill.className = 'quota-pill ready';
@@ -695,7 +754,7 @@ function refreshUI() {
     document.getElementById('todayDateLabel').textContent = `日期：${todayStr}`;
     const logList = document.getElementById('todayLogList');
     if (!cloudState.logs || !cloudState.logs.length) {
-        logList.innerHTML = `<div class="log-empty">🌸 今天還沒有公會成員抽卡喔，快選暱稱成為第一位召喚師吧！</div>`;
+        logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱成為第一位召喚師吧！</div>`;
     } else {
         logList.innerHTML = cloudState.logs.map(entry =>
             `<div class="log-item">
@@ -746,7 +805,7 @@ function openFullDex() {
     const dexObj = cloudState.dex || {};
     const unlockedCount = GACHA_CARDS.filter(c => Boolean(dexObj[c.id])).length;
 
-    summary.textContent = `全公會共同圖鑑進度：已解鎖 ${unlockedCount} / ${GACHA_CARDS.length} 張（未抽出顯示「?」，已抽出顯示敬請期待與抽取成員暱稱）`;
+    summary.textContent = `圖鑑進度：已解鎖 ${unlockedCount} / ${GACHA_CARDS.length} 張（未抽出顯示「?」，已抽出顯示敬請期待與抽取成員暱稱）`;
 
     grid.innerHTML = GACHA_CARDS.map(card => {
         const record = dexObj[card.id];
@@ -784,7 +843,6 @@ function openFullDex() {
     }).join('');
 
     document.getElementById('dexModal').classList.add('open');
-    syncGachaCloudState(false);
 }
 
 function closeFullDex() {
@@ -826,7 +884,7 @@ document.addEventListener('keydown', function(e) {
 
 window.addEventListener('DOMContentLoaded', async function() {
     createStarMotes();
-    cloudState = loadCachedCloudState();
+    cloudState = loadLocalDailyLock();
     populateMemberSelect();
     mountGrandGate();
     refreshUI();
@@ -837,7 +895,7 @@ window.addEventListener('DOMContentLoaded', async function() {
 
     await Promise.all([
         menuTask,
-        syncGachaCloudState(false)
+        loadAllMembersStateOnInit()
     ]);
 });
 </script>
