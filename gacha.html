@@ -348,26 +348,6 @@ function saveLocalDailyLock(st) {
     } catch (e) {}
 }
 
-function mergeLocalIntoCloudState() {
-    const localLock = loadLocalDailyLock();
-    const today = normalizeDateStr(cloudState.date) || getTodayKey();
-    if (localLock.date !== today) return;
-
-    cloudState.byMember = Object.assign({}, localLock.byMember, cloudState.byMember || {});
-    cloudState.dex = Object.assign({}, localLock.dex, cloudState.dex || {});
-
-    const existingKeys = new Set(
-        (cloudState.logs || []).map(x => `${normalizeDateStr(x.date) || today}|${String(x.member || "").trim()}|${String(x.cardId || "").trim()}`)
-    );
-    (localLock.logs || []).forEach(item => {
-        const key = `${normalizeDateStr(item.date) || today}|${String(item.member || "").trim()}|${String(item.cardId || "").trim()}`;
-        if (!existingKeys.has(key)) {
-            existingKeys.add(key);
-            cloudState.logs.unshift(item);
-        }
-    });
-}
-
 function getPulledRecordForToday(nick) {
     const cleanNick = String(nick || "").trim();
     if (!cleanNick) return null;
@@ -425,7 +405,7 @@ function applyServerState(data) {
         logs: normLogs,
         dex: (data.dex && typeof data.dex === "object") ? data.dex : {}
     };
-    mergeLocalIntoCloudState();
+    // 完全以試算表回傳資料為準，同步覆寫本機快取
     saveLocalDailyLock(cloudState);
     return true;
 }
@@ -984,5 +964,3 @@ window.addEventListener('DOMContentLoaded', async function() {
 </script>
 </body>
 </html>
-
-問問 
