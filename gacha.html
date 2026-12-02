@@ -46,7 +46,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 
 /* 門內滑出的單張卡片背影 */
 .single-card-slot{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:3;width:166px;height:236px;pointer-events:none}
-.single-card-back{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid #fde047;box-shadow:0 14px 30px rgba(0,0,0,.78),0 0 22px rgba(250,204,21,.45);background:#1a102e;transform:translateY(-36px) scale(.88);opacity:.35;will-change:transform,opacity,filter}
+.single-card-back{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid rgba(235,232,248,.78);box-shadow:0 14px 30px rgba(0,0,0,.78),0 0 22px rgba(226,224,245,.38);background:#1a102e;transform:translateY(-36px) scale(.88);opacity:.35;will-change:transform,opacity,filter}
 .single-card-back img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* 左右門扉：各自裁切 卡包封面1.jpg 的左半邊與右半邊，往下拖曳時向左右滑開 */
@@ -84,7 +84,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 @keyframes ringSpinCCW{from{transform:rotate(360deg) scale(1.02)}50%{transform:rotate(180deg) scale(.95)}to{transform:rotate(0deg) scale(1.02)}}
 
 .charge-card-wrap{position:relative;z-index:4;width:168px;height:238px;transform-style:preserve-3d;animation:cardRiseToCenter 1.15s cubic-bezier(.22,1,.36,1) forwards}
-.charge-card-3d{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid #fde047;background:#1a102e;box-shadow:0 16px 36px rgba(0,0,0,.72),0 0 30px rgba(255,143,163,.72),0 0 52px rgba(250,204,21,.42);animation:cardSpin3D 1.1s linear 1.15s infinite;will-change:transform,filter}
+.charge-card-3d{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid rgba(235,232,248,.85);background:#1a102e;box-shadow:0 16px 36px rgba(0,0,0,.72),0 0 28px rgba(255,143,163,.55),0 0 46px rgba(235,232,248,.45);animation:cardSpin3D 1.1s linear 1.15s infinite;will-change:transform,filter}
 .charge-card-3d img{width:100%;height:100%;object-fit:cover;display:block}
 .charge-card-wrap.climax .charge-card-3d{animation:cardClimax .26s ease-in forwards}
 @keyframes cardRiseToCenter{
@@ -116,10 +116,10 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 }
 
 /* 抽卡揭曉卡片（神秘敬請期待卡） */
-.reveal-card{position:relative;z-index:3;width:244px;background:linear-gradient(180deg,#2d184d 0%,#190e2e 100%);border-radius:22px;padding:12px;border:3px solid #facc15;box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 24px rgba(250,204,21,.4);animation:revealPop .48s cubic-bezier(.16,1,.3,1)}
+.reveal-card{position:relative;z-index:3;width:244px;background:linear-gradient(180deg,#2d184d 0%,#190e2e 100%);border-radius:22px;padding:12px;border:3px solid rgba(235,232,248,.78);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 26px rgba(226,224,245,.38);animation:revealPop .48s cubic-bezier(.16,1,.3,1)}
 @keyframes revealPop{0%{opacity:0;transform:scale(.62) translateY(28px)}75%{transform:scale(1.03) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 
-.reveal-img-wrap{position:relative;width:100%;aspect-ratio:3/4;max-height:270px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#351c5c 0%,#120a24 85%);border:1.5px solid rgba(250,204,21,.35);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.reveal-img-wrap{position:relative;width:100%;aspect-ratio:3/4;max-height:270px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#351c5c 0%,#120a24 85%);border:1.5px solid rgba(235,232,248,.38);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .reveal-img{width:100%;height:100%;object-fit:cover;display:block;opacity:.22;filter:blur(2px) saturate(.7)}
 .coming-soon-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;background:radial-gradient(circle,rgba(26,15,48,.55) 0%,rgba(14,8,28,.88) 100%)}
 .coming-soon-rune{font-size:2.4rem;color:#fde047;text-shadow:0 0 18px rgba(250,204,21,.85);margin-bottom:6px;animation:pulseStar 1.8s ease-in-out infinite}
@@ -551,7 +551,7 @@ function applyGateProgress(ratio, instant = false) {
         const brightness = 1 + clamped * 0.45;
         cardEl.style.transform = `translateY(${slideY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
         cardEl.style.opacity = String(0.35 + clamped * 0.65);
-        cardEl.style.filter = `brightness(${brightness}) drop-shadow(0 0 ${Math.round(clamped * 18)}px rgba(250,204,21,.85))`;
+        cardEl.style.filter = `brightness(${brightness}) drop-shadow(0 0 ${Math.round(clamped * 18)}px rgba(235,232,248,.78))`;
     }
     if (glow) {
         glow.classList.toggle('summon-hot', clamped > 0.55);
