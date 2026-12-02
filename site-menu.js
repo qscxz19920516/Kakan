@@ -8,6 +8,7 @@
     const isGuide = page === 'guide.html';
     const isNovel = page === 'novel.html';
     const isBox = page === 'box.html';
+    const isGacha = page === 'gacha.html';
     const isGamePage = page === 'meowmilk.html' || page === 'hitmeow.html' || page === 'game1.html';
     const isMilkGame = isHome && window.location.hash === '#meow-milk';
     const isHitMeowGame = isHome && window.location.hash === '#hit-meow';
@@ -39,7 +40,9 @@
                     ? '📚 公會小說 📚'
                     : isBox
                         ? '<span style="user-select:none">🎁 <span id="secretBrand" onclick="triggerSecretReset()" style="cursor:pointer">驚喜盲盒</span> 🎁</span>'
-                        : '🌸 花間小憩 🌸';
+                        : isGacha
+                            ? '🌸 花間夜櫻抽卡 🌸'
+                            : '🌸 花間小憩 🌸';
 
     mount.innerHTML = `
         <div class="topbar">
@@ -71,6 +74,7 @@
                     <div class="sub-toggle" id="blindboxSubToggle" onclick="toggleSubMenu()"><span>🎁 驚喜盲盒</span><span class="arrow" id="subArrow">&gt;</span></div>
                     <ul class="submenu" id="subMenu"></ul>
                 </li>
+                <li><a href="gacha.html"${isGacha ? ' class="current"' : ''}><span>🌸 花間夜櫻抽卡</span><span class="arrow">&gt;</span></a></li>
                 <li>
                     <div class="sub-toggle" onclick="toggleGuildGames()" aria-expanded="false" aria-controls="gameSubMenu">
                         <span>🎮 公會小遊戲</span><span class="arrow" id="gameSubArrow">&gt;</span>
