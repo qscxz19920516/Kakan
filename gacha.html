@@ -262,7 +262,24 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
 const GATE_COVER_IMG = "卡包封面1.jpg?v=20261201_v3";
-const CARD_BACK_IMG = "角色圖鑑/小卡預設卡.jpg?v=20261201_v3";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261201_v3";
+const CARD_BACK_FALLBACKS = [
+    "抽卡卡背.JPG?v=20261201_v3",
+    "抽卡卡背.png?v=20261201_v3",
+    "角色圖鑑/抽卡卡背.jpg?v=20261201_v3",
+    "角色圖鑑/抽卡卡背.JPG?v=20261201_v3",
+    "角色圖鑑/抽卡卡背.png?v=20261201_v3"
+];
+
+function fallbackCardBack(img) {
+    const idx = Number(img.dataset.fbIdx || 0);
+    if (idx < CARD_BACK_FALLBACKS.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = CARD_BACK_FALLBACKS[idx];
+    } else {
+        img.onerror = null;
+    }
+}
 
 const GUILD_MEMBERS = [
     "壞壞呦", "薇糖", "47", "空弦", "阿燁", "一劍", "星星", "布布", "鯤鯤", "花龍",
@@ -558,16 +575,16 @@ function mountGrandGate() {
             <div class="single-card-slot">
                 <div class="single-card-back" id="singleCardBack">
                     <img src="${CARD_BACK_IMG}" alt="花間卡背"
-                        onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.JPG?v=20261201_v3';">
+                        onerror="fallbackCardBack(this)">
                 </div>
             </div>
             <div class="gate-door left" id="gateDoorLeft">
                 <img src="${GATE_COVER_IMG}" alt="卡包封面1左門"
-                    onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.jpg?v=20261201_v3';">
+                    onerror="fallbackCardBack(this)">
             </div>
             <div class="gate-door right" id="gateDoorRight">
                 <img src="${GATE_COVER_IMG}" alt="卡包封面1右門"
-                    onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.jpg?v=20261201_v3';">
+                    onerror="fallbackCardBack(this)">
             </div>
             <div class="drag-guide" id="dragGuide">
                 <div class="drag-pill">往下拖曳滑動開門</div>
@@ -685,7 +702,7 @@ function mountSummonChargeStage() {
             <div class="charge-card-wrap" id="chargeCardWrap">
                 <div class="charge-card-3d">
                     <img src="${CARD_BACK_IMG}" alt="花間蓄力卡背"
-                        onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.JPG?v=20261201_v3';">
+                        onerror="fallbackCardBack(this)">
                 </div>
             </div>
             <div class="summon-petal-vortex">${petalsHtml}</div>
@@ -856,7 +873,7 @@ function renderCardReveal(card, memberName) {
         ? `<img class="reveal-img" style="opacity:1;filter:none;object-fit:contain;cursor:zoom-in" src="${card.img}?v=20261201_v3" alt="${escapeHtml(card.name)}"
                 onclick="openZoom('${card.img}?v=20261201_v3', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}')"
                 onerror="this.onerror=null;this.src='${CARD_BACK_IMG}';">`
-        : `<img class="reveal-img" src="${CARD_BACK_IMG}" alt="敬請期待">
+        : `<img class="reveal-img" src="${CARD_BACK_IMG}" alt="敬請期待" onerror="fallbackCardBack(this)">
            <div class="coming-soon-overlay">
                <div class="coming-soon-rune">✦</div>
                <div class="coming-soon-badge">敬請期待</div>
