@@ -172,6 +172,10 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .dex-puller-tag{width:100%;margin-top:auto;padding:3px 7px;border-radius:10px;font-size:.72rem;font-weight:800;background:rgba(250,204,21,.18);color:#fde047;border:1px solid rgba(250,204,21,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dex-puller-tag.locked-tag{background:rgba(255,255,255,.05);color:#9ca3af;border-color:transparent}
 
+/* 手機友善非阻塞浮動提示（取代原生 alert，避免行動裝置觸控卡死） */
+.gacha-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);z-index:260;max-width:88vw;padding:10px 18px;border-radius:999px;background:rgba(24,14,44,.94);border:1.5px solid rgba(250,204,21,.75);color:#fef08a;font-size:.86rem;font-weight:900;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.gacha-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 /* 全螢幕放大彈窗 */
 .zoom-modal{display:none;position:fixed;inset:0;background:rgba(8,5,16,.88);z-index:210;align-items:center;justify-content:center;padding:16px}
 .zoom-modal.open{display:flex}
@@ -192,6 +196,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div class="flash-overlay" id="flashOverlay"></div>
+<div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
 <script src="site-menu.js?v=20261202_v1"></script>
 <script src="leaderboard-config.js?v=20261202_v1"></script>
@@ -310,6 +315,22 @@ const DRAG_MAX_PX = 165;
 let isSummoning = false;
 let isInitialLoading = true;
 let dragState = null;
+let toastTimer = null;
+let lastToastAt = 0;
+
+function showToast(msg, duration = 2600) {
+    const now = Date.now();
+    if (now - lastToastAt < 400) return;
+    lastToastAt = now;
+    const el = document.getElementById('gachaToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+    }, duration);
+}
 
 let cloudState = {
     date: getTodayKey(),
@@ -621,11 +642,11 @@ function bindGateDragEvents() {
         const sel = document.getElementById('memberSelect');
         const nick = sel ? String(sel.value || "").trim() : "";
         if (!nick) {
-            alert("請先從公會成員名單點選你的暱稱再抽卡喔！");
+            showToast("請先從公會成員名單點選你的暱稱再抽卡喔！");
             return;
         }
         if (hasPulledToday(nick)) {
-            alert(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
+            showToast(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
             return;
         }
 
@@ -737,7 +758,7 @@ async function completeSingleCardSummon(nick) {
     if (hasPulledToday(nick)) {
         mountGrandGate();
         refreshUI();
-        alert(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
+        showToast(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
         return;
     }
 
@@ -770,7 +791,7 @@ async function completeSingleCardSummon(nick) {
         isSummoning = false;
         mountGrandGate();
         refreshUI();
-        alert(`【${nick}】今天已經抽過卡囉（已抽：${existingName}），每位成員一天僅限 1 次，明天再來吧！`);
+        showToast(`【${nick}】今天已經抽過卡囉（已抽：${existingName}），明天再來吧！`);
         return;
     }
 
@@ -786,7 +807,10 @@ async function completeSingleCardSummon(nick) {
     if (!alreadyInLogs) {
         cloudState.logs.unshift({ member: nick, cardId: chosen.id, cardName: chosen.name, date: today });
     }
-    cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+    // 僅在圖鑑尚未收錄此卡時寫入，保留首位發現該卡片的成員暱稱
+    if (!cloudState.dex[chosen.id]) {
+        cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+    }
     saveLocalDailyLock(cloudState);
 
     // 高潮衝刺：卡片加速發光旋轉 -> 粉金白光閃現 -> 櫻吹雪揭曉卡面
@@ -907,7 +931,7 @@ function openFullDex() {
     const dexObj = cloudState.dex || {};
     const unlockedCount = GACHA_CARDS.filter(c => Boolean(dexObj[c.id])).length;
 
-    summary.textContent = `圖鑑進度：已解鎖 ${unlockedCount} / ${GACHA_CARDS.length} 張（未抽出顯示「?」，已抽出顯示敬請期待與抽取成員暱稱）`;
+    summary.textContent = `圖鑑進度：已解鎖 ${unlockedCount} / ${GACHA_CARDS.length} 張（未抽出顯示「?」，已抽出顯示敬請期待與首位發現成員暱稱）`;
 
     grid.innerHTML = GACHA_CARDS.map(card => {
         const record = dexObj[card.id];
@@ -939,7 +963,7 @@ function openFullDex() {
                     ${thumbHtml}
                 </div>
                 <div class="dex-card-name">${escapeHtml(card.name)}</div>
-                <div class="dex-puller-tag" title="抽取成員：${escapeHtml(pullerNick)}">👤 ${escapeHtml(pullerNick)}</div>
+                <div class="dex-puller-tag" title="首位發現：${escapeHtml(pullerNick)}">👤 ${escapeHtml(pullerNick)}</div>
             </div>
         `;
     }).join('');
