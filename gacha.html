@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>花間小憩 - 卡匣抽卡趣</title>
+<title>花間小憩 - 花間夜櫻抽卡</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei","Rounded Mplus 1c",sans-serif}
 body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 100%);color:#f8f4ff;line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;padding-bottom:84px}
@@ -39,7 +39,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .seal-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,.4) 0%,rgba(56,189,248,.16) 52%,transparent 74%);filter:blur(8px);pointer-events:none;transition:transform .2s ease,background .2s ease}
 .seal-glow.summon-hot{background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(250,204,21,.76) 40%,rgba(244,63,94,.36) 65%,transparent 80%);transform:scale(1.38)}
 
-/* 封印門框與左右推開門扉（拉開前門面使用 卡包封面1.jpg） */
+/* 花間大門框與左右推開門扉（拉開前門面使用 卡包封面1.jpg） */
 .grand-gate{position:relative;z-index:2;width:274px;max-width:86vw;height:372px;border-radius:26px;border:3.5px solid #eab308;background:radial-gradient(circle at 50% 38%,#2a144d 0%,#0f081e 78%);box-shadow:0 18px 40px rgba(0,0,0,.72),0 0 28px rgba(234,179,8,.3),inset 0 0 28px rgba(168,85,247,.32);overflow:hidden;touch-action:none;user-select:none;cursor:grab}
 .grand-gate.dragging{cursor:grabbing;border-color:#fef08a;box-shadow:0 20px 46px rgba(0,0,0,.78),0 0 36px rgba(250,204,21,.55)}
 .grand-gate.disabled{cursor:not-allowed;opacity:.72}
@@ -75,18 +75,24 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 /* 花間夜櫻・星芒蓄力演出舞台（消化雲端回應等待時間） */
 .summon-charge-stage{position:relative;z-index:3;width:274px;max-width:86vw;height:372px;display:flex;align-items:center;justify-content:center;perspective:960px;overflow:visible}
 .magic-ring-outer,.magic-ring-inner{position:absolute;border-radius:50%;pointer-events:none}
-.magic-ring-outer{width:258px;height:258px;border:2.5px dashed rgba(255,179,198,.82);box-shadow:0 0 28px rgba(255,143,163,.45),inset 0 0 24px rgba(250,204,21,.22);animation:ringSpinCW 5.5s linear infinite}
-.magic-ring-inner{width:206px;height:206px;border:2px solid rgba(253,224,71,.78);box-shadow:0 0 22px rgba(250,204,21,.45),inset 0 0 18px rgba(192,132,252,.35);animation:ringSpinCCW 3.8s linear infinite}
+.magic-ring-outer{width:258px;height:258px;border:2.5px dashed rgba(255,179,198,.82);box-shadow:0 0 28px rgba(255,143,163,.45),inset 0 0 24px rgba(250,204,21,.22);opacity:0;animation:ringBloom .52s ease-out .75s forwards, ringSpinCW 5.5s linear .75s infinite}
+.magic-ring-inner{width:206px;height:206px;border:2px solid rgba(253,224,71,.78);box-shadow:0 0 22px rgba(250,204,21,.45),inset 0 0 18px rgba(192,132,252,.35);opacity:0;animation:ringBloom .52s ease-out .88s forwards, ringSpinCCW 3.8s linear .88s infinite}
+@keyframes ringBloom{0%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
 .magic-ring-inner::before{content:"✦";position:absolute;top:-11px;left:50%;transform:translateX(-50%);color:#fde047;font-size:1rem;text-shadow:0 0 10px #fde047}
 .magic-ring-inner::after{content:"🌸";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);font-size:.9rem;filter:drop-shadow(0 0 6px #ff8fa3)}
 @keyframes ringSpinCW{from{transform:rotate(0deg) scale(.96)}50%{transform:rotate(180deg) scale(1.03)}to{transform:rotate(360deg) scale(.96)}}
 @keyframes ringSpinCCW{from{transform:rotate(360deg) scale(1.02)}50%{transform:rotate(180deg) scale(.95)}to{transform:rotate(0deg) scale(1.02)}}
 
-.charge-card-wrap{position:relative;z-index:4;width:168px;height:238px;transform-style:preserve-3d;animation:cardEmerge .38s cubic-bezier(.16,1,.3,1) forwards}
-.charge-card-3d{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid #fde047;background:#1a102e;box-shadow:0 16px 36px rgba(0,0,0,.72),0 0 30px rgba(255,143,163,.72),0 0 52px rgba(250,204,21,.42);animation:cardSpin3D 1.15s linear infinite;will-change:transform,filter}
+.charge-card-wrap{position:relative;z-index:4;width:168px;height:238px;transform-style:preserve-3d;animation:cardRiseToCenter 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.charge-card-3d{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid #fde047;background:#1a102e;box-shadow:0 16px 36px rgba(0,0,0,.72),0 0 30px rgba(255,143,163,.72),0 0 52px rgba(250,204,21,.42);animation:cardSpin3D 1.1s linear 1.15s infinite;will-change:transform,filter}
 .charge-card-3d img{width:100%;height:100%;object-fit:cover;display:block}
 .charge-card-wrap.climax .charge-card-3d{animation:cardClimax .26s ease-in forwards}
-@keyframes cardEmerge{0%{opacity:0;transform:translateY(36px) scale(.76)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cardRiseToCenter{
+    0%{opacity:.95;transform:translateY(195px) scale(.76)}
+    14%{opacity:1;transform:translateY(212px) scale(.73)}
+    82%{opacity:1;transform:translateY(-8px) scale(1.03)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+}
 @keyframes cardSpin3D{0%{transform:rotateY(0deg) translateY(0px);filter:brightness(1.05)}50%{transform:rotateY(180deg) translateY(-10px);filter:brightness(1.38)}100%{transform:rotateY(360deg) translateY(0px);filter:brightness(1.05)}}
 @keyframes cardClimax{0%{transform:rotateY(0deg) scale(1);filter:brightness(1.3)}100%{transform:rotateY(220deg) scale(1.22);filter:brightness(2.4)}}
 
@@ -193,7 +199,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <div class="wrap">
     <div class="top-panel">
         <div class="panel-hd">
-            <div class="panel-title">🔮 封印大門・往下拖曳滑動抽卡</div>
+            <div class="panel-title">🌸 花間抽卡・往下拖曳滑動開門</div>
             <div class="panel-actions">
                 <span class="shared-badge">✨ 花間公會共同圖鑑</span>
             </div>
@@ -207,7 +213,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
     </div>
 
     <div class="gacha-stage">
-        <div class="stage-sub">Kakan・PULL GATE SUMMON</div>
+        <div class="stage-sub">HUAJIAN LOUNGE・SAKURA CARD DRAW</div>
         <div class="stage-title" id="stageTitle">✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨</div>
 
         <div class="seal-arena" id="sealArena"></div>
@@ -216,7 +222,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
             <div class="pull-meter-track">
                 <div class="pull-meter-fill" id="pullMeterFill"></div>
             </div>
-            <div class="pull-meter-hint" id="pullMeterHint">👇 按住上方大門並「往下拖曳滑動到底」即可開啟封印</div>
+            <div class="pull-meter-hint" id="pullMeterHint">👇 按住上方大門並「往下拖曳滑動到底」即可抽出花間小卡</div>
         </div>
     </div>
 
@@ -236,7 +242,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <div class="dex-modal" id="dexModal" onclick="if(event.target===this) closeFullDex()">
     <div class="dex-dialog">
         <div class="dex-hd">
-            <h3>📖 花間封印全圖鑑</h3>
+            <h3>📖 花間小卡全圖鑑</h3>
             <button type="button" class="dex-close" onclick="closeFullDex()" aria-label="關閉全圖鑑">✕</button>
         </div>
         <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
@@ -256,7 +262,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
 const GATE_COVER_IMG = "卡包封面1.jpg?v=20261201_v3";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261201_v3";
+const CARD_BACK_IMG = "角色圖鑑/小卡預設卡.jpg?v=20261201_v3";
 
 const GUILD_MEMBERS = [
     "壞壞呦", "薇糖", "47", "空弦", "阿燁", "一劍", "星星", "布布", "鯤鯤", "花龍",
@@ -268,16 +274,16 @@ const GUILD_MEMBERS = [
 ];
 
 const GACHA_CARDS = [
-    { id: "c01", name: "神秘封印卡 #01", weight: 8,  img: "" },
-    { id: "c02", name: "神秘封印卡 #02", weight: 8,  img: "" },
-    { id: "c03", name: "神秘封印卡 #03", weight: 8,  img: "" },
-    { id: "c04", name: "神秘封印卡 #04", weight: 8,  img: "" },
-    { id: "c05", name: "神秘封印卡 #05", weight: 14, img: "" },
-    { id: "c06", name: "神秘封印卡 #06", weight: 14, img: "" },
-    { id: "c07", name: "神秘封印卡 #07", weight: 14, img: "" },
-    { id: "c08", name: "神秘封印卡 #08", weight: 14, img: "" },
-    { id: "c09", name: "神秘封印卡 #09", weight: 10, img: "" },
-    { id: "c10", name: "神秘封印卡 #10", weight: 10, img: "" }
+    { id: "c01", name: "花間神秘卡 #01", weight: 8,  img: "" },
+    { id: "c02", name: "花間神秘卡 #02", weight: 8,  img: "" },
+    { id: "c03", name: "花間神秘卡 #03", weight: 8,  img: "" },
+    { id: "c04", name: "花間神秘卡 #04", weight: 8,  img: "" },
+    { id: "c05", name: "花間神秘卡 #05", weight: 14, img: "" },
+    { id: "c06", name: "花間神秘卡 #06", weight: 14, img: "" },
+    { id: "c07", name: "花間神秘卡 #07", weight: 14, img: "" },
+    { id: "c08", name: "花間神秘卡 #08", weight: 14, img: "" },
+    { id: "c09", name: "花間神秘卡 #09", weight: 10, img: "" },
+    { id: "c10", name: "花間神秘卡 #10", weight: 10, img: "" }
 ];
 
 const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v2";
@@ -370,7 +376,7 @@ function getPulledRecordForToday(nick) {
             if (eMember === cleanNick && eDate === todayStr) {
                 return {
                     cardId: entry.cardId || "",
-                    cardName: entry.cardName || "封印卡",
+                    cardName: entry.cardName || "花間小卡",
                     time: entry.time || ""
                 };
             }
@@ -515,10 +521,18 @@ function applyGateProgress(ratio, instant = false) {
     }
     if (cardEl) {
         cardEl.style.transition = trans;
-        const slideY = -36 + clamped * 96;
-        const scale = 0.88 + clamped * 0.16;
+        const gateEl = document.getElementById('grandGate');
+        const slotEl = cardEl.parentElement;
+        let maxSlideY = 74;
+        if (gateEl && slotEl) {
+            // 計算卡片底邊精準對齊外門最底部的位移量
+            maxSlideY = Math.max(40, gateEl.clientHeight - slotEl.offsetTop - slotEl.offsetHeight);
+        }
+        const startY = -36;
+        const slideY = startY + clamped * (maxSlideY - startY);
+        const scale = 0.90 + clamped * 0.10;
         const brightness = 1 + clamped * 0.45;
-        cardEl.style.transform = `translateY(${slideY}px) scale(${scale})`;
+        cardEl.style.transform = `translateY(${slideY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
         cardEl.style.opacity = String(0.35 + clamped * 0.65);
         cardEl.style.filter = `brightness(${brightness}) drop-shadow(0 0 ${Math.round(clamped * 18)}px rgba(250,204,21,.85))`;
     }
@@ -540,20 +554,20 @@ function mountGrandGate() {
 
     arena.innerHTML = `
         <div class="seal-glow" id="sealGlow"></div>
-        <div class="grand-gate${canDrag ? '' : ' disabled'}" id="grandGate" title="${canDrag ? '按住並往下拖曳滑動開啟封印大門' : '請先選擇今日尚未抽卡的暱稱'}">
+        <div class="grand-gate${canDrag ? '' : ' disabled'}" id="grandGate" title="${canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇今日尚未抽卡的暱稱'}">
             <div class="single-card-slot">
                 <div class="single-card-back" id="singleCardBack">
-                    <img src="${CARD_BACK_IMG}" alt="封印卡背"
-                        onerror="this.onerror=null;this.src='抽卡卡背.JPG?v=20261201_v3';">
+                    <img src="${CARD_BACK_IMG}" alt="花間卡背"
+                        onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.JPG?v=20261201_v3';">
                 </div>
             </div>
             <div class="gate-door left" id="gateDoorLeft">
                 <img src="${GATE_COVER_IMG}" alt="卡包封面1左門"
-                    onerror="this.onerror=null;this.src='抽卡卡背.jpg?v=20261201_v3';">
+                    onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.jpg?v=20261201_v3';">
             </div>
             <div class="gate-door right" id="gateDoorRight">
                 <img src="${GATE_COVER_IMG}" alt="卡包封面1右門"
-                    onerror="this.onerror=null;this.src='抽卡卡背.jpg?v=20261201_v3';">
+                    onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.jpg?v=20261201_v3';">
             </div>
             <div class="drag-guide" id="dragGuide">
                 <div class="drag-pill">往下拖曳滑動開門</div>
@@ -613,7 +627,7 @@ function bindGateDragEvents() {
 
         const hintEl = document.getElementById('pullMeterHint');
         if (hintEl) {
-            hintEl.textContent = ratio >= 0.82
+            hintEl.textContent = ratio >= 0.98
                 ? '⚡ 大門即將開啟！放開或拉到底立即抽出！'
                 : `⬇️ 下拉滑動進度：${Math.round(ratio * 100)}%`;
         }
@@ -637,13 +651,13 @@ function bindGateDragEvents() {
 
         if (isSummoning) return;
 
-        if (ratio >= 0.82) {
+        if (ratio >= 0.98) {
             applyGateProgress(1, false);
             completeSingleCardSummon(nick);
         } else {
             applyGateProgress(0, false);
             const hintEl = document.getElementById('pullMeterHint');
-            if (hintEl) hintEl.textContent = '👇 還沒拉到底喔！按住大門「往下拖曳滑動到底」即可開啟封印';
+            if (hintEl) hintEl.textContent = '👇 還沒拉到底喔！按住大門「往下拖曳滑動到底」即可抽出卡片';
         }
     }
 
@@ -670,8 +684,8 @@ function mountSummonChargeStage() {
             <div class="magic-ring-inner"></div>
             <div class="charge-card-wrap" id="chargeCardWrap">
                 <div class="charge-card-3d">
-                    <img src="${CARD_BACK_IMG}" alt="封印蓄力卡背"
-                        onerror="this.onerror=null;this.src='抽卡卡背.JPG?v=20261201_v3';">
+                    <img src="${CARD_BACK_IMG}" alt="花間蓄力卡背"
+                        onerror="this.onerror=null;this.src='角色圖鑑/小卡預設卡.JPG?v=20261201_v3';">
                 </div>
             </div>
             <div class="summon-petal-vortex">${petalsHtml}</div>
@@ -706,7 +720,7 @@ async function completeSingleCardSummon(nick) {
 
     const titleEl = document.getElementById('stageTitle');
     const hintEl = document.getElementById('pullMeterHint');
-    if (titleEl) titleEl.textContent = `🌸 花間星櫻匯聚中・喚醒【${nick}】的封印...`;
+    if (titleEl) titleEl.textContent = `🌸 花間夜櫻匯聚中・為【${nick}】抽出今日小卡...`;
     if (hintEl) hintEl.textContent = '✨ 卡片旋舞共鳴中，即將揭曉...';
 
     // 立即切入「花間夜櫻 3D 懸浮旋轉蓄力」演出，與雲端寫入並行執行，自然消化等待時間
@@ -714,14 +728,14 @@ async function completeSingleCardSummon(nick) {
 
     const chosen = pickWeightedCard();
     const today = getTodayKey();
-    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 1350));
+    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
     const apiPromise = postCloudGachaSummon(nick, chosen).catch(() => null);
 
     const [resData] = await Promise.all([apiPromise, minAnimPromise]);
 
     if (resData && resData.alreadyPulled) {
         if (resData.state) applyServerState(resData.state);
-        const existingName = (resData.existing && resData.existing.cardName) || "封印卡";
+        const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
         cloudState.byMember[nick] = {
             cardId: (resData.existing && resData.existing.cardId) || "",
             cardName: existingName,
@@ -753,7 +767,7 @@ async function completeSingleCardSummon(nick) {
     // 高潮衝刺：卡片加速發光旋轉 -> 粉金白光閃現 -> 櫻吹雪揭曉卡面
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) chargeWrap.classList.add('climax');
-    if (titleEl) titleEl.textContent = `✦ 封印解放・【${nick}】的卡片即將顯現！`;
+    if (titleEl) titleEl.textContent = `✦ 花開揭曉・【${nick}】的小卡即將顯現！`;
     if (hintEl) hintEl.textContent = '🌸 櫻光綻放！';
 
     setTimeout(() => {
@@ -793,7 +807,7 @@ function refreshUI() {
             if (hintEl) hintEl.textContent = '🔒 選擇暱稱後即可往下拖曳滑動開啟大門';
         }
     } else if (hasPulledToday(nick)) {
-        const prev = getPulledRecordForToday(nick) || { cardName: "封印卡" };
+        const prev = getPulledRecordForToday(nick) || { cardName: "花間小卡" };
         pill.className = 'quota-pill used';
         pill.textContent = `${nick} 今日已抽（0/1）`;
         if (!isSummoning) {
@@ -816,7 +830,7 @@ function refreshUI() {
     document.getElementById('todayDateLabel').textContent = `日期：${todayStr}`;
     const logList = document.getElementById('todayLogList');
     if (!cloudState.logs || !cloudState.logs.length) {
-        logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱成為第一位召喚師吧！</div>`;
+        logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱來抽今天第一張花間小卡吧！</div>`;
     } else {
         logList.innerHTML = cloudState.logs.map(entry =>
             `<div class="log-item">
@@ -840,13 +854,13 @@ function renderCardReveal(card, memberName) {
     const hasRealImg = Boolean(card.img && card.img.trim());
     const mediaHtml = hasRealImg
         ? `<img class="reveal-img" style="opacity:1;filter:none;object-fit:contain;cursor:zoom-in" src="${card.img}?v=20261201_v3" alt="${escapeHtml(card.name)}"
-                onclick="openZoom('${card.img}?v=20261201_v3', '${escapeHtml(card.name)}・召喚者：${escapeHtml(memberName)}')"
+                onclick="openZoom('${card.img}?v=20261201_v3', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}')"
                 onerror="this.onerror=null;this.src='${CARD_BACK_IMG}';">`
         : `<img class="reveal-img" src="${CARD_BACK_IMG}" alt="敬請期待">
            <div class="coming-soon-overlay">
                <div class="coming-soon-rune">✦</div>
                <div class="coming-soon-badge">敬請期待</div>
-               <div class="coming-soon-sub">卡面繪製封印中<br>即將正式揭曉</div>
+               <div class="coming-soon-sub">卡面精心繪製中<br>即將正式登場</div>
            </div>`;
 
     arena.innerHTML = `
@@ -857,7 +871,7 @@ function renderCardReveal(card, memberName) {
                 ${mediaHtml}
             </div>
             <div class="reveal-name">${escapeHtml(card.name)}</div>
-            <div class="reveal-meta">召喚者：${escapeHtml(memberName)}・敬請期待</div>
+            <div class="reveal-meta">抽取者：${escapeHtml(memberName)}・敬請期待</div>
         </div>
     `;
 }
