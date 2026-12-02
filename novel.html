@@ -376,11 +376,8 @@ function selectBook(bIdx) {
 }
 
 function formatNovelParagraphs(rawText) {
-    const cleaned = rawText.replace(/^﻿/, "").replace(/
-/g, "
-");
-    const lines = cleaned.split("
-");
+    const cleaned = rawText.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    const lines = cleaned.split("\n");
     let html = "";
     for (const line of lines) {
         const trimmed = line.trim();
