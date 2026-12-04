@@ -406,7 +406,62 @@ async function loadGachaCardsFromGitHub() {
 }
 
 const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v2";
+const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v1";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
+
+let cachedClientIp = "";
+let ipFetchPromise = null;
+
+function fetchClientIpOnce() {
+    if (cachedClientIp) return Promise.resolve(cachedClientIp);
+    if (ipFetchPromise) return ipFetchPromise;
+    ipFetchPromise = (async () => {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 2000) : null;
+        try {
+            const res = await fetch("https://api.ipify.org?format=json", controller ? { signal: controller.signal } : undefined);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.ip) {
+                    cachedClientIp = String(data.ip).trim().slice(0, 45);
+                    return cachedClientIp;
+                }
+            }
+        } catch (e) {
+            // 查詢 IP 失敗或逾時時靜默略過，不影響正常抽卡
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+        return "";
+    })();
+    return ipFetchPromise;
+}
+
+function getDevicePullRecordToday() {
+    const today = (cloudState && normalizeDateStr(cloudState.date)) || getTodayKey();
+    try {
+        const raw = JSON.parse(localStorage.getItem(DEVICE_DAILY_LOCK_KEY) || "null");
+        if (raw && normalizeDateStr(raw.date) === today && raw.member) {
+            return raw;
+        }
+    } catch (e) {}
+    return null;
+}
+
+function hasDevicePulledToday() {
+    return Boolean(getDevicePullRecordToday());
+}
+
+function saveDevicePullRecordToday(member, cardName) {
+    const today = (cloudState && normalizeDateStr(cloudState.date)) || getTodayKey();
+    try {
+        localStorage.setItem(DEVICE_DAILY_LOCK_KEY, JSON.stringify({
+            date: today,
+            member: String(member || "").trim(),
+            cardName: String(cardName || "花間小卡").trim()
+        }));
+    } catch (e) {}
+}
 
 const DRAG_MAX_PX = 165;
 let isSummoning = false;
@@ -578,6 +633,13 @@ async function postCloudGachaSummon(member, card) {
     if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
         return { ok: false, error: "NO_API_URL" };
     }
+    let clientIp = cachedClientIp;
+    if (!clientIp) {
+        clientIp = await Promise.race([
+            fetchClientIpOnce(),
+            new Promise(resolve => setTimeout(() => resolve(""), 1200))
+        ]);
+    }
     const res = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -586,7 +648,8 @@ async function postCloudGachaSummon(member, card) {
             type: "gacha_summon",
             member: member,
             cardId: card.id,
-            cardName: card.name
+            cardName: card.name,
+            ip: clientIp || ""
         })
     });
     return await res.json();
@@ -700,7 +763,8 @@ function mountGrandGate() {
     const sel = document.getElementById('memberSelect');
     const nick = sel ? String(sel.value || "").trim() : "";
     const completed = isFullDexCompleted();
-    const canDrag = !completed && Boolean(nick) && !hasPulledToday(nick);
+    const deviceLocked = hasDevicePulledToday();
+    const canDrag = !completed && !deviceLocked && Boolean(nick) && !hasPulledToday(nick);
     const gateTitle = completed
         ? '全圖鑑已集滿，敬請期待新卡登場'
         : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇今日尚未抽卡的暱稱');
@@ -762,6 +826,11 @@ function bindGateDragEvents() {
         }
         if (hasPulledToday(nick)) {
             showToast(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
+            return;
+        }
+        const devRec = getDevicePullRecordToday();
+        if (devRec) {
+            showToast(`此裝置今天已由【${devRec.member}】抽過卡囉！每台裝置每日限抽一次，明天 00:00 再來吧～`);
             return;
         }
 
@@ -882,6 +951,13 @@ async function completeSingleCardSummon(nick) {
         showToast(`${nick} 今天已經抽過卡囉！每位成員一天僅限一次，明天 00:00 再來吧～`);
         return;
     }
+    const devRec = getDevicePullRecordToday();
+    if (devRec) {
+        mountGrandGate();
+        refreshUI();
+        showToast(`此裝置今天已由【${devRec.member}】抽過卡囉！每台裝置每日限抽一次～`);
+        return;
+    }
 
     isSummoning = true;
 
@@ -944,6 +1020,7 @@ async function completeSingleCardSummon(nick) {
         cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
     }
     saveLocalDailyLock(cloudState);
+    saveDevicePullRecordToday(nick, chosen.name);
 
     // 高潮衝刺：卡片加速發光旋轉 -> 粉金白光閃現 -> 櫻吹雪揭曉卡面
     const chargeWrap = document.getElementById('chargeCardWrap');
@@ -1001,6 +1078,14 @@ function refreshUI() {
         if (!isSummoning) {
             titleEl.textContent = `🌙 ${nick} 今天已抽中【${prev.cardName}】，明天 00:00 重置`;
             if (hintEl) hintEl.textContent = `✅ ${nick} 今日抽卡次數已使用（1/1）`;
+        }
+    } else if (hasDevicePulledToday()) {
+        const devRec = getDevicePullRecordToday();
+        pill.className = 'quota-pill used';
+        pill.textContent = '此裝置今日已抽（0/1）';
+        if (!isSummoning) {
+            titleEl.textContent = `🔒 此裝置今天已由【${devRec.member}】抽過卡，明天 00:00 重置`;
+            if (hintEl) hintEl.textContent = `✅ 每台裝置每日限抽一次（今日已抽成員：${devRec.member}）`;
         }
     } else {
         pill.className = 'quota-pill ready';
@@ -1174,6 +1259,7 @@ document.addEventListener('keydown', function(e) {
 
 window.addEventListener('DOMContentLoaded', async function() {
     createStarMotes();
+    fetchClientIpOnce();
     cloudState = loadLocalDailyLock();
     populateMemberSelect();
     mountGrandGate();
