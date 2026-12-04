@@ -25,12 +25,12 @@ body{background:linear-gradient(180deg,#fff6f5 0%,#fff9f8 50%,#fdf2f4 100%);colo
 .portal:hover{transform:translateY(-4px);background:#fff;border-style:solid;box-shadow:0 8px 20px rgba(235,168,178,.22)}
 .portal-guide{background:linear-gradient(135deg,#fff8f9 0%,#f5f3ff 100%);border-color:#d8b4fe}
 .portal-guide:hover{border-color:#9333ea;box-shadow:0 8px 20px rgba(147,51,234,.18)}
-.portal-novel{background:linear-gradient(135deg,#fff8f9 0%,#f0f9ff 100%);border-color:#bae6fd}
-.portal-novel:hover{border-color:#0284c7;box-shadow:0 8px 20px rgba(2,132,199,.18)}
+.portal-gacha{background:linear-gradient(135deg,#fff5f8 0%,#f3e8ff 100%);border-color:#f0abfc}
+.portal-gacha:hover{border-color:#c026d3;box-shadow:0 8px 20px rgba(192,38,211,.2)}
 .portal-icon{font-size:2.6rem;display:block;margin-bottom:8px}
 .portal-title{font-size:1.15rem;font-weight:800;color:#c76272;margin-bottom:4px}
 .portal-guide .portal-title{color:#7e22ce}
-.portal-novel .portal-title{color:#0369a1}
+.portal-gacha .portal-title{color:#a21caf}
 .portal-desc{font-size:.84rem;color:#947479;line-height:1.45}
 
 .story-card{background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-radius:28px;padding:18px;box-shadow:0 8px 25px rgba(226,158,168,.16);border:2px solid #f9dfe3;text-align:center}
@@ -239,7 +239,7 @@ body.game-mode-active .topbar-omikuji-btn{display:none}
 </style>
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <script>
-const SITE_VERSION = "20261202_v1";
+const SITE_VERSION = "20261204_v2";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_site_ver_checked";
@@ -264,14 +264,14 @@ const SITE_VERSION = "20261202_v1";
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261202_v1"></script>
-<script src="leaderboard-config.js?v=20261202_v1"></script>
+<script src="site-menu.js?v=20261204_v2"></script>
+<script src="leaderboard-config.js?v=20261204_v2"></script>
 
 <div class="wrap" id="mainWrap">
     <div class="home-view" id="homeView">
     <div class="hero">
         <h1>✨ 歡迎來到花間小憩 ✨</h1>
-        <p>點擊左上角選單或下方卡片，探索成員專屬小卡、驚喜盲盒、公會小說與遊戲攻略！</p>
+        <p>點擊左上角選單或下方卡片，探索成員專屬小卡、驚喜盲盒、花間夜櫻抽卡與遊戲攻略！</p>
         <div class="cards">
             <a href="card.html" class="portal">
                 <span class="portal-icon">🎴</span>
@@ -288,10 +288,10 @@ const SITE_VERSION = "20261202_v1";
                 <div class="portal-title">遊戲攻略區</div>
                 <div class="portal-desc">《杖劍傳說》裝備詞條、S6 副本門檻與九轉技能查詢表</div>
             </a>
-            <a href="novel.html" class="portal portal-novel">
-                <span class="portal-icon">📚</span>
-                <div class="portal-title">公會小說區</div>
-                <div class="portal-desc">收錄花間成員連載故事與短篇創作，支援分章與護眼閱讀</div>
+            <a href="gacha.html" class="portal portal-gacha">
+                <span class="portal-icon">🌸</span>
+                <div class="portal-title">花間夜櫻抽卡</div>
+                <div class="portal-desc">每日拉開夜櫻大門抽出專屬卡片，攜手解鎖公會共同圖鑑</div>
             </a>
         </div>
         <div class="lb-portal-banner" onclick="openGlobalLeaderboardModal('MeowMilk')" role="button" tabindex="0">
@@ -364,7 +364,7 @@ const SITE_VERSION = "20261202_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261202_v1"></script>
+<script src="menu-sync.js?v=20261204_v2"></script>
 <script>
 let currentGlobalLbGame = 'MeowMilk';
 
