@@ -2,7 +2,7 @@
 (function(){
     const GITHUB_OWNER = "qscxz19920516";
     const GITHUB_REPO = "Kakan";
-    const SITE_VER = "20261204_v2";
+    const SITE_VER = "20261205_v1";
     const TREE_CACHE_KEY = "huajian_kakan_raw_tree_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const CACHE_KEY = "huajian_kakan_series_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const EXCLUDED_FOLDERS = new Set([".github", "assets", "css", "js", "images", "img", "fonts", "職業", "職業介紹", "小卡", "小卡圖鑑", "角色圖鑑", "腳色圖鑑", "card", "cards", "御神籤", "遊戲攻略", "小說", "花間夜櫻抽卡"]);
@@ -181,13 +181,21 @@
         return buildConfigFromMap(map);
     }
 
+    const TREE_FALLBACK_KEY = "huajian_kakan_tree_fallback_" + GITHUB_OWNER + "_" + GITHUB_REPO;
+    const TREE_TTL_MS = 90 * 1000; // 90 秒自動過期，避免手機 Safari 長時間停留舊分頁卡住舊檔名
+
     async function fetchRepoTree(bypassCache = false) {
         if (!bypassCache) {
             try {
                 const cached = sessionStorage.getItem(TREE_CACHE_KEY);
                 if (cached) {
                     const parsed = JSON.parse(cached);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    // 支援新版 { ts, tree } 格式並檢查是否超過 90 秒
+                    if (parsed && typeof parsed === "object" && Array.isArray(parsed.tree) && parsed.tree.length > 0) {
+                        if (Date.now() - (parsed.ts || 0) < TREE_TTL_MS) {
+                            return parsed.tree;
+                        }
+                    }
                 }
             } catch (e) {}
         }
@@ -199,7 +207,7 @@
         inflightTreePromise = (async () => {
             const branches = ["main", "master"];
             try {
-                const repoRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`);
+                const repoRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`, { cache: "no-store" });
                 if (repoRes.ok) {
                     const repoInfo = await repoRes.json();
                     if (repoInfo && repoInfo.default_branch && !branches.includes(repoInfo.default_branch)) {
@@ -210,15 +218,24 @@
 
             for (const br of branches) {
                 try {
-                    const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${encodeURIComponent(br)}?recursive=1`);
+                    const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${encodeURIComponent(br)}?recursive=1`, { cache: "no-store" });
                     if (!res.ok) continue;
                     const data = await res.json();
                     if (Array.isArray(data.tree) && data.tree.length > 0) {
-                        try { sessionStorage.setItem(TREE_CACHE_KEY, JSON.stringify(data.tree)); } catch (e) {}
+                        try {
+                            sessionStorage.setItem(TREE_CACHE_KEY, JSON.stringify({ ts: Date.now(), tree: data.tree }));
+                            localStorage.setItem(TREE_FALLBACK_KEY, JSON.stringify(data.tree));
+                        } catch (e) {}
                         return data.tree;
                     }
                 } catch (e) {}
             }
+
+            // 若 GitHub API 暫時達上限或網路不穩，退回最近一次成功抓到的真實檔案清單
+            try {
+                const fb = JSON.parse(localStorage.getItem(TREE_FALLBACK_KEY) || "null");
+                if (Array.isArray(fb) && fb.length > 0) return fb;
+            } catch (e) {}
             return null;
         })();
 

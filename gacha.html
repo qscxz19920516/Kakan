@@ -213,14 +213,36 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 </style>
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
+<script>
+const SITE_VERSION = "20261205_v1";
+(function(){
+    const url = new URL(window.location.href);
+    const verKey = "huajian_gacha_ver_checked";
+    const lastVer = sessionStorage.getItem(verKey);
+
+    if (url.searchParams.get("v") !== SITE_VERSION && lastVer !== SITE_VERSION) {
+        sessionStorage.setItem(verKey, SITE_VERSION);
+        url.searchParams.set("v", SITE_VERSION);
+        window.location.replace(url.toString());
+        return;
+    }
+
+    if (url.searchParams.has("v")) {
+        sessionStorage.setItem(verKey, SITE_VERSION);
+        url.searchParams.delete("v");
+        const cleanUrl = url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash;
+        window.history.replaceState(null, "", cleanUrl);
+    }
+})();
+</script>
 </head>
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261204_v2"></script>
-<script src="leaderboard-config.js?v=20261204_v2"></script>
+<script src="site-menu.js?v=20261205_v1"></script>
+<script src="leaderboard-config.js?v=20261205_v1"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -284,17 +306,18 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261204_v2"></script>
+<script src="menu-sync.js?v=20261205_v1"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261204_v2";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261204_v2";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261205_v1";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261205_v1";
 const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.JPG?v=20261204_v2",
-    "抽卡卡背.png?v=20261204_v2",
-    "角色圖鑑/抽卡卡背.jpg?v=20261204_v2",
-    "角色圖鑑/抽卡卡背.JPG?v=20261204_v2",
-    "角色圖鑑/抽卡卡背.png?v=20261204_v2"
+    "抽卡卡背.jpg?v=20261205_v1",
+    "抽卡卡背.JPG?v=20261205_v1",
+    "抽卡卡背.png?v=20261205_v1",
+    "角色圖鑑/抽卡卡背.jpg?v=20261205_v1",
+    "角色圖鑑/抽卡卡背.JPG?v=20261205_v1",
+    "角色圖鑑/抽卡卡背.png?v=20261205_v1"
 ];
 
 function fallbackCardBack(img) {
@@ -307,17 +330,28 @@ function fallbackCardBack(img) {
     }
 }
 
+function handleCardImgError(img) {
+    const rawPath = img.dataset.rawPath || "";
+    const step = Number(img.dataset.rawStep || 0);
+    if (rawPath && step === 0) {
+        img.dataset.rawStep = "1";
+        img.src = `https://raw.githubusercontent.com/qscxz19920516/Kakan/main/${encodeRepoPath(rawPath)}`;
+        return;
+    }
+    fallbackCardBack(img);
+}
+
 const GUILD_MEMBERS = [
     "壞壞呦", "薇糖", "47", "空弦", "阿燁", "一劍", "星星", "布布", "鯤鯤", "花龍",
     "蕭蕭", "牙牙", "小杯", "小雨", "阿瀾", "MO", "雷雷", "笙笙", "咕咕", "毒乃",
     "狼", "EE", "夜夜", "乖乖呦", "夜影", "閃閃", "鼠鼠", "貝貝", "Yang", "露璐",
     "金冬狗", "茶茶", "百百", "米米", "百變", "夜悾", "貓龍", "星隕", "回皿回", "恩匹西",
     "牛肉包", "鴿子", "哩麥悶", "村村", "霜霜", "秋月", "兔兔呦", "糖糖", "鬼見愁", "睡喵",
-    "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM", "喵來","阿龍","歐森"
+    "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM", "喵來"
 ];
 
 const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261204_v2";
+const GACHA_CARD_VER = "20261205_v1";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -392,15 +426,28 @@ function parseGachaCardsFromTree(tree) {
     return list;
 }
 
-async function loadGachaCardsFromGitHub() {
+const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v1";
+let lastCardsSyncAt = 0;
+
+async function loadGachaCardsFromGitHub(bypassCache = false) {
     try {
         if (window.HuajianMenu && typeof window.HuajianMenu.fetchRepoTree === "function") {
-            const tree = await window.HuajianMenu.fetchRepoTree(false);
+            const tree = await window.HuajianMenu.fetchRepoTree(bypassCache);
             const scanned = parseGachaCardsFromTree(tree);
             if (scanned.length > 0) {
                 GACHA_CARDS = scanned;
+                lastCardsSyncAt = Date.now();
+                try { localStorage.setItem(GACHA_CARDS_FALLBACK_KEY, JSON.stringify(scanned)); } catch (e) {}
                 return;
             }
+        }
+    } catch (e) {}
+
+    // 若遠端暫時無法連線，優先使用上次成功掃描到的真實卡片清單，不退回假卡
+    try {
+        const cachedCards = JSON.parse(localStorage.getItem(GACHA_CARDS_FALLBACK_KEY) || "null");
+        if (Array.isArray(cachedCards) && cachedCards.length > 0) {
+            GACHA_CARDS = cachedCards;
         }
     } catch (e) {}
 }
@@ -549,6 +596,7 @@ function saveDevicePullRecordToday(member, cardName) {
 
 const DRAG_MAX_PX = 165;
 let isSummoning = false;
+let justRevealed = false;
 let isInitialLoading = true;
 let dragState = null;
 let toastTimer = null;
@@ -834,6 +882,7 @@ function onMemberChange() {
         localStorage.removeItem(SELECTED_NICK_KEY);
     }
     isSummoning = false;
+    justRevealed = false;
     dragState = null;
     mountGrandGate();
     refreshUI();
@@ -1102,6 +1151,10 @@ async function completeSingleCardSummon(nick) {
     // 立即切入「花間夜櫻 3D 懸浮旋轉蓄力」演出，與雲端寫入並行執行，自然消化等待時間
     mountSummonChargeStage();
 
+    if (Date.now() - lastCardsSyncAt > 90000) {
+        await loadGachaCardsFromGitHub(false);
+    }
+
     const chosen = pickWeightedCard();
     const today = getTodayKey();
     // 趁 3D 旋轉蓄力期間預先載入抽中卡片，揭曉瞬間就能直接取得正確橫直比例不閃跳
@@ -1185,9 +1238,10 @@ async function completeSingleCardSummon(nick) {
             if (meterWrap) meterWrap.style.display = 'none';
 
             renderCardReveal(chosen, nick, preloadedOrientation);
-            if (titleEl) titleEl.textContent = `🎉 【${nick}】抽中了【${chosen.name}】！`;
             isSummoning = false;
+            justRevealed = true;
             refreshUI();
+            if (titleEl) titleEl.textContent = `🎉 【${nick}】抽中了【${chosen.name}】！`;
 
             if (flash) {
                 setTimeout(() => flash.classList.remove('active'), 260);
@@ -1209,14 +1263,14 @@ function refreshUI() {
     if (isFullDexCompleted()) {
         pill.className = 'quota-pill completed';
         pill.textContent = '✨ 全圖鑑已集滿（敬請期待）';
-        if (!isSummoning) {
+        if (!isSummoning && !justRevealed) {
             titleEl.textContent = '🌸 恭喜花間公會全圖鑑已集滿！敬請期待新卡登場 🌸';
             if (hintEl) hintEl.textContent = '✨ 目前圖鑑已全數解鎖，大門暫時鎖定（不消耗次數），敬請期待下一批新卡！';
         }
     } else if (!nick) {
         pill.className = 'quota-pill';
         pill.textContent = `請先選擇暱稱｜${slotInfo.slotLabel}`;
-        if (!isSummoning) {
+        if (!isSummoning && !justRevealed) {
             titleEl.textContent = '✨ 先點選公會暱稱，再按住大門往下拖曳滑動 ✨';
             if (hintEl) hintEl.textContent = '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）';
         }
@@ -1224,7 +1278,7 @@ function refreshUI() {
         const prev = getPulledRecordForToday(nick) || { cardName: "花間小卡" };
         pill.className = 'quota-pill used';
         pill.textContent = `${nick} 本時段已抽（0/1）`;
-        if (!isSummoning) {
+        if (!isSummoning && !justRevealed) {
             titleEl.textContent = `🌙 ${nick} 本時段已抽中【${prev.cardName}】，${slotInfo.nextResetLabel} 重置`;
             if (hintEl) hintEl.textContent = `✅ ${nick} 本時段（${slotInfo.slotLabel}）次數已使用｜每日 00/08/12/20 點重置`;
         }
@@ -1232,14 +1286,14 @@ function refreshUI() {
         const devRec = getDevicePullRecordToday();
         pill.className = 'quota-pill used';
         pill.textContent = '此裝置本時段已抽（0/1）';
-        if (!isSummoning) {
+        if (!isSummoning && !justRevealed) {
             titleEl.textContent = `🔒 此裝置本時段已由【${devRec.member}】抽過卡，${slotInfo.nextResetLabel} 重置`;
             if (hintEl) hintEl.textContent = `✅ 每台裝置每時段限抽一次（下次重置：${slotInfo.nextResetLabel}）`;
         }
     } else {
         pill.className = 'quota-pill ready';
         pill.textContent = `${nick} 本時段可抽（1/1）`;
-        if (!isSummoning) {
+        if (!isSummoning && !justRevealed) {
             titleEl.textContent = `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`;
             if (hintEl) hintEl.textContent = `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`;
         }
@@ -1292,10 +1346,10 @@ function renderCardReveal(card, memberName, initialOrientation = "") {
     const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
     const orientCls = (hasRealImg && initialOrientation) ? ` ${initialOrientation}` : '';
     const mediaHtml = hasRealImg
-        ? `<img class="reveal-img real-card-img" src="${imgUrl}" alt="${escapeHtml(card.name)}"
+        ? `<img class="reveal-img real-card-img" src="${imgUrl}" data-raw-path="${escapeHtml(card.img)}" alt="${escapeHtml(card.name)}"
                 onload="adaptRevealCardOrientation(this)"
-                onclick="openZoom('${imgUrl}', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}')"
-                onerror="fallbackCardBack(this)">`
+                onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}', '${escapeHtml(card.img)}')"
+                onerror="handleCardImgError(this)">`
         : `<img class="reveal-img" src="${CARD_BACK_IMG}" alt="敬請期待" onerror="fallbackCardBack(this)">
            <div class="coming-soon-overlay">
                <div class="coming-soon-rune">✦</div>
@@ -1348,9 +1402,9 @@ function openFullDex() {
         const hasRealImg = Boolean(card.img && card.img.trim());
         const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
         const thumbHtml = hasRealImg
-            ? `<img src="${imgUrl}" alt="${escapeHtml(card.name)}"
-                    onclick="openZoom('${imgUrl}', '${escapeHtml(card.name)}・首位發現：${escapeHtml(pullerNick)}')"
-                    onerror="fallbackCardBack(this)">`
+            ? `<img src="${imgUrl}" data-raw-path="${escapeHtml(card.img)}" alt="${escapeHtml(card.name)}"
+                    onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・首位發現：${escapeHtml(pullerNick)}', '${escapeHtml(card.img)}')"
+                    onerror="handleCardImgError(this)">`
             : `<div class="dex-soon-card">
                    <div class="dex-soon-star">✦</div>
                    <div class="dex-soon-text">敬請期待</div>
@@ -1374,8 +1428,13 @@ function closeFullDex() {
     document.getElementById('dexModal').classList.remove('open');
 }
 
-function openZoom(src, caption) {
-    document.getElementById('zoomImg').src = src;
+function openZoom(src, caption, rawPath = '') {
+    const zImg = document.getElementById('zoomImg');
+    zImg.dataset.rawPath = rawPath || '';
+    zImg.dataset.rawStep = '0';
+    zImg.dataset.fbIdx = '0';
+    zImg.onerror = function() { handleCardImgError(this); };
+    zImg.src = src;
     document.getElementById('zoomCaption').textContent = caption || '';
     document.getElementById('zoomModal').classList.add('open');
 }
@@ -1429,14 +1488,35 @@ window.addEventListener('DOMContentLoaded', async function() {
     }
     refreshUI();
 
-    // 停留在頁面跨過重置時段（00:00 / 08:00 / 12:00 / 20:00）時自動解鎖大門
-    setInterval(() => {
+    async function syncIfNeeded(forceTree = false) {
+        if (isSummoning || dragState) return;
         const nowSlotKey = getCurrentSlotInfo().slotKey;
-        if (nowSlotKey !== lastObservedSlotKey && !isSummoning && !dragState) {
+        const slotChanged = nowSlotKey !== lastObservedSlotKey;
+        const treeStale = (Date.now() - lastCardsSyncAt) > 90000;
+        if (slotChanged || treeStale || forceTree) {
             lastObservedSlotKey = nowSlotKey;
-            loadAllMembersStateOnInit();
+            justRevealed = false;
+            await Promise.all([
+                loadGachaCardsFromGitHub(forceTree),
+                loadAllMembersStateOnInit()
+            ]);
+            if (!isSummoning && !dragState) {
+                mountGrandGate();
+                refreshUI();
+            }
         }
-    }, 30000);
+    }
+
+    // 停留在頁面跨過重置時段（00:00 / 08:00 / 12:00 / 20:00）時自動解鎖大門
+    setInterval(() => { syncIfNeeded(false); }, 30000);
+
+    // 手機 Safari 從背景切回或從快取恢復分頁時自動同步最新卡池與時段
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) syncIfNeeded(true);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncIfNeeded(false);
+    });
 });
 </script>
 </body>
