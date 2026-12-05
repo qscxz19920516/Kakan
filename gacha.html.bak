@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>花間小憩 - 花間夜櫻抽卡</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei","Rounded Mplus 1c",sans-serif}
+body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 100%);color:#f8f4ff;line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;padding-bottom:84px}
+.fx-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star-mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(192,132,252,.75) 55%,transparent 100%);animation:twinkle linear infinite;opacity:0}
+@keyframes twinkle{0%{transform:translateY(100vh) scale(.4);opacity:0}18%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
+
+.wrap{position:relative;z-index:1;max-width:780px;margin:18px auto 36px;padding:0 16px}
+
+/* 頂部狀態與成員選擇區 */
+.top-panel{background:rgba(28,18,48,.88);backdrop-filter:blur(10px);border:2px solid rgba(216,180,254,.35);border-radius:24px;padding:16px 18px;box-shadow:0 10px 28px rgba(0,0,0,.45);margin-bottom:16px}
+.panel-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.panel-title{font-size:1.05rem;font-weight:900;color:#f3e8ff;letter-spacing:.5px}
+.panel-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shared-badge{font-size:.76rem;font-weight:900;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:3px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(245,158,11,.3)}
+
+.member-picker-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.member-select{flex:1;min-width:190px;padding:10px 14px;border-radius:16px;border:2px solid #c084fc;background:#1a102e;color:#fff;font-size:.92rem;font-weight:800;outline:none;cursor:pointer}
+.member-select:focus{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.22)}
+.quota-pill{padding:8px 14px;border-radius:16px;font-size:.82rem;font-weight:900;border:1.5px solid rgba(216,180,254,.35);background:rgba(255,255,255,.07);color:#e9d5ff}
+.quota-pill.ready{border-color:#34d399;color:#6ee7b7;background:rgba(16,185,129,.14)}
+.quota-pill.used{border-color:#fb7185;color:#fda4af;background:rgba(244,63,94,.14)}
+.quota-pill.completed{border-color:#facc15;color:#fef08a;background:rgba(250,204,21,.16)}
+
+/* 往下拉開大門抽卡舞台 */
+.gacha-stage{position:relative;background:linear-gradient(180deg,rgba(45,24,78,.94) 0%,rgba(18,10,34,.98) 100%);border:2.5px solid rgba(250,204,21,.5);border-radius:28px;padding:22px 16px 26px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.6),inset 0 0 36px rgba(168,85,247,.2);overflow:hidden}
+.stage-sub{font-size:.82rem;font-weight:800;color:#d8b4fe;letter-spacing:1.2px;margin-bottom:4px}
+.stage-title{font-size:1.24rem;font-weight:900;color:#fde047;text-shadow:0 2px 12px rgba(250,204,21,.35);margin-bottom:14px}
+
+.seal-arena{position:relative;min-height:395px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0}
+.seal-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,.4) 0%,rgba(56,189,248,.16) 52%,transparent 74%);filter:blur(8px);pointer-events:none;transition:transform .2s ease,background .2s ease}
+.seal-glow.summon-hot{background:radial-gradient(circle,rgba(255,255,255,.92) 0%,rgba(250,204,21,.76) 40%,rgba(244,63,94,.36) 65%,transparent 80%);transform:scale(1.38)}
+
+/* 花間大門框與左右推開門扉（拉開前門面使用 卡包封面1.jpg） */
+.grand-gate{position:relative;z-index:2;width:274px;max-width:86vw;height:372px;border-radius:26px;border:3px solid rgba(235,232,248,.78);background:radial-gradient(circle at 50% 38%,#2a144d 0%,#0f081e 78%);box-shadow:0 18px 40px rgba(0,0,0,.72),0 0 24px rgba(226,224,245,.25),inset 0 0 28px rgba(168,85,247,.32);overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+.grand-gate.dragging{cursor:grabbing;border-color:#ffffff;box-shadow:0 20px 46px rgba(0,0,0,.78),0 0 32px rgba(255,255,255,.45),0 0 46px rgba(216,180,254,.35)}
+.grand-gate.disabled{cursor:not-allowed;opacity:.72}
+
+/* 門內滑出的單張卡片背影 */
+.single-card-slot{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:3;width:166px;height:236px;pointer-events:none}
+.single-card-back{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid rgba(235,232,248,.78);box-shadow:0 14px 30px rgba(0,0,0,.78),0 0 22px rgba(226,224,245,.38);background:#1a102e;transform:translateY(-36px) scale(.88);opacity:.35;will-change:transform,opacity,filter}
+.single-card-back img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 左右門扉：各自裁切 卡包封面1.jpg 的左半邊與右半邊，往下拖曳時向左右滑開 */
+.gate-door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:4;will-change:transform}
+.gate-door.left{left:0;border-right:1.5px solid rgba(235,232,248,.55)}
+.gate-door.right{right:0;border-left:1.5px solid rgba(235,232,248,.55)}
+.gate-door img{position:absolute;top:0;width:200%;height:100%;object-fit:fill;display:block;pointer-events:none}
+.gate-door.left img{left:0}
+.gate-door.right img{right:0}
+
+/* 中央下拉滑動提示 */
+.drag-guide{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding:12px}
+.drag-pill{background:rgba(15,8,28,.82);border:1.5px solid rgba(235,232,248,.75);color:#f8f6ff;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.6);margin-bottom:8px}
+.drag-arrow-stack{display:flex;flex-direction:column;align-items:center;gap:2px;color:#e9e4ff;font-weight:900;font-size:1rem;text-shadow:0 2px 8px rgba(0,0,0,.9);animation:arrowBounce 1.3s ease-in-out infinite}
+@keyframes arrowBounce{0%,100%{transform:translateY(0);opacity:.82}50%{transform:translateY(8px);opacity:1}}
+
+/* 下拉進度光條 */
+.pull-meter-wrap{width:240px;max-width:82vw;margin:14px auto 0;text-align:center}
+.pull-meter-track{width:100%;height:10px;border-radius:999px;background:rgba(255,255,255,.12);border:1.5px solid rgba(235,232,248,.38);overflow:hidden}
+.pull-meter-fill{width:0%;height:100%;background:linear-gradient(90deg,#a855f7,#ec4899,#facc15);border-radius:999px;transition:width .06s linear}
+.pull-meter-hint{margin-top:6px;font-size:.8rem;font-weight:800;color:#e9d5ff}
+
+.flash-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#fff0f5 55%,#fde68a 100%);opacity:0;pointer-events:none;z-index:140;transition:opacity .28s ease}
+.flash-overlay.active{opacity:.96}
+
+/* 花間夜櫻・星芒蓄力演出舞台（消化雲端回應等待時間） */
+.summon-charge-stage{position:relative;z-index:3;width:274px;max-width:86vw;height:372px;display:flex;align-items:center;justify-content:center;perspective:960px;overflow:visible}
+.magic-ring-outer,.magic-ring-inner{position:absolute;border-radius:50%;pointer-events:none}
+.magic-ring-outer{width:258px;height:258px;border:2.5px dashed rgba(255,179,198,.82);box-shadow:0 0 28px rgba(255,143,163,.45),inset 0 0 24px rgba(250,204,21,.22);opacity:0;animation:ringBloom .52s ease-out .75s forwards, ringSpinCW 5.5s linear .75s infinite}
+.magic-ring-inner{width:206px;height:206px;border:2px solid rgba(253,224,71,.78);box-shadow:0 0 22px rgba(250,204,21,.45),inset 0 0 18px rgba(192,132,252,.35);opacity:0;animation:ringBloom .52s ease-out .88s forwards, ringSpinCCW 3.8s linear .88s infinite}
+@keyframes ringBloom{0%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
+.magic-ring-inner::before{content:"✦";position:absolute;top:-11px;left:50%;transform:translateX(-50%);color:#fde047;font-size:1rem;text-shadow:0 0 10px #fde047}
+.magic-ring-inner::after{content:"🌸";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);font-size:.9rem;filter:drop-shadow(0 0 6px #ff8fa3)}
+@keyframes ringSpinCW{from{transform:rotate(0deg) scale(.96)}50%{transform:rotate(180deg) scale(1.03)}to{transform:rotate(360deg) scale(.96)}}
+@keyframes ringSpinCCW{from{transform:rotate(360deg) scale(1.02)}50%{transform:rotate(180deg) scale(.95)}to{transform:rotate(0deg) scale(1.02)}}
+
+.charge-card-wrap{position:relative;z-index:4;width:168px;height:238px;transform-style:preserve-3d;animation:cardRiseToCenter 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.charge-card-3d{width:100%;height:100%;border-radius:16px;overflow:hidden;border:3px solid rgba(235,232,248,.85);background:#1a102e;box-shadow:0 16px 36px rgba(0,0,0,.72),0 0 28px rgba(255,143,163,.55),0 0 46px rgba(235,232,248,.45);animation:cardSpin3D 1.1s linear 1.15s infinite;will-change:transform,filter}
+.charge-card-3d img{width:100%;height:100%;object-fit:cover;display:block}
+.charge-card-wrap.climax .charge-card-3d{animation:cardClimax .26s ease-in forwards}
+@keyframes cardRiseToCenter{
+    0%{opacity:.95;transform:translateY(195px) scale(.76)}
+    14%{opacity:1;transform:translateY(212px) scale(.73)}
+    82%{opacity:1;transform:translateY(-8px) scale(1.03)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cardSpin3D{0%{transform:rotateY(0deg) translateY(0px);filter:brightness(1.05)}50%{transform:rotateY(180deg) translateY(-10px);filter:brightness(1.38)}100%{transform:rotateY(360deg) translateY(0px);filter:brightness(1.05)}}
+@keyframes cardClimax{0%{transform:rotateY(0deg) scale(1);filter:brightness(1.3)}100%{transform:rotateY(220deg) scale(1.22);filter:brightness(2.4)}}
+
+/* 蓄力旋舞夜櫻花瓣 */
+.summon-petal-vortex{position:absolute;inset:-24px;pointer-events:none;z-index:5;overflow:visible}
+.vortex-petal{position:absolute;left:50%;top:50%;width:14px;height:11px;border-radius:14px 0 14px 0;background:linear-gradient(135deg,#fff0f5 0%,#ffb3c6 52%,#ff8fa3 100%);box-shadow:0 0 10px rgba(255,143,163,.85);opacity:0;animation:petalSwirl var(--dur,1.25s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes petalSwirl{
+    0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--ang,0deg)) translateX(132px) scale(.55)}
+    25%{opacity:.95}
+    80%{opacity:.9;transform:translate(-50%,-50%) rotate(calc(var(--ang,0deg) + 190deg)) translateX(36px) scale(1.05)}
+    100%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--ang,0deg) + 270deg)) translateX(8px) scale(.35)}
+}
+
+/* 揭曉時的櫻吹雪散開粒子 */
+.reveal-burst-layer{position:absolute;inset:-20px;pointer-events:none;z-index:6;overflow:visible}
+.burst-petal{position:absolute;left:50%;top:50%;width:13px;height:10px;border-radius:14px 0 14px 0;background:linear-gradient(135deg,#fff5f7 0%,#ffb3c6 55%,#fde047 100%);box-shadow:0 0 8px rgba(255,179,198,.85);animation:petalBurst .95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes petalBurst{
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0deg)}
+    75%{opacity:.92}
+    100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(1.15) rotate(var(--rot,180deg))}
+}
+
+/* 抽卡揭曉卡片（支援橫式／直式自動偵測與手機滿版適配） */
+.reveal-card{position:relative;z-index:3;width:min(264px,84vw);background:linear-gradient(180deg,#2d184d 0%,#190e2e 100%);border-radius:22px;padding:12px;border:3px solid rgba(235,232,248,.78);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 26px rgba(226,224,245,.38);animation:revealPop .48s cubic-bezier(.16,1,.3,1);transition:width .22s ease}
+.reveal-card.is-landscape{width:min(440px,92vw)}
+.reveal-card.is-square{width:min(300px,86vw)}
+.reveal-card.is-portrait{width:min(268px,82vw)}
+@keyframes revealPop{0%{opacity:0;transform:scale(.62) translateY(28px)}75%{transform:scale(1.03) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+
+.reveal-img-wrap{position:relative;width:100%;aspect-ratio:3/4;max-height:58vh;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#351c5c 0%,#120a24 85%);border:1.5px solid rgba(235,232,248,.38);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.reveal-card.is-landscape .reveal-img-wrap{aspect-ratio:auto;min-height:170px;max-height:56vh;background:#120a24}
+.reveal-card.is-portrait .reveal-img-wrap{aspect-ratio:auto;max-height:60vh;background:#120a24}
+.reveal-card.is-square .reveal-img-wrap{aspect-ratio:1/1;max-height:56vh;background:#120a24}
+.reveal-img{width:100%;height:100%;object-fit:cover;display:block;opacity:.22;filter:blur(2px) saturate(.7)}
+.reveal-img.real-card-img{opacity:1;filter:none;object-fit:contain;cursor:zoom-in;width:100%;height:auto;max-height:56vh}
+.reveal-card.is-portrait .reveal-img.real-card-img{max-height:58vh}
+.coming-soon-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;background:radial-gradient(circle,rgba(26,15,48,.55) 0%,rgba(14,8,28,.88) 100%)}
+.coming-soon-rune{font-size:2.4rem;color:#fde047;text-shadow:0 0 18px rgba(250,204,21,.85);margin-bottom:6px;animation:pulseStar 1.8s ease-in-out infinite}
+@keyframes pulseStar{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+.coming-soon-badge{background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;font-size:.98rem;font-weight:900;letter-spacing:2px;padding:5px 16px;border-radius:999px;border:1.5px solid #fef08a;box-shadow:0 6px 18px rgba(219,39,119,.45);margin-bottom:6px}
+.coming-soon-sub{font-size:.74rem;font-weight:800;color:#e9d5ff;line-height:1.4}
+
+.reveal-name{font-size:1.15rem;font-weight:900;color:#fde047;margin-bottom:3px}
+.reveal-meta{font-size:.78rem;color:#e9d5ff;font-weight:700}
+
+/* 今日抽卡紀錄牆 */
+.log-card{background:rgba(28,18,48,.88);backdrop-filter:blur(10px);border:2px solid rgba(216,180,254,.28);border-radius:24px;padding:16px 18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.log-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px dashed rgba(216,180,254,.25)}
+.log-title{font-size:.98rem;font-weight:900;color:#f3e8ff}
+.log-sub{font-size:.76rem;color:#c4b5fd;font-weight:700}
+.log-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:220px;overflow-y:auto}
+.log-item{background:rgba(255,255,255,.06);border:1px solid rgba(216,180,254,.22);border-radius:14px;padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem}
+.log-who{font-weight:900;color:#fde047}
+.log-what{font-weight:800;color:#f5d0fe;text-align:right}
+.log-empty{grid-column:1/-1;text-align:center;padding:18px;color:#c4b5fd;font-size:.86rem;font-weight:700}
+
+/* 右下角浮動全圖鑑按鈕 */
+.dex-fab{position:fixed;right:18px;bottom:20px;z-index:85;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:2px solid #fde047;padding:12px 18px;border-radius:999px;font-weight:900;font-size:.92rem;cursor:pointer;box-shadow:0 8px 22px rgba(234,88,12,.45);display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.dex-fab:hover{transform:translateY(-3px) scale(1.03)}
+
+/* 全圖鑑彈窗：未知顯示 ?，已抽出顯示敬請期待卡槽＋下方抽取成員暱稱 */
+.dex-modal{display:none;position:fixed;inset:0;background:rgba(10,6,20,.78);backdrop-filter:blur(4px);z-index:150;align-items:center;justify-content:center;padding:14px}
+.dex-modal.open{display:flex}
+.dex-dialog{background:#1d1233;border:2.5px solid #c084fc;border-radius:26px;width:100%;max-width:680px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.65)}
+.dex-hd{padding:16px 20px;background:linear-gradient(135deg,#3b1d6e,#241145);border-bottom:1.5px solid rgba(216,180,254,.28);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dex-hd h3{font-size:1.08rem;font-weight:900;color:#fde047}
+.dex-close{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:1rem;font-weight:900;cursor:pointer}
+.dex-close:hover{background:#f43f5e;border-color:#f43f5e}
+.dex-summary{padding:10px 20px;background:rgba(255,255,255,.05);font-size:.82rem;font-weight:800;color:#e9d5ff;border-bottom:1px solid rgba(216,180,254,.2)}
+.dex-grid{padding:16px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+
+.dex-slot{background:rgba(255,255,255,.06);border:2px solid rgba(216,180,254,.28);border-radius:18px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.dex-slot.unlocked{border-color:#facc15;background:rgba(250,204,21,.08)}
+.dex-slot.unknown{border-style:dashed;border-color:rgba(216,180,254,.25);background:rgba(15,9,28,.55)}
+
+.dex-thumb-wrap{position:relative;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#331a59 0%,#110921 85%);display:flex;align-items:center;justify-content:center;margin-bottom:8px;border:1px solid rgba(255,255,255,.12)}
+.dex-thumb-wrap img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.dex-soon-card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;gap:4px;background:linear-gradient(160deg,rgba(147,51,234,.28),rgba(219,39,119,.22))}
+.dex-soon-star{font-size:1.4rem;color:#fde047}
+.dex-soon-text{font-size:.76rem;font-weight:900;color:#fef08a;background:rgba(15,8,28,.75);border:1px solid rgba(250,204,21,.5);padding:2px 8px;border-radius:999px;letter-spacing:.5px}
+.dex-question-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;color:#a78bfa;text-shadow:0 0 14px rgba(167,139,250,.45)}
+
+.dex-card-name{font-size:.86rem;font-weight:900;color:#fff;margin-bottom:4px;line-height:1.25}
+.dex-card-name.locked-name{color:#9ca3af;letter-spacing:2px}
+.dex-puller-tag{width:100%;margin-top:auto;padding:3px 7px;border-radius:10px;font-size:.72rem;font-weight:800;background:rgba(250,204,21,.18);color:#fde047;border:1px solid rgba(250,204,21,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dex-puller-tag.locked-tag{background:rgba(255,255,255,.05);color:#9ca3af;border-color:transparent}
+
+/* 手機友善非阻塞浮動提示（取代原生 alert，避免行動裝置觸控卡死） */
+.gacha-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);z-index:260;max-width:88vw;padding:10px 18px;border-radius:999px;background:rgba(24,14,44,.94);border:1.5px solid rgba(250,204,21,.75);color:#fef08a;font-size:.86rem;font-weight:900;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.gacha-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 全螢幕放大彈窗（橫直圖皆自動適配手機螢幕） */
+.zoom-modal{display:none;position:fixed;inset:0;background:rgba(8,5,16,.9);z-index:210;align-items:center;justify-content:center;padding:12px}
+.zoom-modal.open{display:flex}
+.zoom-card{position:relative;background:#1e1236;padding:12px;border-radius:22px;border:2.5px solid rgba(235,232,248,.82);max-width:96vw;max-height:92vh;max-height:92dvh;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center}
+.zoom-card img{max-width:90vw;max-height:78vh;max-height:78dvh;width:auto;height:auto;object-fit:contain;border-radius:14px;display:block;margin:0 auto}
+.zoom-caption{margin-top:10px;font-size:.92rem;font-weight:900;color:#fde047;word-break:break-word}
+
+@media(max-width:560px){
+    body{padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))}
+    .wrap{margin:12px auto 30px;padding:0 12px}
+    .top-panel,.gacha-stage,.log-card{border-radius:20px}
+    .top-panel{padding:14px}
+    .gacha-stage{padding:18px 12px 22px}
+    .member-select{font-size:16px}
+    .seal-arena{min-height:352px}
+    .dex-dialog{max-height:88vh;max-height:88dvh;border-radius:22px}
+    .dex-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:12px}
+    .dex-fab{right:14px;bottom:calc(16px + env(safe-area-inset-bottom, 0px));padding:11px 16px;font-size:.88rem}
+    .gacha-toast{bottom:calc(78px + env(safe-area-inset-bottom, 0px));font-size:.82rem}
+    .stage-title{font-size:1.06rem}
+    .grand-gate{width:248px;height:336px}
+    .single-card-slot{width:148px;height:212px;top:52px}
+    .reveal-card.is-landscape{width:min(360px,92vw)}
+    .reveal-card.is-portrait{width:min(244px,80vw)}
+}
+</style>
+<link rel="stylesheet" href="site-menu.css?v=20261121_v1">
+<style>.topbar{margin-bottom:14px}</style>
+<script>
+const SITE_VERSION = "20261205_v1";
+(function(){
+    const url = new URL(window.location.href);
+    const verKey = "huajian_gacha_ver_checked";
+    const lastVer = sessionStorage.getItem(verKey);
+
+    if (url.searchParams.get("v") !== SITE_VERSION && lastVer !== SITE_VERSION) {
+        sessionStorage.setItem(verKey, SITE_VERSION);
+        url.searchParams.set("v", SITE_VERSION);
+        window.location.replace(url.toString());
+        return;
+    }
+
+    if (url.searchParams.has("v")) {
+        sessionStorage.setItem(verKey, SITE_VERSION);
+        url.searchParams.delete("v");
+        const cleanUrl = url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash;
+        window.history.replaceState(null, "", cleanUrl);
+    }
+})();
+</script>
+</head>
+<body>
+<div class="fx-bg" id="fxBg"></div>
+<div class="flash-overlay" id="flashOverlay"></div>
+<div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
+<div id="siteMenu"></div>
+<script src="site-menu.js?v=20261205_v1"></script>
+<script src="leaderboard-config.js?v=20261205_v1"></script>
+
+<div class="wrap">
+    <div class="top-panel">
+        <div class="panel-hd">
+            <div class="panel-title">🌸 花間抽卡・往下拖曳滑動開門</div>
+            <div class="panel-actions">
+                <span class="shared-badge">✨ 花間公會共同圖鑑</span>
+            </div>
+        </div>
+        <div class="member-picker-row">
+            <select id="memberSelect" class="member-select" aria-label="選擇公會成員暱稱" onchange="onMemberChange()">
+                <option value="">-- 請先點選你的公會暱稱 --</option>
+            </select>
+            <div class="quota-pill" id="memberQuotaPill">請先選擇暱稱</div>
+        </div>
+    </div>
+
+    <div class="gacha-stage">
+        <div class="stage-sub">HUAJIAN LOUNGE・SAKURA CARD DRAW</div>
+        <div class="stage-title" id="stageTitle">✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨</div>
+
+        <div class="seal-arena" id="sealArena"></div>
+
+        <div class="pull-meter-wrap" id="pullMeterWrap">
+            <div class="pull-meter-track">
+                <div class="pull-meter-fill" id="pullMeterFill"></div>
+            </div>
+            <div class="pull-meter-hint" id="pullMeterHint">👇 按住上方大門並「往下拖曳滑動到底」即可抽出花間小卡</div>
+        </div>
+    </div>
+
+    <div class="log-card">
+        <div class="log-hd">
+            <div class="log-title">📜 今日公會抽卡紀錄</div>
+            <div class="log-sub" id="todayDateLabel"></div>
+        </div>
+        <div class="log-list" id="todayLogList"></div>
+    </div>
+</div>
+
+<button type="button" class="dex-fab" onclick="openFullDex()">
+    📖 全圖鑑 (<span id="dexUnlockedCount">0</span>/<span id="dexTotalCount">0</span>)
+</button>
+
+<div class="dex-modal" id="dexModal" onclick="if(event.target===this) closeFullDex()">
+    <div class="dex-dialog">
+        <div class="dex-hd">
+            <h3>📖 花間小卡全圖鑑</h3>
+            <button type="button" class="dex-close" onclick="closeFullDex()" aria-label="關閉全圖鑑">✕</button>
+        </div>
+        <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
+        <div class="dex-grid" id="dexGrid"></div>
+    </div>
+</div>
+
+<div class="zoom-modal" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="zoom-card">
+        <button type="button" class="dex-close" onclick="closeZoom()" style="position:absolute;top:-12px;right:-12px;background:#9333ea;border-color:#fde047" aria-label="關閉放大">✕</button>
+        <img id="zoomImg" src="" alt="卡片放大預覽">
+        <div class="zoom-caption" id="zoomCaption"></div>
+    </div>
+</div>
+
+<script src="menu-sync.js?v=20261205_v1"></script>
+<script>
+const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261205_v1";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261205_v1";
+const CARD_BACK_FALLBACKS = [
+    "抽卡卡背.jpg?v=20261205_v1",
+    "抽卡卡背.JPG?v=20261205_v1",
+    "抽卡卡背.png?v=20261205_v1",
+    "角色圖鑑/抽卡卡背.jpg?v=20261205_v1",
+    "角色圖鑑/抽卡卡背.JPG?v=20261205_v1",
+    "角色圖鑑/抽卡卡背.png?v=20261205_v1"
+];
+
+function fallbackCardBack(img) {
+    const idx = Number(img.dataset.fbIdx || 0);
+    if (idx < CARD_BACK_FALLBACKS.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = CARD_BACK_FALLBACKS[idx];
+    } else {
+        img.onerror = null;
+    }
+}
+
+function handleCardImgError(img) {
+    const rawPath = img.dataset.rawPath || "";
+    const step = Number(img.dataset.rawStep || 0);
+    if (rawPath && step === 0) {
+        img.dataset.rawStep = "1";
+        img.src = `https://raw.githubusercontent.com/qscxz19920516/Kakan/main/${encodeRepoPath(rawPath)}`;
+        return;
+    }
+    fallbackCardBack(img);
+}
+
+const GUILD_MEMBERS = [
+    "壞壞呦", "薇糖", "47", "空弦", "阿燁", "一劍", "星星", "布布", "鯤鯤", "花龍",
+    "蕭蕭", "牙牙", "小杯", "小雨", "阿瀾", "MO", "雷雷", "笙笙", "咕咕", "毒乃",
+    "狼", "EE", "夜夜", "乖乖呦", "夜影", "閃閃", "鼠鼠", "貝貝", "Yang", "露璐",
+    "金冬狗", "茶茶", "百百", "米米", "百變", "夜悾", "貓龍", "星隕", "回皿回", "恩匹西",
+    "牛肉包", "鴿子", "哩麥悶", "村村", "霜霜", "秋月", "兔兔呦", "糖糖", "鬼見愁", "睡喵",
+    "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM","阿龍","歐森", "喵來"
+];
+
+const GACHA_FOLDER = "花間夜櫻抽卡";
+const GACHA_CARD_VER = "20261205_v1";
+const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
+
+const FALLBACK_GACHA_CARDS = [
+    { id: "c01", name: "花間神秘卡 #01", weight: 80,  img: "" },
+    { id: "c02", name: "花間神秘卡 #02", weight: 80,  img: "" },
+    { id: "c03", name: "花間神秘卡 #03", weight: 80,  img: "" },
+    { id: "c04", name: "花間神秘卡 #04", weight: 80,  img: "" },
+    { id: "c05", name: "花間神秘卡 #05", weight: 140, img: "" },
+    { id: "c06", name: "花間神秘卡 #06", weight: 140, img: "" },
+    { id: "c07", name: "花間神秘卡 #07", weight: 140, img: "" },
+    { id: "c08", name: "花間神秘卡 #08", weight: 140, img: "" },
+    { id: "c09", name: "花間神秘卡 #09", weight: 100, img: "" },
+    { id: "c10", name: "花間神秘卡 #10", weight: 100, img: "" }
+];
+
+let GACHA_CARDS = FALLBACK_GACHA_CARDS.slice();
+
+function encodeRepoPath(relPath) {
+    return String(relPath || "").split("/").map(encodeURIComponent).join("/");
+}
+
+function parseGachaFilename(fileName) {
+    let base = String(fileName || "").replace(/\.(jpg|jpeg|png|webp|gif)$/i, "").trim();
+    let order = 999999;
+    let weight = DEFAULT_CARD_WEIGHT;
+
+    // 1. 解析開頭排序編號（例如 01_夜櫻百百_w15）
+    const orderMatch = base.match(/^(\d+)[_\-\s]+(.+)$/);
+    if (orderMatch) {
+        order = parseInt(orderMatch[1], 10);
+        base = orderMatch[2].trim();
+    }
+
+    // 2. 解析結尾權重 _w數字（支援千分比整數或小數，例如 _w5、_w150、_w2.5）
+    const weightMatch = base.match(/^(.*?)[_\-\s]*[wW](\d+(?:\.\d+)?)$/);
+    if (weightMatch && weightMatch[1].trim()) {
+        const parsedW = parseFloat(weightMatch[2]);
+        if (!isNaN(parsedW) && parsedW > 0) {
+            weight = parsedW;
+            base = weightMatch[1].trim();
+        }
+    }
+
+    const cleanName = base || String(fileName || "").replace(/\.(jpg|jpeg|png|webp|gif)$/i, "").trim();
+    return { order, name: cleanName, weight };
+}
+
+function parseGachaCardsFromTree(tree) {
+    if (!Array.isArray(tree) || !tree.length) return [];
+    const list = [];
+    tree.forEach(item => {
+        if (item.type !== "blob") return;
+        if (!/\.(jpg|jpeg|png|webp|gif)$/i.test(item.path)) return;
+        const parts = item.path.split("/");
+        if (parts.length < 2 || parts[0] !== GACHA_FOLDER) return;
+
+        const fileName = parts[parts.length - 1];
+        const parsed = parseGachaFilename(fileName);
+        list.push({
+            id: parsed.name,
+            name: parsed.name,
+            weight: parsed.weight,
+            order: parsed.order,
+            img: item.path
+        });
+    });
+
+    list.sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        return a.name.localeCompare(b.name, "zh-Hant", { numeric: true });
+    });
+    return list;
+}
+
+const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v1";
+let lastCardsSyncAt = 0;
+
+async function loadGachaCardsFromGitHub(bypassCache = false) {
+    try {
+        if (window.HuajianMenu && typeof window.HuajianMenu.fetchRepoTree === "function") {
+            const tree = await window.HuajianMenu.fetchRepoTree(bypassCache);
+            const scanned = parseGachaCardsFromTree(tree);
+            if (scanned.length > 0) {
+                GACHA_CARDS = scanned;
+                lastCardsSyncAt = Date.now();
+                try { localStorage.setItem(GACHA_CARDS_FALLBACK_KEY, JSON.stringify(scanned)); } catch (e) {}
+                return;
+            }
+        }
+    } catch (e) {}
+
+    // 若遠端暫時無法連線，優先使用上次成功掃描到的真實卡片清單，不退回假卡
+    try {
+        const cachedCards = JSON.parse(localStorage.getItem(GACHA_CARDS_FALLBACK_KEY) || "null");
+        if (Array.isArray(cachedCards) && cachedCards.length > 0) {
+            GACHA_CARDS = cachedCards;
+        }
+    } catch (e) {}
+}
+
+const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v3";
+const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
+const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
+const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
+
+function getTaipeiNowParts(dateObj = new Date()) {
+    try {
+        const fmt = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Taipei',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23'
+        });
+        const parts = {};
+        fmt.formatToParts(dateObj).forEach(p => { parts[p.type] = p.value; });
+        const rawHour = parseInt(parts.hour, 10);
+        const hour = isNaN(rawHour) ? dateObj.getHours() : (rawHour % 24);
+        const hh = String(hour).padStart(2, '0');
+        return {
+            date: `${parts.year}-${parts.month}-${parts.day}`,
+            hour: hour,
+            time: `${hh}:${parts.minute || '00'}:${parts.second || '00'}`
+        };
+    } catch (e) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        const hh = dateObj.getHours();
+        const mm = String(dateObj.getMinutes()).padStart(2, '0');
+        const ss = String(dateObj.getSeconds()).padStart(2, '0');
+        return { date: `${y}-${m}-${d}`, hour: hh, time: `${String(hh).padStart(2, '0')}:${mm}:${ss}` };
+    }
+}
+
+function getSlotInfoFromDateAndHour(dateStr, hour) {
+    const cleanDate = normalizeDateStr(dateStr) || getTaipeiNowParts().date;
+    const h = Number.isFinite(hour) ? Math.max(0, Math.min(23, Math.floor(hour))) : 0;
+    let slotHour = GACHA_RESET_HOURS[0];
+    let nextHour = null;
+    for (let i = 0; i < GACHA_RESET_HOURS.length; i++) {
+        if (h >= GACHA_RESET_HOURS[i]) {
+            slotHour = GACHA_RESET_HOURS[i];
+            nextHour = (i + 1 < GACHA_RESET_HOURS.length) ? GACHA_RESET_HOURS[i + 1] : null;
+        }
+    }
+    const startStr = `${String(slotHour).padStart(2, '0')}:00`;
+    const endStr = nextHour !== null ? `${String(nextHour).padStart(2, '0')}:00` : '24:00';
+    const nextResetLabel = nextHour !== null ? `今日 ${endStr}` : '明天 00:00';
+    return {
+        date: cleanDate,
+        slotHour: slotHour,
+        slotKey: `${cleanDate}_${String(slotHour).padStart(2, '0')}`,
+        slotLabel: `${startStr}–${endStr}`,
+        nextResetLabel: nextResetLabel
+    };
+}
+
+function getCurrentSlotInfo() {
+    const now = getTaipeiNowParts();
+    return getSlotInfoFromDateAndHour(now.date, now.hour);
+}
+
+function getSlotKeyFromDateTime(dateStr, timeStr) {
+    const cleanDate = normalizeDateStr(dateStr);
+    if (!cleanDate) return "";
+    const m = String(timeStr || "").trim().match(/^(\d{1,2}):/);
+    const hour = m ? (parseInt(m[1], 10) % 24) : 0;
+    return getSlotInfoFromDateAndHour(cleanDate, hour).slotKey;
+}
+
+function getActiveSlotInfo() {
+    const localSlot = getCurrentSlotInfo();
+    if (cloudState && cloudState.slotKey && cloudState.slotKey === localSlot.slotKey) {
+        return {
+            date: cloudState.date || localSlot.date,
+            slotKey: cloudState.slotKey,
+            slotLabel: cloudState.slotLabel || localSlot.slotLabel,
+            nextResetLabel: cloudState.nextResetLabel || localSlot.nextResetLabel
+        };
+    }
+    return localSlot;
+}
+
+let cachedClientIp = "";
+let ipFetchPromise = null;
+
+function fetchClientIpOnce() {
+    if (cachedClientIp) return Promise.resolve(cachedClientIp);
+    if (ipFetchPromise) return ipFetchPromise;
+    ipFetchPromise = (async () => {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 2000) : null;
+        try {
+            const res = await fetch("https://api.ipify.org?format=json", controller ? { signal: controller.signal } : undefined);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.ip) {
+                    cachedClientIp = String(data.ip).trim().slice(0, 45);
+                    return cachedClientIp;
+                }
+            }
+        } catch (e) {
+            // 查詢 IP 失敗或逾時時靜默略過，不影響正常抽卡
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+        return "";
+    })();
+    return ipFetchPromise;
+}
+
+function getDevicePullRecordToday() {
+    const activeSlot = getActiveSlotInfo();
+    try {
+        const raw = JSON.parse(localStorage.getItem(DEVICE_DAILY_LOCK_KEY) || "null");
+        if (raw && raw.slotKey === activeSlot.slotKey && raw.member) {
+            return raw;
+        }
+    } catch (e) {}
+    return null;
+}
+
+function hasDevicePulledToday() {
+    return Boolean(getDevicePullRecordToday());
+}
+
+function saveDevicePullRecordToday(member, cardName) {
+    const activeSlot = getActiveSlotInfo();
+    try {
+        localStorage.setItem(DEVICE_DAILY_LOCK_KEY, JSON.stringify({
+            date: activeSlot.date,
+            slotKey: activeSlot.slotKey,
+            member: String(member || "").trim(),
+            cardName: String(cardName || "花間小卡").trim()
+        }));
+    } catch (e) {}
+}
+
+const DRAG_MAX_PX = 165;
+let isSummoning = false;
+let justRevealed = false;
+let isInitialLoading = true;
+let dragState = null;
+let toastTimer = null;
+let lastToastAt = 0;
+
+function showToast(msg, duration = 2600) {
+    const now = Date.now();
+    if (now - lastToastAt < 400) return;
+    lastToastAt = now;
+    const el = document.getElementById('gachaToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+    }, duration);
+}
+
+const _initSlot = getCurrentSlotInfo();
+let lastObservedSlotKey = _initSlot.slotKey;
+let cloudState = {
+    date: _initSlot.date,
+    slotKey: _initSlot.slotKey,
+    slotLabel: _initSlot.slotLabel,
+    nextResetLabel: _initSlot.nextResetLabel,
+    byMember: {},
+    logs: [],
+    dex: {}
+};
+
+function getGachaApiUrl() {
+    if (window.HUAJIAN_LEADERBOARD && typeof window.HUAJIAN_LEADERBOARD.API_URL === "string" && window.HUAJIAN_LEADERBOARD.API_URL.startsWith("https://script.google.com/")) {
+        return window.HUAJIAN_LEADERBOARD.API_URL;
+    }
+    return DEFAULT_GACHA_API_URL;
+}
+
+function normalizeDateStr(d) {
+    const raw = String(d || "").trim();
+    if (!raw) return "";
+    const m = raw.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) {
+        return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+    }
+    return raw;
+}
+
+function getTodayKey() {
+    return getTaipeiNowParts().date;
+}
+
+function loadLocalDailyLock() {
+    const curSlot = getCurrentSlotInfo();
+    try {
+        const raw = JSON.parse(localStorage.getItem(LOCAL_DAILY_LOCK_KEY) || "null");
+        if (raw && normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs) && raw.dex) {
+            const sameSlot = raw.slotKey === curSlot.slotKey;
+            return {
+                date: curSlot.date,
+                slotKey: curSlot.slotKey,
+                slotLabel: curSlot.slotLabel,
+                nextResetLabel: curSlot.nextResetLabel,
+                byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
+                logs: raw.logs,
+                dex: raw.dex
+            };
+        }
+    } catch (e) {}
+    return {
+        date: curSlot.date,
+        slotKey: curSlot.slotKey,
+        slotLabel: curSlot.slotLabel,
+        nextResetLabel: curSlot.nextResetLabel,
+        byMember: {},
+        logs: [],
+        dex: {}
+    };
+}
+
+function saveLocalDailyLock(st) {
+    try {
+        const curSlot = getCurrentSlotInfo();
+        const today = normalizeDateStr(st.date) || curSlot.date;
+        localStorage.setItem(LOCAL_DAILY_LOCK_KEY, JSON.stringify({
+            date: today,
+            slotKey: st.slotKey || curSlot.slotKey,
+            slotLabel: st.slotLabel || curSlot.slotLabel,
+            nextResetLabel: st.nextResetLabel || curSlot.nextResetLabel,
+            byMember: st.byMember || {},
+            logs: Array.isArray(st.logs) ? st.logs : [],
+            dex: st.dex || {}
+        }));
+    } catch (e) {}
+}
+
+function getPulledRecordForToday(nick) {
+    const cleanNick = String(nick || "").trim();
+    if (!cleanNick) return null;
+    const activeSlot = getActiveSlotInfo();
+
+    if (cloudState && cloudState.slotKey === activeSlot.slotKey && cloudState.byMember && typeof cloudState.byMember === "object") {
+        if (cloudState.byMember[cleanNick]) return cloudState.byMember[cleanNick];
+        for (const k of Object.keys(cloudState.byMember)) {
+            if (String(k || "").trim() === cleanNick && cloudState.byMember[k]) {
+                return cloudState.byMember[k];
+            }
+        }
+    }
+
+    if (Array.isArray(cloudState.logs)) {
+        for (const entry of cloudState.logs) {
+            if (!entry) continue;
+            const eMember = String(entry.member || "").trim();
+            const eSlotKey = entry.slotKey || getSlotKeyFromDateTime(entry.date || activeSlot.date, entry.time || "");
+            if (eMember === cleanNick && eSlotKey === activeSlot.slotKey) {
+                return {
+                    cardId: entry.cardId || "",
+                    cardName: entry.cardName || "花間小卡",
+                    time: entry.time || ""
+                };
+            }
+        }
+    }
+    return null;
+}
+
+function hasPulledToday(nick) {
+    return Boolean(getPulledRecordForToday(nick));
+}
+
+function isFullDexCompleted() {
+    if (!Array.isArray(GACHA_CARDS) || GACHA_CARDS.length === 0) return false;
+    const dexObj = cloudState.dex || {};
+    return GACHA_CARDS.every(c => Boolean(dexObj[c.id]));
+}
+
+function applyServerState(data) {
+    if (!data || !data.ok) return false;
+    const localSlot = getCurrentSlotInfo();
+    const normDate = normalizeDateStr(data.date) || localSlot.date;
+    const activeSlotKey = String(data.slotKey || "").trim() || localSlot.slotKey;
+    const activeSlotLabel = String(data.slotLabel || "").trim() || localSlot.slotLabel;
+    const activeNextReset = String(data.nextResetLabel || "").trim() || localSlot.nextResetLabel;
+
+    const rawLogs = Array.isArray(data.logs) ? data.logs : [];
+    const normLogs = rawLogs.map(item => {
+        const itemDate = normalizeDateStr(item && item.date) || normDate;
+        const itemTime = String((item && item.time) || "").trim();
+        const itemSlotKey = String((item && item.slotKey) || "").trim() || getSlotKeyFromDateTime(itemDate, itemTime);
+        return Object.assign({}, item, {
+            date: itemDate,
+            time: itemTime,
+            slotKey: itemSlotKey,
+            member: String((item && item.member) || "").trim()
+        });
+    });
+
+    const normByMember = {};
+    if (data.slotKey && data.byMember && typeof data.byMember === "object") {
+        Object.keys(data.byMember).forEach(k => {
+            const cleanK = String(k || "").trim();
+            if (cleanK && data.byMember[k]) {
+                normByMember[cleanK] = data.byMember[k];
+            }
+        });
+    } else {
+        // 向下相容：若後端尚未更新，依每筆抽卡時間自動歸類為本時段
+        normLogs.forEach(entry => {
+            if (entry.member && entry.slotKey === activeSlotKey && !normByMember[entry.member]) {
+                normByMember[entry.member] = {
+                    cardId: entry.cardId || "",
+                    cardName: entry.cardName || "花間小卡",
+                    time: entry.time || ""
+                };
+            }
+        });
+    }
+
+    lastObservedSlotKey = activeSlotKey;
+    cloudState = {
+        date: normDate,
+        slotKey: activeSlotKey,
+        slotLabel: activeSlotLabel,
+        nextResetLabel: activeNextReset,
+        byMember: normByMember,
+        logs: normLogs,
+        dex: (data.dex && typeof data.dex === "object") ? data.dex : {}
+    };
+    // 完全以試算表回傳資料為準，同步覆寫本機快取
+    saveLocalDailyLock(cloudState);
+    return true;
+}
+
+async function fetchCloudGachaState() {
+    const apiUrl = getGachaApiUrl();
+    if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
+        return { ok: false, error: "NO_API_URL" };
+    }
+    const sep = apiUrl.includes("?") ? "&" : "?";
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+    try {
+        const res = await fetch(`${apiUrl}${sep}action=gacha_state&_=${Date.now()}`, controller ? { signal: controller.signal } : undefined);
+        return await res.json();
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
+async function postCloudGachaSummon(member, card) {
+    const apiUrl = getGachaApiUrl();
+    if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
+        return { ok: false, error: "NO_API_URL" };
+    }
+    let clientIp = cachedClientIp;
+    if (!clientIp) {
+        clientIp = await Promise.race([
+            fetchClientIpOnce(),
+            new Promise(resolve => setTimeout(() => resolve(""), 1200))
+        ]);
+    }
+    const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+            action: "gacha_summon",
+            type: "gacha_summon",
+            member: member,
+            cardId: card.id,
+            cardName: card.name,
+            ip: clientIp || ""
+        })
+    });
+    return await res.json();
+}
+
+// 只在開啟頁面時執行一次，把全體成員今日狀態與圖鑑一次載入
+async function loadAllMembersStateOnInit() {
+    isInitialLoading = true;
+    try {
+        const data = await fetchCloudGachaState();
+        applyServerState(data);
+    } catch (e) {
+        // 網路異常時安靜使用本機已合併狀態，不跳出制式錯誤
+    } finally {
+        isInitialLoading = false;
+        if (!isSummoning && !dragState) {
+            mountGrandGate();
+        }
+        refreshUI();
+    }
+}
+
+function pickWeightedCard() {
+    const total = GACHA_CARDS.reduce((sum, c) => sum + c.weight, 0);
+    let r = Math.random() * total;
+    for (const c of GACHA_CARDS) {
+        if (r < c.weight) return c;
+        r -= c.weight;
+    }
+    return GACHA_CARDS[GACHA_CARDS.length - 1];
+}
+
+function populateMemberSelect() {
+    const sel = document.getElementById('memberSelect');
+    if (!sel) return;
+    const saved = localStorage.getItem(SELECTED_NICK_KEY) || "";
+    sel.innerHTML = `<option value="">-- 請先點選你的公會暱稱 --</option>` +
+        GUILD_MEMBERS.map(name => {
+            const selectedAttr = name === saved ? ' selected' : '';
+            return `<option value="${name}"${selectedAttr}>${name}</option>`;
+        }).join('');
+}
+
+// 切換公會成員時直接讀取記憶體內的最新全體狀態，不再重複發送同步請求
+function onMemberChange() {
+    const sel = document.getElementById('memberSelect');
+    const nick = sel ? String(sel.value || "").trim() : "";
+    if (nick) {
+        localStorage.setItem(SELECTED_NICK_KEY, nick);
+    } else {
+        localStorage.removeItem(SELECTED_NICK_KEY);
+    }
+    isSummoning = false;
+    justRevealed = false;
+    dragState = null;
+    mountGrandGate();
+    refreshUI();
+}
+
+function applyGateProgress(ratio, instant = false) {
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const doorLeft = document.getElementById('gateDoorLeft');
+    const doorRight = document.getElementById('gateDoorRight');
+    const guide = document.getElementById('dragGuide');
+    const cardEl = document.getElementById('singleCardBack');
+    const glow = document.getElementById('sealGlow');
+    const fill = document.getElementById('pullMeterFill');
+
+    const trans = instant ? 'none' : 'transform .32s cubic-bezier(.22,1,.36,1), opacity .28s ease, filter .25s ease';
+
+    if (doorLeft) {
+        doorLeft.style.transition = trans;
+        doorLeft.style.transform = `translateX(${-clamped * 96}%)`;
+    }
+    if (doorRight) {
+        doorRight.style.transition = trans;
+        doorRight.style.transform = `translateX(${clamped * 96}%)`;
+    }
+    if (guide) {
+        guide.style.transition = instant ? 'none' : 'opacity .24s ease';
+        guide.style.opacity = String(Math.max(0, 1 - clamped * 1.45));
+    }
+    if (cardEl) {
+        cardEl.style.transition = trans;
+        const gateEl = document.getElementById('grandGate');
+        const slotEl = cardEl.parentElement;
+        let maxSlideY = 74;
+        if (gateEl && slotEl) {
+            // 計算卡片底邊精準對齊外門最底部的位移量
+            maxSlideY = Math.max(40, gateEl.clientHeight - slotEl.offsetTop - slotEl.offsetHeight);
+        }
+        const startY = -36;
+        const slideY = startY + clamped * (maxSlideY - startY);
+        const scale = 0.90 + clamped * 0.10;
+        const brightness = 1 + clamped * 0.45;
+        cardEl.style.transform = `translateY(${slideY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        cardEl.style.opacity = String(0.35 + clamped * 0.65);
+        cardEl.style.filter = `brightness(${brightness}) drop-shadow(0 0 ${Math.round(clamped * 18)}px rgba(235,232,248,.78))`;
+    }
+    if (glow) {
+        glow.classList.toggle('summon-hot', clamped > 0.55);
+    }
+    if (fill) {
+        fill.style.width = `${Math.round(clamped * 100)}%`;
+    }
+}
+
+function mountGrandGate() {
+    const arena = document.getElementById('sealArena');
+    if (!arena) return;
+
+    const sel = document.getElementById('memberSelect');
+    const nick = sel ? String(sel.value || "").trim() : "";
+    const completed = isFullDexCompleted();
+    const deviceLocked = hasDevicePulledToday();
+    const canDrag = !completed && !deviceLocked && Boolean(nick) && !hasPulledToday(nick);
+    const gateTitle = completed
+        ? '全圖鑑已集滿，敬請期待新卡登場'
+        : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇本時段尚未抽卡的暱稱');
+    const guideHtml = completed
+        ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 圖鑑已集滿</div>
+           <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
+        : `<div class="drag-pill">往下拖曳滑動開門</div>
+           <div class="drag-arrow-stack">
+               <span>▼</span>
+               <span>▼</span>
+           </div>`;
+
+    arena.innerHTML = `
+        <div class="seal-glow" id="sealGlow"></div>
+        <div class="grand-gate${canDrag ? '' : ' disabled'}" id="grandGate" title="${gateTitle}">
+            <div class="single-card-slot">
+                <div class="single-card-back" id="singleCardBack">
+                    <img src="${CARD_BACK_IMG}" alt="花間卡背"
+                        onerror="fallbackCardBack(this)">
+                </div>
+            </div>
+            <div class="gate-door left" id="gateDoorLeft">
+                <img src="${GATE_COVER_IMG}" alt="卡包封面1左門"
+                    onerror="fallbackCardBack(this)">
+            </div>
+            <div class="gate-door right" id="gateDoorRight">
+                <img src="${GATE_COVER_IMG}" alt="卡包封面1右門"
+                    onerror="fallbackCardBack(this)">
+            </div>
+            <div class="drag-guide" id="dragGuide">
+                ${guideHtml}
+            </div>
+        </div>
+    `;
+
+    const meterWrap = document.getElementById('pullMeterWrap');
+    if (meterWrap) meterWrap.style.display = '';
+    applyGateProgress(0, true);
+    bindGateDragEvents();
+}
+
+function bindGateDragEvents() {
+    const gate = document.getElementById('grandGate');
+    if (!gate) return;
+
+    gate.addEventListener('pointerdown', function(e) {
+        if (isSummoning) return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        if (isFullDexCompleted()) {
+            showToast("🌸 花間全圖鑑已集滿！敬請期待新卡登場，不會消耗今日次數喔～");
+            return;
+        }
+        const sel = document.getElementById('memberSelect');
+        const nick = sel ? String(sel.value || "").trim() : "";
+        if (!nick) {
+            showToast("請先從公會成員名單點選你的暱稱再抽卡喔！");
+            return;
+        }
+        const slotInfo = getActiveSlotInfo();
+        if (hasPulledToday(nick)) {
+            showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+            return;
+        }
+        const devRec = getDevicePullRecordToday();
+        if (devRec) {
+            showToast(`此裝置本時段已由【${devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+            return;
+        }
+
+        e.preventDefault();
+        dragState = {
+            pointerId: e.pointerId,
+            startY: e.clientY,
+            ratio: 0,
+            nick: nick
+        };
+        gate.classList.add('dragging');
+        try { gate.setPointerCapture(e.pointerId); } catch (err) {}
+
+        const hintEl = document.getElementById('pullMeterHint');
+        if (hintEl) hintEl.textContent = '⬇️ 繼續往下拖曳滑動，拉開大門...';
+    });
+
+    gate.addEventListener('pointermove', function(e) {
+        if (!dragState || e.pointerId !== dragState.pointerId || isSummoning) return;
+        const dy = Math.max(0, e.clientY - dragState.startY);
+        const ratio = Math.min(1, dy / DRAG_MAX_PX);
+        dragState.ratio = ratio;
+        applyGateProgress(ratio, true);
+
+        const hintEl = document.getElementById('pullMeterHint');
+        if (hintEl) {
+            hintEl.textContent = ratio >= 0.98
+                ? '⚡ 大門即將開啟！放開或拉到底立即抽出！'
+                : `⬇️ 下拉滑動進度：${Math.round(ratio * 100)}%`;
+        }
+
+        if (ratio >= 1) {
+            const nick = dragState.nick;
+            const pid = dragState.pointerId;
+            dragState = null;
+            gate.classList.remove('dragging');
+            try { gate.releasePointerCapture(pid); } catch (err) {}
+            completeSingleCardSummon(nick);
+        }
+    });
+
+    function handlePointerEnd(e) {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const { ratio, nick, pointerId } = dragState;
+        dragState = null;
+        gate.classList.remove('dragging');
+        try { gate.releasePointerCapture(pointerId); } catch (err) {}
+
+        if (isSummoning) return;
+
+        if (ratio >= 0.98) {
+            applyGateProgress(1, false);
+            completeSingleCardSummon(nick);
+        } else {
+            applyGateProgress(0, false);
+            const hintEl = document.getElementById('pullMeterHint');
+            if (hintEl) hintEl.textContent = '👇 還沒拉到底喔！按住大門「往下拖曳滑動到底」即可抽出卡片';
+        }
+    }
+
+    gate.addEventListener('pointerup', handlePointerEnd);
+    gate.addEventListener('pointercancel', handlePointerEnd);
+}
+
+function mountSummonChargeStage() {
+    const arena = document.getElementById('sealArena');
+    if (!arena) return;
+
+    let petalsHtml = '';
+    for (let i = 0; i < 16; i++) {
+        const ang = Math.round((360 / 16) * i + (Math.random() * 14 - 7));
+        const dur = (1.05 + Math.random() * 0.45).toFixed(2);
+        const delay = (-Math.random() * 1.1).toFixed(2);
+        petalsHtml += `<span class="vortex-petal" style="--ang:${ang}deg;--dur:${dur}s;--delay:${delay}s"></span>`;
+    }
+
+    arena.innerHTML = `
+        <div class="seal-glow summon-hot"></div>
+        <div class="summon-charge-stage" id="summonChargeStage">
+            <div class="magic-ring-outer"></div>
+            <div class="magic-ring-inner"></div>
+            <div class="charge-card-wrap" id="chargeCardWrap">
+                <div class="charge-card-3d">
+                    <img src="${CARD_BACK_IMG}" alt="花間蓄力卡背"
+                        onerror="fallbackCardBack(this)">
+                </div>
+            </div>
+            <div class="summon-petal-vortex">${petalsHtml}</div>
+        </div>
+    `;
+}
+
+function buildRevealBurstHtml() {
+    let html = '<div class="reveal-burst-layer">';
+    for (let i = 0; i < 18; i++) {
+        const rad = (Math.PI * 2 * i) / 18 + (Math.random() * 0.25 - 0.12);
+        const dist = 105 + Math.random() * 70;
+        const tx = Math.round(Math.cos(rad) * dist);
+        const ty = Math.round(Math.sin(rad) * dist);
+        const rot = Math.round(120 + Math.random() * 260);
+        html += `<span class="burst-petal" style="--tx:${tx}px;--ty:${ty}px;--rot:${rot}deg"></span>`;
+    }
+    html += '</div>';
+    return html;
+}
+
+async function completeSingleCardSummon(nick) {
+    if (isSummoning) return;
+    if (isFullDexCompleted()) {
+        mountGrandGate();
+        refreshUI();
+        showToast("🌸 花間全圖鑑已集滿！敬請期待新卡登場～");
+        return;
+    }
+    const slotInfo = getActiveSlotInfo();
+    if (hasPulledToday(nick)) {
+        mountGrandGate();
+        refreshUI();
+        showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        return;
+    }
+    const devRec = getDevicePullRecordToday();
+    if (devRec) {
+        mountGrandGate();
+        refreshUI();
+        showToast(`此裝置本時段已由【${devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        return;
+    }
+
+    isSummoning = true;
+
+    const titleEl = document.getElementById('stageTitle');
+    const hintEl = document.getElementById('pullMeterHint');
+    if (titleEl) titleEl.textContent = `🌸 花間夜櫻匯聚中・為【${nick}】抽出本時段小卡...`;
+    if (hintEl) hintEl.textContent = '✨ 卡片旋舞共鳴中，即將揭曉...';
+
+    // 立即切入「花間夜櫻 3D 懸浮旋轉蓄力」演出，與雲端寫入並行執行，自然消化等待時間
+    mountSummonChargeStage();
+
+    if (Date.now() - lastCardsSyncAt > 90000) {
+        await loadGachaCardsFromGitHub(false);
+    }
+
+    const chosen = pickWeightedCard();
+    const today = getTodayKey();
+    // 趁 3D 旋轉蓄力期間預先載入抽中卡片，揭曉瞬間就能直接取得正確橫直比例不閃跳
+    let preloadedOrientation = "";
+    if (chosen && chosen.img && chosen.img.trim()) {
+        const preImg = new Image();
+        preImg.onload = function() {
+            if (preImg.naturalWidth > preImg.naturalHeight * 1.05) preloadedOrientation = "is-landscape";
+            else if (preImg.naturalHeight > preImg.naturalWidth * 1.05) preloadedOrientation = "is-portrait";
+            else preloadedOrientation = "is-square";
+        };
+        preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
+    }
+    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
+    const apiPromise = postCloudGachaSummon(nick, chosen).catch(() => null);
+
+    const [resData] = await Promise.all([apiPromise, minAnimPromise]);
+
+    const nowParts = getTaipeiNowParts();
+    const curSlotNow = getActiveSlotInfo();
+    if (resData && resData.alreadyPulled) {
+        if (resData.state) applyServerState(resData.state);
+        const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
+        const nextResetText = (resData.nextResetLabel) || getActiveSlotInfo().nextResetLabel;
+        cloudState.byMember[nick] = {
+            cardId: (resData.existing && resData.existing.cardId) || "",
+            cardName: existingName,
+            date: today,
+            slotKey: curSlotNow.slotKey
+        };
+        saveLocalDailyLock(cloudState);
+        isSummoning = false;
+        mountGrandGate();
+        refreshUI();
+        showToast(`【${nick}】本時段已經抽過卡囉（已抽：${existingName}），${nextResetText} 重置再來吧！`);
+        return;
+    }
+
+    if (resData && resData.ok && resData.state) {
+        applyServerState(resData.state);
+    }
+
+    // 無論後端回傳格式如何，都在前端明確寫入該成員本時段已抽狀態與圖鑑
+    const activeAfter = getActiveSlotInfo();
+    cloudState.slotKey = activeAfter.slotKey;
+    cloudState.slotLabel = activeAfter.slotLabel;
+    cloudState.nextResetLabel = activeAfter.nextResetLabel;
+    cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey };
+    const alreadyInLogs = (cloudState.logs || []).some(
+        x => String(x.member || "").trim() === nick && (x.slotKey || getSlotKeyFromDateTime(x.date || today, x.time || "")) === activeAfter.slotKey
+    );
+    if (!alreadyInLogs) {
+        cloudState.logs.unshift({
+            member: nick,
+            cardId: chosen.id,
+            cardName: chosen.name,
+            date: today,
+            time: nowParts.time,
+            slotKey: activeAfter.slotKey
+        });
+    }
+    // 僅在圖鑑尚未收錄此卡時寫入，保留首位發現該卡片的成員暱稱
+    if (!cloudState.dex[chosen.id]) {
+        cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+    }
+    saveLocalDailyLock(cloudState);
+    saveDevicePullRecordToday(nick, chosen.name);
+
+    // 高潮衝刺：卡片加速發光旋轉 -> 粉金白光閃現 -> 櫻吹雪揭曉卡面
+    const chargeWrap = document.getElementById('chargeCardWrap');
+    if (chargeWrap) chargeWrap.classList.add('climax');
+    if (titleEl) titleEl.textContent = `✦ 花開揭曉・【${nick}】的小卡即將顯現！`;
+    if (hintEl) hintEl.textContent = '🌸 櫻光綻放！';
+
+    setTimeout(() => {
+        const flash = document.getElementById('flashOverlay');
+        if (flash) flash.classList.add('active');
+
+        setTimeout(() => {
+            const meterWrap = document.getElementById('pullMeterWrap');
+            if (meterWrap) meterWrap.style.display = 'none';
+
+            renderCardReveal(chosen, nick, preloadedOrientation);
+            isSummoning = false;
+            justRevealed = true;
+            refreshUI();
+            if (titleEl) titleEl.textContent = `🎉 【${nick}】抽中了【${chosen.name}】！`;
+
+            if (flash) {
+                setTimeout(() => flash.classList.remove('active'), 260);
+            }
+        }, 230);
+    }, 240);
+}
+
+function refreshUI() {
+    const sel = document.getElementById('memberSelect');
+    const nick = sel ? String(sel.value || "").trim() : "";
+    const slotInfo = getActiveSlotInfo();
+    const todayStr = slotInfo.date || getTodayKey();
+
+    const pill = document.getElementById('memberQuotaPill');
+    const titleEl = document.getElementById('stageTitle');
+    const hintEl = document.getElementById('pullMeterHint');
+
+    if (isFullDexCompleted()) {
+        pill.className = 'quota-pill completed';
+        pill.textContent = '✨ 全圖鑑已集滿（敬請期待）';
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = '🌸 恭喜花間公會全圖鑑已集滿！敬請期待新卡登場 🌸';
+            if (hintEl) hintEl.textContent = '✨ 目前圖鑑已全數解鎖，大門暫時鎖定（不消耗次數），敬請期待下一批新卡！';
+        }
+    } else if (!nick) {
+        pill.className = 'quota-pill';
+        pill.textContent = `請先選擇暱稱｜${slotInfo.slotLabel}`;
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = '✨ 先點選公會暱稱，再按住大門往下拖曳滑動 ✨';
+            if (hintEl) hintEl.textContent = '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）';
+        }
+    } else if (hasPulledToday(nick)) {
+        const prev = getPulledRecordForToday(nick) || { cardName: "花間小卡" };
+        pill.className = 'quota-pill used';
+        pill.textContent = `${nick} 本時段已抽（0/1）`;
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = `🌙 ${nick} 本時段已抽中【${prev.cardName}】，${slotInfo.nextResetLabel} 重置`;
+            if (hintEl) hintEl.textContent = `✅ ${nick} 本時段（${slotInfo.slotLabel}）次數已使用｜每日 00/08/12/20 點重置`;
+        }
+    } else if (hasDevicePulledToday()) {
+        const devRec = getDevicePullRecordToday();
+        pill.className = 'quota-pill used';
+        pill.textContent = '此裝置本時段已抽（0/1）';
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = `🔒 此裝置本時段已由【${devRec.member}】抽過卡，${slotInfo.nextResetLabel} 重置`;
+            if (hintEl) hintEl.textContent = `✅ 每台裝置每時段限抽一次（下次重置：${slotInfo.nextResetLabel}）`;
+        }
+    } else {
+        pill.className = 'quota-pill ready';
+        pill.textContent = `${nick} 本時段可抽（1/1）`;
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`;
+            if (hintEl) hintEl.textContent = `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`;
+        }
+    }
+
+    const unlockedCount = GACHA_CARDS.filter(c => Boolean(cloudState.dex && cloudState.dex[c.id])).length;
+    document.getElementById('dexUnlockedCount').textContent = unlockedCount;
+    document.getElementById('dexTotalCount').textContent = GACHA_CARDS.length;
+
+    document.getElementById('todayDateLabel').textContent = `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（重置 00/08/12/20 點）`;
+    const logList = document.getElementById('todayLogList');
+    if (!cloudState.logs || !cloudState.logs.length) {
+        logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱來抽今天第一張花間小卡吧！</div>`;
+    } else {
+        logList.innerHTML = cloudState.logs.map(entry => {
+            const hhmm = entry.time ? `<span style="opacity:.72;font-size:.74rem;margin-right:4px">${escapeHtml(String(entry.time).slice(0, 5))}</span>` : '';
+            return `<div class="log-item">
+                <span class="log-who">${hhmm}👤 ${escapeHtml(entry.member)}</span>
+                <span class="log-what">✨ ${escapeHtml(entry.cardName)}</span>
+            </div>`;
+        }).join('');
+    }
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function adaptRevealCardOrientation(img) {
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const cardEl = img.closest('.reveal-card');
+    if (!cardEl) return;
+    cardEl.classList.remove('is-landscape', 'is-portrait', 'is-square');
+    if (img.naturalWidth > img.naturalHeight * 1.05) {
+        cardEl.classList.add('is-landscape');
+    } else if (img.naturalHeight > img.naturalWidth * 1.05) {
+        cardEl.classList.add('is-portrait');
+    } else {
+        cardEl.classList.add('is-square');
+    }
+}
+
+function renderCardReveal(card, memberName, initialOrientation = "") {
+    const arena = document.getElementById('sealArena');
+    const hasRealImg = Boolean(card.img && card.img.trim());
+    const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
+    const orientCls = (hasRealImg && initialOrientation) ? ` ${initialOrientation}` : '';
+    const mediaHtml = hasRealImg
+        ? `<img class="reveal-img real-card-img" src="${imgUrl}" data-raw-path="${escapeHtml(card.img)}" alt="${escapeHtml(card.name)}"
+                onload="adaptRevealCardOrientation(this)"
+                onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}', '${escapeHtml(card.img)}')"
+                onerror="handleCardImgError(this)">`
+        : `<img class="reveal-img" src="${CARD_BACK_IMG}" alt="敬請期待" onerror="fallbackCardBack(this)">
+           <div class="coming-soon-overlay">
+               <div class="coming-soon-rune">✦</div>
+               <div class="coming-soon-badge">敬請期待</div>
+               <div class="coming-soon-sub">卡面精心繪製中<br>即將正式登場</div>
+           </div>`;
+
+    const metaSuffix = hasRealImg ? '點擊卡面可放大' : '敬請期待';
+    arena.innerHTML = `
+        <div class="seal-glow summon-hot"></div>
+        ${buildRevealBurstHtml()}
+        <div class="reveal-card${orientCls}">
+            <div class="reveal-img-wrap">
+                ${mediaHtml}
+            </div>
+            <div class="reveal-name">${escapeHtml(card.name)}</div>
+            <div class="reveal-meta">抽取者：${escapeHtml(memberName)}・${metaSuffix}</div>
+        </div>
+    `;
+    const revealedImg = arena.querySelector('.reveal-img.real-card-img');
+    if (revealedImg && revealedImg.complete && revealedImg.naturalWidth) {
+        adaptRevealCardOrientation(revealedImg);
+    }
+}
+
+function openFullDex() {
+    const grid = document.getElementById('dexGrid');
+    const summary = document.getElementById('dexSummary');
+    const dexObj = cloudState.dex || {};
+    const unlockedCount = GACHA_CARDS.filter(c => Boolean(dexObj[c.id])).length;
+
+    summary.textContent = isFullDexCompleted()
+        ? `🎉 恭喜！全圖鑑已集滿（${unlockedCount} / ${GACHA_CARDS.length} 張），敬請期待下一批新卡登場～`
+        : `圖鑑進度：已解鎖 ${unlockedCount} / ${GACHA_CARDS.length} 張（未抽出顯示「?」，已抽出顯示卡面與首位發現成員暱稱）`;
+
+    grid.innerHTML = GACHA_CARDS.map(card => {
+        const record = dexObj[card.id];
+        if (!record) {
+            return `
+                <div class="dex-slot unknown">
+                    <div class="dex-thumb-wrap">
+                        <div class="dex-question-box">?</div>
+                    </div>
+                    <div class="dex-card-name locked-name">???</div>
+                    <div class="dex-puller-tag locked-tag">尚未抽出</div>
+                </div>
+            `;
+        }
+        const pullerNick = record.pulledBy || "公會成員";
+        const hasRealImg = Boolean(card.img && card.img.trim());
+        const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
+        const thumbHtml = hasRealImg
+            ? `<img src="${imgUrl}" data-raw-path="${escapeHtml(card.img)}" alt="${escapeHtml(card.name)}"
+                    onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・首位發現：${escapeHtml(pullerNick)}', '${escapeHtml(card.img)}')"
+                    onerror="handleCardImgError(this)">`
+            : `<div class="dex-soon-card">
+                   <div class="dex-soon-star">✦</div>
+                   <div class="dex-soon-text">敬請期待</div>
+               </div>`;
+
+        return `
+            <div class="dex-slot unlocked">
+                <div class="dex-thumb-wrap">
+                    ${thumbHtml}
+                </div>
+                <div class="dex-card-name">${escapeHtml(card.name)}</div>
+                <div class="dex-puller-tag" title="首位發現：${escapeHtml(pullerNick)}">👤 ${escapeHtml(pullerNick)}</div>
+            </div>
+        `;
+    }).join('');
+
+    document.getElementById('dexModal').classList.add('open');
+}
+
+function closeFullDex() {
+    document.getElementById('dexModal').classList.remove('open');
+}
+
+function openZoom(src, caption, rawPath = '') {
+    const zImg = document.getElementById('zoomImg');
+    zImg.dataset.rawPath = rawPath || '';
+    zImg.dataset.rawStep = '0';
+    zImg.dataset.fbIdx = '0';
+    zImg.onerror = function() { handleCardImgError(this); };
+    zImg.src = src;
+    document.getElementById('zoomCaption').textContent = caption || '';
+    document.getElementById('zoomModal').classList.add('open');
+}
+
+function closeZoom() {
+    document.getElementById('zoomModal').classList.remove('open');
+}
+
+function createStarMotes() {
+    const bg = document.getElementById('fxBg');
+    if (!bg) return;
+    for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'star-mote';
+        const sz = 4 + Math.random() * 6;
+        el.style.width = sz + 'px';
+        el.style.height = sz + 'px';
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.animationDuration = (7 + Math.random() * 8) + 's';
+        el.style.animationDelay = (-Math.random() * 10) + 's';
+        bg.appendChild(el);
+    }
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeZoom();
+        closeFullDex();
+    }
+});
+
+window.addEventListener('DOMContentLoaded', async function() {
+    createStarMotes();
+    fetchClientIpOnce();
+    cloudState = loadLocalDailyLock();
+    populateMemberSelect();
+    mountGrandGate();
+    refreshUI();
+
+    const menuTask = window.HuajianMenu
+        ? window.HuajianMenu.fetchAllSeries().then(cfg => window.HuajianMenu.renderSharedSubMenu(cfg))
+        : Promise.resolve();
+
+    await Promise.all([
+        menuTask,
+        loadGachaCardsFromGitHub(),
+        loadAllMembersStateOnInit()
+    ]);
+    if (!isSummoning && !dragState) {
+        mountGrandGate();
+    }
+    refreshUI();
+
+    async function syncIfNeeded(forceTree = false) {
+        if (isSummoning || dragState) return;
+        const nowSlotKey = getCurrentSlotInfo().slotKey;
+        const slotChanged = nowSlotKey !== lastObservedSlotKey;
+        const treeStale = (Date.now() - lastCardsSyncAt) > 90000;
+        if (slotChanged || treeStale || forceTree) {
+            lastObservedSlotKey = nowSlotKey;
+            justRevealed = false;
+            await Promise.all([
+                loadGachaCardsFromGitHub(forceTree),
+                loadAllMembersStateOnInit()
+            ]);
+            if (!isSummoning && !dragState) {
+                mountGrandGate();
+                refreshUI();
+            }
+        }
+    }
+
+    // 停留在頁面跨過重置時段（00:00 / 08:00 / 12:00 / 20:00）時自動解鎖大門
+    setInterval(() => { syncIfNeeded(false); }, 30000);
+
+    // 手機 Safari 從背景切回或從快取恢復分頁時自動同步最新卡池與時段
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) syncIfNeeded(true);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncIfNeeded(false);
+    });
+});
+</script>
+</body>
+</html>

@@ -171,6 +171,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 
 .dex-thumb-wrap{position:relative;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#331a59 0%,#110921 85%);display:flex;align-items:center;justify-content:center;margin-bottom:8px;border:1px solid rgba(255,255,255,.12)}
 .dex-thumb-wrap img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.dex-retired-badge{position:absolute;top:5px;right:5px;z-index:2;padding:1px 6px;border-radius:999px;font-size:.66rem;font-weight:900;background:rgba(15,8,28,.82);color:#fde047;border:1px solid rgba(250,204,21,.65);letter-spacing:.5px;pointer-events:none}
 .dex-soon-card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;gap:4px;background:linear-gradient(160deg,rgba(147,51,234,.28),rgba(219,39,119,.22))}
 .dex-soon-star{font-size:1.4rem;color:#fde047}
 .dex-soon-text{font-size:.76rem;font-weight:900;color:#fef08a;background:rgba(15,8,28,.75);border:1px solid rgba(250,204,21,.5);padding:2px 8px;border-radius:999px;letter-spacing:.5px}
@@ -214,7 +215,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261205_v1";
+const SITE_VERSION = "20261205_v2";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -241,8 +242,8 @@ const SITE_VERSION = "20261205_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261205_v1"></script>
-<script src="leaderboard-config.js?v=20261205_v1"></script>
+<script src="site-menu.js?v=20261205_v2"></script>
+<script src="leaderboard-config.js?v=20261205_v2"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -306,18 +307,18 @@ const SITE_VERSION = "20261205_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261205_v1"></script>
+<script src="menu-sync.js?v=20261205_v2"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261205_v1";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261205_v1";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261205_v2";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261205_v2";
 const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.jpg?v=20261205_v1",
-    "抽卡卡背.JPG?v=20261205_v1",
-    "抽卡卡背.png?v=20261205_v1",
-    "角色圖鑑/抽卡卡背.jpg?v=20261205_v1",
-    "角色圖鑑/抽卡卡背.JPG?v=20261205_v1",
-    "角色圖鑑/抽卡卡背.png?v=20261205_v1"
+    "抽卡卡背.jpg?v=20261205_v2",
+    "抽卡卡背.JPG?v=20261205_v2",
+    "抽卡卡背.png?v=20261205_v2",
+    "角色圖鑑/抽卡卡背.jpg?v=20261205_v2",
+    "角色圖鑑/抽卡卡背.JPG?v=20261205_v2",
+    "角色圖鑑/抽卡卡背.png?v=20261205_v2"
 ];
 
 function fallbackCardBack(img) {
@@ -347,11 +348,11 @@ const GUILD_MEMBERS = [
     "狼", "EE", "夜夜", "乖乖呦", "夜影", "閃閃", "鼠鼠", "貝貝", "Yang", "露璐",
     "金冬狗", "茶茶", "百百", "米米", "百變", "夜悾", "貓龍", "星隕", "回皿回", "恩匹西",
     "牛肉包", "鴿子", "哩麥悶", "村村", "霜霜", "秋月", "兔兔呦", "糖糖", "鬼見愁", "睡喵",
-    "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM","阿龍","歐森", "喵來"
+    "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM", "喵來"
 ];
 
 const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261205_v1";
+const GACHA_CARD_VER = "20261205_v2";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -385,11 +386,11 @@ function parseGachaFilename(fileName) {
         base = orderMatch[2].trim();
     }
 
-    // 2. 解析結尾權重 _w數字（支援千分比整數或小數，例如 _w5、_w150、_w2.5）
+    // 2. 解析結尾權重 _w數字（支援 _w0 停抽與千分比整數/小數，例如 _w0、_w5、_w150、_w2.5）
     const weightMatch = base.match(/^(.*?)[_\-\s]*[wW](\d+(?:\.\d+)?)$/);
     if (weightMatch && weightMatch[1].trim()) {
         const parsedW = parseFloat(weightMatch[2]);
-        if (!isNaN(parsedW) && parsedW > 0) {
+        if (!isNaN(parsedW) && parsedW >= 0) {
             weight = parsedW;
             base = weightMatch[1].trim();
         }
@@ -426,7 +427,7 @@ function parseGachaCardsFromTree(tree) {
     return list;
 }
 
-const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v1";
+const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v2";
 let lastCardsSyncAt = 0;
 
 async function loadGachaCardsFromGitHub(bypassCache = false) {
@@ -728,10 +729,27 @@ function hasPulledToday(nick) {
     return Boolean(getPulledRecordForToday(nick));
 }
 
-function isFullDexCompleted() {
-    if (!Array.isArray(GACHA_CARDS) || GACHA_CARDS.length === 0) return false;
+function getDrawableCards() {
+    if (!Array.isArray(GACHA_CARDS)) return [];
+    return GACHA_CARDS.filter(c => Number(c.weight) > 0);
+}
+
+function hasDrawableCards() {
+    return getDrawableCards().length > 0;
+}
+
+function getVisibleDexCards() {
+    if (!Array.isArray(GACHA_CARDS)) return [];
     const dexObj = cloudState.dex || {};
-    return GACHA_CARDS.every(c => Boolean(dexObj[c.id]));
+    // 權重 > 0 的卡片全部顯示；權重為 0（_w0 停抽）的卡片僅在已解鎖時保留於圖鑑展示
+    return GACHA_CARDS.filter(c => Number(c.weight) > 0 || Boolean(dexObj[c.id]));
+}
+
+function isFullDexCompleted() {
+    const drawable = getDrawableCards();
+    if (drawable.length === 0) return false;
+    const dexObj = cloudState.dex || {};
+    return drawable.every(c => Boolean(dexObj[c.id]));
 }
 
 function applyServerState(data) {
@@ -852,13 +870,16 @@ async function loadAllMembersStateOnInit() {
 }
 
 function pickWeightedCard() {
-    const total = GACHA_CARDS.reduce((sum, c) => sum + c.weight, 0);
+    const pool = getDrawableCards();
+    if (pool.length === 0) return null;
+    const total = pool.reduce((sum, c) => sum + Number(c.weight), 0);
     let r = Math.random() * total;
-    for (const c of GACHA_CARDS) {
-        if (r < c.weight) return c;
-        r -= c.weight;
+    for (const c of pool) {
+        const w = Number(c.weight);
+        if (r < w) return c;
+        r -= w;
     }
-    return GACHA_CARDS[GACHA_CARDS.length - 1];
+    return pool[pool.length - 1];
 }
 
 function populateMemberSelect() {
@@ -943,19 +964,25 @@ function mountGrandGate() {
     const sel = document.getElementById('memberSelect');
     const nick = sel ? String(sel.value || "").trim() : "";
     const completed = isFullDexCompleted();
+    const poolEmpty = !hasDrawableCards();
     const deviceLocked = hasDevicePulledToday();
-    const canDrag = !completed && !deviceLocked && Boolean(nick) && !hasPulledToday(nick);
+    const canDrag = !completed && !poolEmpty && !deviceLocked && Boolean(nick) && !hasPulledToday(nick);
     const gateTitle = completed
         ? '全圖鑑已集滿，敬請期待新卡登場'
-        : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇本時段尚未抽卡的暱稱');
+        : (poolEmpty
+            ? '目前卡池調整中，敬請期待新卡登場'
+            : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇本時段尚未抽卡的暱稱'));
     const guideHtml = completed
         ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 圖鑑已集滿</div>
            <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
-        : `<div class="drag-pill">往下拖曳滑動開門</div>
+        : (poolEmpty
+            ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 卡池調整中</div>
+               <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
+            : `<div class="drag-pill">往下拖曳滑動開門</div>
            <div class="drag-arrow-stack">
                <span>▼</span>
                <span>▼</span>
-           </div>`;
+           </div>`);
 
     arena.innerHTML = `
         <div class="seal-glow" id="sealGlow"></div>
@@ -996,6 +1023,10 @@ function bindGateDragEvents() {
 
         if (isFullDexCompleted()) {
             showToast("🌸 花間全圖鑑已集滿！敬請期待新卡登場，不會消耗今日次數喔～");
+            return;
+        }
+        if (!hasDrawableCards()) {
+            showToast("🌸 目前卡池調整中，敬請期待新卡登場，不會消耗本時段次數喔～");
             return;
         }
         const sel = document.getElementById('memberSelect');
@@ -1126,6 +1157,12 @@ async function completeSingleCardSummon(nick) {
         showToast("🌸 花間全圖鑑已集滿！敬請期待新卡登場～");
         return;
     }
+    if (!hasDrawableCards()) {
+        mountGrandGate();
+        refreshUI();
+        showToast("🌸 目前卡池調整中，暫無可抽取卡片，不會消耗本時段次數喔～");
+        return;
+    }
     const slotInfo = getActiveSlotInfo();
     if (hasPulledToday(nick)) {
         mountGrandGate();
@@ -1156,6 +1193,13 @@ async function completeSingleCardSummon(nick) {
     }
 
     const chosen = pickWeightedCard();
+    if (!chosen) {
+        isSummoning = false;
+        mountGrandGate();
+        refreshUI();
+        showToast("🌸 目前卡池調整中，暫無可抽取卡片，不會消耗本時段次數喔～");
+        return;
+    }
     const today = getTodayKey();
     // 趁 3D 旋轉蓄力期間預先載入抽中卡片，揭曉瞬間就能直接取得正確橫直比例不閃跳
     let preloadedOrientation = "";
@@ -1267,6 +1311,13 @@ function refreshUI() {
             titleEl.textContent = '🌸 恭喜花間公會全圖鑑已集滿！敬請期待新卡登場 🌸';
             if (hintEl) hintEl.textContent = '✨ 目前圖鑑已全數解鎖，大門暫時鎖定（不消耗次數），敬請期待下一批新卡！';
         }
+    } else if (!hasDrawableCards()) {
+        pill.className = 'quota-pill completed';
+        pill.textContent = '🌸 卡池調整中（敬請期待）';
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = '🌸 目前卡池調整中，敬請期待新卡登場 🌸';
+            if (hintEl) hintEl.textContent = '✨ 卡池暫時關閉中（不消耗本時段次數），敬請期待新卡開放！';
+        }
     } else if (!nick) {
         pill.className = 'quota-pill';
         pill.textContent = `請先選擇暱稱｜${slotInfo.slotLabel}`;
@@ -1299,9 +1350,10 @@ function refreshUI() {
         }
     }
 
-    const unlockedCount = GACHA_CARDS.filter(c => Boolean(cloudState.dex && cloudState.dex[c.id])).length;
+    const visibleDexCards = getVisibleDexCards();
+    const unlockedCount = visibleDexCards.filter(c => Boolean(cloudState.dex && cloudState.dex[c.id])).length;
     document.getElementById('dexUnlockedCount').textContent = unlockedCount;
-    document.getElementById('dexTotalCount').textContent = GACHA_CARDS.length;
+    document.getElementById('dexTotalCount').textContent = visibleDexCards.length;
 
     document.getElementById('todayDateLabel').textContent = `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（重置 00/08/12/20 點）`;
     const logList = document.getElementById('todayLogList');
@@ -1379,13 +1431,14 @@ function openFullDex() {
     const grid = document.getElementById('dexGrid');
     const summary = document.getElementById('dexSummary');
     const dexObj = cloudState.dex || {};
-    const unlockedCount = GACHA_CARDS.filter(c => Boolean(dexObj[c.id])).length;
+    const visibleDexCards = getVisibleDexCards();
+    const unlockedCount = visibleDexCards.filter(c => Boolean(dexObj[c.id])).length;
 
     summary.textContent = isFullDexCompleted()
-        ? `🎉 恭喜！全圖鑑已集滿（${unlockedCount} / ${GACHA_CARDS.length} 張），敬請期待下一批新卡登場～`
-        : `圖鑑進度：已解鎖 ${unlockedCount} / ${GACHA_CARDS.length} 張（未抽出顯示「?」，已抽出顯示卡面與首位發現成員暱稱）`;
+        ? `🎉 恭喜！全圖鑑已集滿（${unlockedCount} / ${visibleDexCards.length} 張），敬請期待下一批新卡登場～`
+        : `圖鑑進度：已解鎖 ${unlockedCount} / ${visibleDexCards.length} 張（未抽出顯示「?」，已抽出顯示卡面與首位發現成員暱稱）`;
 
-    grid.innerHTML = GACHA_CARDS.map(card => {
+    grid.innerHTML = visibleDexCards.map(card => {
         const record = dexObj[card.id];
         if (!record) {
             return `
@@ -1399,11 +1452,14 @@ function openFullDex() {
             `;
         }
         const pullerNick = record.pulledBy || "公會成員";
+        const isRetired = Number(card.weight) <= 0;
+        const retiredBadge = isRetired ? `<span class="dex-retired-badge">絕版</span>` : '';
         const hasRealImg = Boolean(card.img && card.img.trim());
         const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
+        const zoomLabel = `${escapeHtml(card.name)}・首位發現：${escapeHtml(pullerNick)}${isRetired ? '（已停抽）' : ''}`;
         const thumbHtml = hasRealImg
             ? `<img src="${imgUrl}" data-raw-path="${escapeHtml(card.img)}" alt="${escapeHtml(card.name)}"
-                    onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・首位發現：${escapeHtml(pullerNick)}', '${escapeHtml(card.img)}')"
+                    onclick="openZoom(this.currentSrc || '${imgUrl}', '${zoomLabel}', '${escapeHtml(card.img)}')"
                     onerror="handleCardImgError(this)">`
             : `<div class="dex-soon-card">
                    <div class="dex-soon-star">✦</div>
@@ -1413,10 +1469,11 @@ function openFullDex() {
         return `
             <div class="dex-slot unlocked">
                 <div class="dex-thumb-wrap">
+                    ${retiredBadge}
                     ${thumbHtml}
                 </div>
                 <div class="dex-card-name">${escapeHtml(card.name)}</div>
-                <div class="dex-puller-tag" title="首位發現：${escapeHtml(pullerNick)}">👤 ${escapeHtml(pullerNick)}</div>
+                <div class="dex-puller-tag" title="首位發現：${escapeHtml(pullerNick)}${isRetired ? '（已停抽）' : ''}">👤 ${escapeHtml(pullerNick)}</div>
             </div>
         `;
     }).join('');
