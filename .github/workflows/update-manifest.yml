@@ -1,0 +1,97 @@
+name: Update Repo Tree Manifest
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - 'repo-tree.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-repo-tree-manifest
+  cancel-in-progress: false
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Generate repo-tree.json
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, time
+          from datetime import datetime, timezone
+
+          ALLOWED_EXTS = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.txt', '.md'}
+          SKIP_DIRS = {'.git', '.github', 'node_modules'}
+
+          tree = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
+              for fname in sorted(files):
+                  if fname.startswith('.'):
+                      continue
+                  ext = os.path.splitext(fname)[1].lower()
+                  if ext not in ALLOWED_EXTS:
+                      continue
+                  rel = os.path.relpath(os.path.join(root, fname), '.').replace(os.sep, '/')
+                  tree.append({"path": rel, "type": "blob"})
+
+          tree.sort(key=lambda x: x["path"])
+
+          old_tree = None
+          if os.path.exists('repo-tree.json'):
+              try:
+                  with open('repo-tree.json', 'r', encoding='utf-8') as f:
+                      old_data = json.load(f)
+                  old_tree = old_data.get('tree')
+              except Exception:
+                  old_tree = None
+
+          force_run = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+          if old_tree == tree and not force_run:
+              print(f"No asset file changes detected ({len(tree)} files). Skipping update.")
+          else:
+              now_ms = int(time.time() * 1000)
+              payload = {
+                  "generatedAt": now_ms,
+                  "updatedIso": datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                  "count": len(tree),
+                  "tree": tree
+              }
+              with open('repo-tree.json', 'w', encoding='utf-8') as f:
+                  json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
+              print(f"Wrote repo-tree.json with {len(tree)} files (generatedAt={now_ms}).")
+          PYEOF
+
+      - name: Commit and push repo-tree.json
+        id: commit_manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo-tree.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "repo-tree.json unchanged, nothing to commit."
+          else
+            git commit -m "chore: auto-update repo-tree.json [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger GitHub Pages rebuild (best effort)
+        if: steps.commit_manifest.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="./favicon.ico?v=20261205">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>花間小憩 - 花間夜櫻抽卡</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei","Rounded Mplus 1c",sans-serif}
 body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 100%);color:#f8f4ff;line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;padding-bottom:84px}
@@ -23,6 +23,9 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .panel-title{font-size:1.05rem;font-weight:900;color:#f3e8ff;letter-spacing:.5px}
 .panel-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .shared-badge{font-size:.76rem;font-weight:900;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:3px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(245,158,11,.3)}
+.sync-pool-btn{border:1.5px solid rgba(216,180,254,.45);background:rgba(255,255,255,.08);color:#f3e8ff;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px}
+.sync-pool-btn:hover:not(:disabled){background:rgba(192,132,252,.25);border-color:#fde047;color:#fde047}
+.sync-pool-btn:disabled{opacity:.6;cursor:wait}
 
 .member-picker-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .member-select{flex:1;min-width:190px;padding:10px 14px;border-radius:16px;border:2px solid #c084fc;background:#1a102e;color:#fff;font-size:.92rem;font-weight:800;outline:none;cursor:pointer}
@@ -216,7 +219,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261205_v2";
+const SITE_VERSION = "20261206_v1";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -243,8 +246,8 @@ const SITE_VERSION = "20261205_v2";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261205_v2"></script>
-<script src="leaderboard-config.js?v=20261205_v2"></script>
+<script src="site-menu.js?v=20261206_v1"></script>
+<script src="leaderboard-config.js?v=20261206_v1"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -252,6 +255,7 @@ const SITE_VERSION = "20261205_v2";
             <div class="panel-title">🌸 花間抽卡・往下拖曳滑動開門</div>
             <div class="panel-actions">
                 <span class="shared-badge">✨ 花間公會共同圖鑑</span>
+                <button type="button" class="sync-pool-btn" id="syncPoolBtn" onclick="syncGachaManual()" title="重新同步最新卡池與公會圖鑑">🔄 同步</button>
             </div>
         </div>
         <div class="member-picker-row">
@@ -308,18 +312,18 @@ const SITE_VERSION = "20261205_v2";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261205_v2"></script>
+<script src="menu-sync.js?v=20261206_v1"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261205_v2";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261205_v2";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261206_v1";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261206_v1";
 const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.jpg?v=20261205_v2",
-    "抽卡卡背.JPG?v=20261205_v2",
-    "抽卡卡背.png?v=20261205_v2",
-    "角色圖鑑/抽卡卡背.jpg?v=20261205_v2",
-    "角色圖鑑/抽卡卡背.JPG?v=20261205_v2",
-    "角色圖鑑/抽卡卡背.png?v=20261205_v2"
+    "抽卡卡背.jpg?v=20261206_v1",
+    "抽卡卡背.JPG?v=20261206_v1",
+    "抽卡卡背.png?v=20261206_v1",
+    "角色圖鑑/抽卡卡背.jpg?v=20261206_v1",
+    "角色圖鑑/抽卡卡背.JPG?v=20261206_v1",
+    "角色圖鑑/抽卡卡背.png?v=20261206_v1"
 ];
 
 function fallbackCardBack(img) {
@@ -353,7 +357,7 @@ const GUILD_MEMBERS = [
 ];
 
 const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261205_v2";
+const GACHA_CARD_VER = "20261206_v1";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -428,7 +432,7 @@ function parseGachaCardsFromTree(tree) {
     return list;
 }
 
-const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v2";
+const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v3";
 let lastCardsSyncAt = 0;
 
 async function loadGachaCardsFromGitHub(bypassCache = false) {
@@ -863,7 +867,7 @@ async function loadAllMembersStateOnInit() {
         // 網路異常時安靜使用本機已合併狀態，不跳出制式錯誤
     } finally {
         isInitialLoading = false;
-        if (!isSummoning && !dragState) {
+        if (!isSummoning && !dragState && !justRevealed) {
             mountGrandGate();
         }
         refreshUI();
@@ -1548,22 +1552,36 @@ window.addEventListener('DOMContentLoaded', async function() {
 
     async function syncIfNeeded(forceTree = false) {
         if (isSummoning || dragState) return;
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return;
         const nowSlotKey = getCurrentSlotInfo().slotKey;
         const slotChanged = nowSlotKey !== lastObservedSlotKey;
-        const treeStale = (Date.now() - lastCardsSyncAt) > 90000;
+        const treeStale = (Date.now() - lastCardsSyncAt) > 60000;
         if (slotChanged || treeStale || forceTree) {
             lastObservedSlotKey = nowSlotKey;
-            justRevealed = false;
+            const shouldRemountGate = slotChanged || forceTree || !justRevealed;
+            if (shouldRemountGate) justRevealed = false;
             await Promise.all([
                 loadGachaCardsFromGitHub(forceTree),
                 loadAllMembersStateOnInit()
             ]);
             if (!isSummoning && !dragState) {
-                mountGrandGate();
+                if (shouldRemountGate) mountGrandGate();
                 refreshUI();
             }
         }
     }
+
+    window.syncGachaManual = async function() {
+        if (isSummoning || dragState) return;
+        const btn = document.getElementById('syncPoolBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中'; }
+        try {
+            await syncIfNeeded(true);
+            showToast(`✨ 已同步最新卡池（目前共 ${getVisibleDexCards().length} 張圖鑑）`);
+        } finally {
+            if (btn) { btn.disabled = false; btn.textContent = '🔄 同步'; }
+        }
+    };
 
     // 停留在頁面跨過重置時段（00:00 / 08:00 / 12:00 / 20:00）時自動解鎖大門
     setInterval(() => { syncIfNeeded(false); }, 30000);
