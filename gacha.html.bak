@@ -26,6 +26,8 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .sync-pool-btn{border:1.5px solid rgba(216,180,254,.45);background:rgba(255,255,255,.08);color:#f3e8ff;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px}
 .sync-pool-btn:hover:not(:disabled){background:rgba(192,132,252,.25);border-color:#fde047;color:#fde047}
 .sync-pool-btn:disabled{opacity:.6;cursor:wait}
+.redeem-open-btn{border:1.5px solid rgba(250,204,21,.68);background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(219,39,119,.24));color:#fef08a;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px}
+.redeem-open-btn:hover{background:linear-gradient(135deg,#f59e0b,#db2777);border-color:#fef08a;color:#fff;transform:translateY(-1px)}
 
 .member-picker-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .member-select{flex:1;min-width:190px;padding:10px 14px;border-radius:16px;border:2px solid #c084fc;background:#1a102e;color:#fff;font-size:.92rem;font-weight:800;outline:none;cursor:pointer}
@@ -34,6 +36,15 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .quota-pill.ready{border-color:#34d399;color:#6ee7b7;background:rgba(16,185,129,.14)}
 .quota-pill.used{border-color:#fb7185;color:#fda4af;background:rgba(244,63,94,.14)}
 .quota-pill.completed{border-color:#facc15;color:#fef08a;background:rgba(250,204,21,.16)}
+
+/* 額外獲得次數與當日滿3抽進度條 */
+.extra-draws-bar{margin-top:10px;padding:9px 14px;border-radius:16px;border:1.5px solid rgba(216,180,254,.28);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;font-weight:800;color:#e9d5ff;transition:.2s}
+.extra-draws-bar.has-bonus{border-color:rgba(250,204,21,.7);background:linear-gradient(135deg,rgba(250,204,21,.14),rgba(236,72,153,.12));box-shadow:0 4px 14px rgba(250,204,21,.12)}
+.extra-draws-main{display:inline-flex;align-items:center;gap:6px;color:#fef08a;font-weight:900}
+.extra-draws-num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:1px 8px;border-radius:999px;background:rgba(250,204,21,.22);border:1px solid rgba(250,204,21,.55);color:#fde047;font-size:.9rem;font-weight:900}
+.extra-draws-sub{font-size:.74rem;color:#d8b4fe;font-weight:700}
+.daily-milestone-chip{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;background:rgba(192,132,252,.14);border:1px solid rgba(216,180,254,.35);color:#e9d5ff}
+.daily-milestone-chip.done{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.55);color:#6ee7b7}
 
 /* 往下拉開大門抽卡舞台 */
 .gacha-stage{position:relative;background:linear-gradient(180deg,rgba(45,24,78,.94) 0%,rgba(18,10,34,.98) 100%);border:2.5px solid rgba(250,204,21,.5);border-radius:28px;padding:22px 16px 26px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.6),inset 0 0 36px rgba(168,85,247,.2);overflow:hidden}
@@ -142,6 +153,8 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 
 .reveal-name{font-size:1.15rem;font-weight:900;color:#fde047;margin-bottom:3px}
 .reveal-meta{font-size:.78rem;color:#e9d5ff;font-weight:700}
+.reveal-extra-btn{margin-top:11px;width:100%;padding:9px 14px;border-radius:14px;border:1.5px solid #fde047;background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;font-size:.86rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(219,39,119,.38);transition:.2s}
+.reveal-extra-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
 
 /* 今日抽卡紀錄牆 */
 .log-card{background:rgba(28,18,48,.88);backdrop-filter:blur(10px);border:2px solid rgba(216,180,254,.28);border-radius:24px;padding:16px 18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -197,6 +210,23 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .zoom-card img{max-width:90vw;max-height:78vh;max-height:78dvh;width:auto;height:auto;object-fit:contain;border-radius:14px;display:block;margin:0 auto}
 .zoom-caption{margin-top:10px;font-size:.92rem;font-weight:900;color:#fde047;word-break:break-word}
 
+/* 兌換碼彈窗 */
+.redeem-modal{display:none;position:fixed;inset:0;background:rgba(10,6,20,.78);backdrop-filter:blur(4px);z-index:180;align-items:center;justify-content:center;padding:16px}
+.redeem-modal.open{display:flex}
+.redeem-dialog{background:#1d1233;border:2.5px solid #c084fc;border-radius:24px;width:100%;max-width:410px;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.68)}
+.redeem-body{padding:18px 20px 20px;text-align:left}
+.redeem-member-line{font-size:.84rem;font-weight:800;color:#e9d5ff;margin-bottom:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(216,180,254,.22)}
+.redeem-member-line b{color:#fde047}
+.redeem-input{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #c084fc;background:#120a24;color:#fff;font-size:1rem;font-weight:900;letter-spacing:1.2px;outline:none;text-transform:uppercase;margin-bottom:10px}
+.redeem-input:focus{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.2)}
+.redeem-hint{font-size:.76rem;color:#c4b5fd;font-weight:700;margin-bottom:12px;line-height:1.45}
+.redeem-status{min-height:20px;font-size:.82rem;font-weight:800;margin-bottom:10px;line-height:1.45}
+.redeem-status.err{color:#fda4af}
+.redeem-status.ok{color:#6ee7b7}
+.redeem-submit-btn{width:100%;padding:11px 16px;border-radius:16px;border:none;background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;font-size:.94rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(219,39,119,.35);transition:.2s}
+.redeem-submit-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
+.redeem-submit-btn:disabled{opacity:.6;cursor:wait}
+
 @media(max-width:560px){
     body{padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))}
     .wrap{margin:12px auto 30px;padding:0 12px}
@@ -219,7 +249,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261206_v1";
+const SITE_VERSION = "20261206_v2";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -246,8 +276,8 @@ const SITE_VERSION = "20261206_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261206_v1"></script>
-<script src="leaderboard-config.js?v=20261206_v1"></script>
+<script src="site-menu.js?v=20261206_v2"></script>
+<script src="leaderboard-config.js?v=20261206_v2"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -255,6 +285,7 @@ const SITE_VERSION = "20261206_v1";
             <div class="panel-title">🌸 花間抽卡・往下拖曳滑動開門</div>
             <div class="panel-actions">
                 <span class="shared-badge">✨ 花間公會共同圖鑑</span>
+                <button type="button" class="redeem-open-btn" id="redeemOpenBtn" onclick="openRedeemModal()" title="輸入兌換碼領取額外獲得次數">🎁 兌換碼</button>
                 <button type="button" class="sync-pool-btn" id="syncPoolBtn" onclick="syncGachaManual()" title="重新同步最新卡池與公會圖鑑">🔄 同步</button>
             </div>
         </div>
@@ -263,6 +294,15 @@ const SITE_VERSION = "20261206_v1";
                 <option value="">-- 請先點選你的公會暱稱 --</option>
             </select>
             <div class="quota-pill" id="memberQuotaPill">請先選擇暱稱</div>
+        </div>
+        <div class="extra-draws-bar" id="extraDrawsBar">
+            <div class="extra-draws-main">
+                <span>🎟️ 額外獲得次數：</span>
+                <span class="extra-draws-num" id="extraDrawsCount">--</span>
+                <span>次</span>
+                <span class="extra-draws-sub">（不限時段）</span>
+            </div>
+            <div class="daily-milestone-chip" id="dailyMilestoneChip">📅 當日抽滿 3 次贈 1 次免費抽</div>
         </div>
     </div>
 
@@ -304,6 +344,22 @@ const SITE_VERSION = "20261206_v1";
     </div>
 </div>
 
+<div class="redeem-modal" id="redeemModal" onclick="if(event.target===this) closeRedeemModal()">
+    <div class="redeem-dialog">
+        <div class="dex-hd">
+            <h3>🎁 兌換額外獲得次數</h3>
+            <button type="button" class="dex-close" onclick="closeRedeemModal()" aria-label="關閉兌換碼視窗">✕</button>
+        </div>
+        <div class="redeem-body">
+            <div class="redeem-member-line" id="redeemMemberLine">👤 領取成員：<b>尚未選擇</b></div>
+            <input type="text" id="redeemCodeInput" class="redeem-input" placeholder="請輸入兌換碼" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter') submitRedeemCode()">
+            <div class="redeem-hint">✨ 兌換成功後會直接匯入「額外獲得次數」，不受時段限制且可跨日累積使用。</div>
+            <div class="redeem-status" id="redeemStatusMsg"></div>
+            <button type="button" class="redeem-submit-btn" id="redeemSubmitBtn" onclick="submitRedeemCode()">✨ 立即兌換</button>
+        </div>
+    </div>
+</div>
+
 <div class="zoom-modal" id="zoomModal" onclick="if(event.target===this) closeZoom()">
     <div class="zoom-card">
         <button type="button" class="dex-close" onclick="closeZoom()" style="position:absolute;top:-12px;right:-12px;background:#9333ea;border-color:#fde047" aria-label="關閉放大">✕</button>
@@ -312,18 +368,18 @@ const SITE_VERSION = "20261206_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261206_v1"></script>
+<script src="menu-sync.js?v=20261206_v2"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261206_v1";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261206_v1";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261206_v2";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261206_v2";
 const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.jpg?v=20261206_v1",
-    "抽卡卡背.JPG?v=20261206_v1",
-    "抽卡卡背.png?v=20261206_v1",
-    "角色圖鑑/抽卡卡背.jpg?v=20261206_v1",
-    "角色圖鑑/抽卡卡背.JPG?v=20261206_v1",
-    "角色圖鑑/抽卡卡背.png?v=20261206_v1"
+    "抽卡卡背.jpg?v=20261206_v2",
+    "抽卡卡背.JPG?v=20261206_v2",
+    "抽卡卡背.png?v=20261206_v2",
+    "角色圖鑑/抽卡卡背.jpg?v=20261206_v2",
+    "角色圖鑑/抽卡卡背.JPG?v=20261206_v2",
+    "角色圖鑑/抽卡卡背.png?v=20261206_v2"
 ];
 
 function fallbackCardBack(img) {
@@ -357,7 +413,7 @@ const GUILD_MEMBERS = [
 ];
 
 const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261206_v1";
+const GACHA_CARD_VER = "20261206_v2";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -630,6 +686,8 @@ let cloudState = {
     slotLabel: _initSlot.slotLabel,
     nextResetLabel: _initSlot.nextResetLabel,
     byMember: {},
+    bonusByMember: {},
+    dailyProgress: {},
     logs: [],
     dex: {}
 };
@@ -659,16 +717,32 @@ function loadLocalDailyLock() {
     const curSlot = getCurrentSlotInfo();
     try {
         const raw = JSON.parse(localStorage.getItem(LOCAL_DAILY_LOCK_KEY) || "null");
-        if (raw && normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs) && raw.dex) {
-            const sameSlot = raw.slotKey === curSlot.slotKey;
+        if (raw && typeof raw === "object") {
+            const savedBonus = (raw.bonusByMember && typeof raw.bonusByMember === "object") ? raw.bonusByMember : {};
+            if (normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs) && raw.dex) {
+                const sameSlot = raw.slotKey === curSlot.slotKey;
+                return {
+                    date: curSlot.date,
+                    slotKey: curSlot.slotKey,
+                    slotLabel: curSlot.slotLabel,
+                    nextResetLabel: curSlot.nextResetLabel,
+                    byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
+                    bonusByMember: savedBonus,
+                    dailyProgress: (raw.dailyProgress && typeof raw.dailyProgress === "object") ? raw.dailyProgress : {},
+                    logs: raw.logs,
+                    dex: raw.dex
+                };
+            }
             return {
                 date: curSlot.date,
                 slotKey: curSlot.slotKey,
                 slotLabel: curSlot.slotLabel,
                 nextResetLabel: curSlot.nextResetLabel,
-                byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
-                logs: raw.logs,
-                dex: raw.dex
+                byMember: {},
+                bonusByMember: savedBonus,
+                dailyProgress: {},
+                logs: [],
+                dex: (raw.dex && typeof raw.dex === "object") ? raw.dex : {}
             };
         }
     } catch (e) {}
@@ -678,6 +752,8 @@ function loadLocalDailyLock() {
         slotLabel: curSlot.slotLabel,
         nextResetLabel: curSlot.nextResetLabel,
         byMember: {},
+        bonusByMember: {},
+        dailyProgress: {},
         logs: [],
         dex: {}
     };
@@ -693,6 +769,8 @@ function saveLocalDailyLock(st) {
             slotLabel: st.slotLabel || curSlot.slotLabel,
             nextResetLabel: st.nextResetLabel || curSlot.nextResetLabel,
             byMember: st.byMember || {},
+            bonusByMember: st.bonusByMember || {},
+            dailyProgress: st.dailyProgress || {},
             logs: Array.isArray(st.logs) ? st.logs : [],
             dex: st.dex || {}
         }));
@@ -716,6 +794,7 @@ function getPulledRecordForToday(nick) {
     if (Array.isArray(cloudState.logs)) {
         for (const entry of cloudState.logs) {
             if (!entry) continue;
+            if (String(entry.source || "").trim() === "額外獲得") continue;
             const eMember = String(entry.member || "").trim();
             const eSlotKey = entry.slotKey || getSlotKeyFromDateTime(entry.date || activeSlot.date, entry.time || "");
             if (eMember === cleanNick && eSlotKey === activeSlot.slotKey) {
@@ -732,6 +811,75 @@ function getPulledRecordForToday(nick) {
 
 function hasPulledToday(nick) {
     return Boolean(getPulledRecordForToday(nick));
+}
+
+function getMemberExtraDraws(nick) {
+    const cleanNick = String(nick || "").trim();
+    if (!cleanNick || !cloudState || !cloudState.bonusByMember) return 0;
+    const val = cloudState.bonusByMember[cleanNick];
+    return Math.max(0, Math.floor(Number(val || 0)) || 0);
+}
+
+function getMemberDailyProgress(nick) {
+    const cleanNick = String(nick || "").trim();
+    const target = 3;
+    if (!cleanNick) return { count: 0, target, rewarded: false };
+    const activeDate = getActiveSlotInfo().date;
+    if (cloudState && cloudState.date === activeDate && cloudState.dailyProgress && cloudState.dailyProgress[cleanNick]) {
+        const p = cloudState.dailyProgress[cleanNick];
+        return {
+            count: Math.max(0, Math.floor(Number(p.count || 0)) || 0),
+            target: Math.max(1, Math.floor(Number(p.target || target)) || target),
+            rewarded: Boolean(p.rewarded)
+        };
+    }
+    // 本機即時推算（若後端資料尚未同步完畢）
+    const slotSet = {};
+    if (cloudState && Array.isArray(cloudState.logs)) {
+        cloudState.logs.forEach(entry => {
+            if (!entry) return;
+            if (String(entry.source || "").trim() === "額外獲得") return;
+            const eDate = normalizeDateStr(entry.date) || activeDate;
+            const eMember = String(entry.member || "").trim();
+            if (eDate === activeDate && eMember === cleanNick) {
+                const sk = entry.slotKey || getSlotKeyFromDateTime(eDate, entry.time || "");
+                if (sk) slotSet[sk] = true;
+            }
+        });
+    }
+    const cnt = Object.keys(slotSet).length;
+    return { count: cnt, target, rewarded: cnt >= target };
+}
+
+function getDrawAvailability(nick) {
+    const cleanNick = String(nick || "").trim();
+    if (isFullDexCompleted()) return { canDraw: false, mode: "none", reason: "DEX_FULL", extraCount: 0 };
+    if (!hasDrawableCards()) return { canDraw: false, mode: "none", reason: "POOL_EMPTY", extraCount: 0 };
+    if (!cleanNick) return { canDraw: false, mode: "none", reason: "NO_NICK", extraCount: 0 };
+
+    const slotPulled = hasPulledToday(cleanNick);
+    const devRec = getDevicePullRecordToday();
+    const extraCount = getMemberExtraDraws(cleanNick);
+
+    // 若此裝置本時段是由「另一位成員」抽過免費卡，禁止切換別人的暱稱來抽免費或動用他人的額外次數
+    if (devRec && devRec.member !== cleanNick) {
+        return { canDraw: false, mode: "none", reason: "DEVICE_LOCKED", devRec, extraCount };
+    }
+
+    // 1. 優先消耗本時段免費 1 抽
+    if (!slotPulled && !devRec) {
+        return { canDraw: true, mode: "slot", reason: "OK", extraCount };
+    }
+
+    // 2. 本時段免費額度已用完，但仍有「額外獲得次數」：直接解鎖繼續抽（不受時段限制）
+    if (extraCount > 0) {
+        return { canDraw: true, mode: "extra", reason: "OK", extraCount };
+    }
+
+    if (slotPulled) {
+        return { canDraw: false, mode: "none", reason: "SLOT_USED", extraCount: 0 };
+    }
+    return { canDraw: false, mode: "none", reason: "DEVICE_LOCKED", devRec, extraCount: 0 };
 }
 
 function getDrawableCards() {
@@ -789,11 +937,36 @@ function applyServerState(data) {
     } else {
         // 向下相容：若後端尚未更新，依每筆抽卡時間自動歸類為本時段
         normLogs.forEach(entry => {
+            if (String(entry.source || "").trim() === "額外獲得") return;
             if (entry.member && entry.slotKey === activeSlotKey && !normByMember[entry.member]) {
                 normByMember[entry.member] = {
                     cardId: entry.cardId || "",
                     cardName: entry.cardName || "花間小卡",
                     time: entry.time || ""
+                };
+            }
+        });
+    }
+
+    const normBonus = {};
+    if (data.bonusByMember && typeof data.bonusByMember === "object") {
+        Object.keys(data.bonusByMember).forEach(k => {
+            const cleanK = String(k || "").trim();
+            const cnt = Math.max(0, Math.floor(Number(data.bonusByMember[k] || 0)) || 0);
+            if (cleanK && cnt > 0) normBonus[cleanK] = cnt;
+        });
+    }
+
+    const normDailyProgress = {};
+    if (data.dailyProgress && typeof data.dailyProgress === "object") {
+        Object.keys(data.dailyProgress).forEach(k => {
+            const cleanK = String(k || "").trim();
+            const p = data.dailyProgress[k];
+            if (cleanK && p && typeof p === "object") {
+                normDailyProgress[cleanK] = {
+                    count: Math.max(0, Math.floor(Number(p.count || 0)) || 0),
+                    target: Math.max(1, Math.floor(Number(p.target || 3)) || 3),
+                    rewarded: Boolean(p.rewarded)
                 };
             }
         });
@@ -806,6 +979,8 @@ function applyServerState(data) {
         slotLabel: activeSlotLabel,
         nextResetLabel: activeNextReset,
         byMember: normByMember,
+        bonusByMember: normBonus,
+        dailyProgress: normDailyProgress,
         logs: normLogs,
         dex: (data.dex && typeof data.dex === "object") ? data.dex : {}
     };
@@ -855,6 +1030,98 @@ async function postCloudGachaSummon(member, card) {
         })
     });
     return await res.json();
+}
+
+async function postCloudGachaRedeem(member, code) {
+    const apiUrl = getGachaApiUrl();
+    if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
+        return { ok: false, message: "後端連線尚未設定。" };
+    }
+    let clientIp = cachedClientIp;
+    if (!clientIp) {
+        clientIp = await Promise.race([
+            fetchClientIpOnce(),
+            new Promise(resolve => setTimeout(() => resolve(""), 1200))
+        ]);
+    }
+    const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+            action: "gacha_redeem",
+            type: "gacha_redeem",
+            member: member,
+            code: code,
+            ip: clientIp || ""
+        })
+    });
+    return await res.json();
+}
+
+function openRedeemModal() {
+    const sel = document.getElementById('memberSelect');
+    const nick = sel ? String(sel.value || "").trim() : "";
+    if (!nick) {
+        showToast("請先從公會成員名單點選你的暱稱再輸入兌換碼喔！");
+        if (sel) sel.focus();
+        return;
+    }
+    const memberLine = document.getElementById('redeemMemberLine');
+    const input = document.getElementById('redeemCodeInput');
+    const statusEl = document.getElementById('redeemStatusMsg');
+    if (memberLine) memberLine.innerHTML = `👤 領取成員：<b>${escapeHtml(nick)}</b>（目前額外獲得次數：<b>${getMemberExtraDraws(nick)}</b> 次）`;
+    if (input) input.value = '';
+    if (statusEl) { statusEl.textContent = ''; statusEl.className = 'redeem-status'; }
+    document.getElementById('redeemModal').classList.add('open');
+    setTimeout(() => { if (input) input.focus(); }, 60);
+}
+
+function closeRedeemModal() {
+    document.getElementById('redeemModal').classList.remove('open');
+}
+
+async function submitRedeemCode() {
+    const sel = document.getElementById('memberSelect');
+    const nick = sel ? String(sel.value || "").trim() : "";
+    const input = document.getElementById('redeemCodeInput');
+    const statusEl = document.getElementById('redeemStatusMsg');
+    const btn = document.getElementById('redeemSubmitBtn');
+    const code = input ? String(input.value || "").trim().toUpperCase() : "";
+
+    if (!nick) {
+        if (statusEl) { statusEl.textContent = '請先選擇你的公會暱稱！'; statusEl.className = 'redeem-status err'; }
+        return;
+    }
+    if (!code) {
+        if (statusEl) { statusEl.textContent = '請先輸入兌換碼喔！'; statusEl.className = 'redeem-status err'; }
+        if (input) input.focus();
+        return;
+    }
+
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 驗證兌換碼中...'; }
+    if (statusEl) { statusEl.textContent = ''; statusEl.className = 'redeem-status'; }
+
+    try {
+        const res = await postCloudGachaRedeem(nick, code);
+        if (res && res.ok) {
+            if (res.state) applyServerState(res.state);
+            const msg = res.message || `🎉 兌換成功！額外獲得次數 +${res.granted || 1}`;
+            if (statusEl) { statusEl.textContent = msg; statusEl.className = 'redeem-status ok'; }
+            if (input) input.value = '';
+            justRevealed = false;
+            mountGrandGate();
+            refreshUI();
+            showToast(msg, 3400);
+            setTimeout(() => { closeRedeemModal(); }, 950);
+        } else {
+            const errMsg = (res && res.message) || '兌換失敗，請確認兌換碼是否正確或稍後再試。';
+            if (statusEl) { statusEl.textContent = errMsg; statusEl.className = 'redeem-status err'; }
+        }
+    } catch (e) {
+        if (statusEl) { statusEl.textContent = '連線逾時或網路異常，請稍後再試一次。'; statusEl.className = 'redeem-status err'; }
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ 立即兌換'; }
+    }
 }
 
 // 只在開啟頁面時執行一次，把全體成員今日狀態與圖鑑一次載入
@@ -970,24 +1237,33 @@ function mountGrandGate() {
     const nick = sel ? String(sel.value || "").trim() : "";
     const completed = isFullDexCompleted();
     const poolEmpty = !hasDrawableCards();
-    const deviceLocked = hasDevicePulledToday();
-    const canDrag = !completed && !poolEmpty && !deviceLocked && Boolean(nick) && !hasPulledToday(nick);
+    const avail = getDrawAvailability(nick);
+    const canDrag = avail.canDraw;
+    const isExtraMode = avail.canDraw && avail.mode === "extra";
     const gateTitle = completed
         ? '全圖鑑已集滿，敬請期待新卡登場'
         : (poolEmpty
             ? '目前卡池調整中，敬請期待新卡登場'
-            : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇本時段尚未抽卡的暱稱'));
+            : (isExtraMode
+                ? `按住並往下拖曳滑動使用額外獲得次數抽卡（剩 ${avail.extraCount} 次）`
+                : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇本時段可抽卡的暱稱')));
     const guideHtml = completed
         ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 圖鑑已集滿</div>
            <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
         : (poolEmpty
             ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 卡池調整中</div>
                <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
-            : `<div class="drag-pill">往下拖曳滑動開門</div>
-           <div class="drag-arrow-stack">
-               <span>▼</span>
-               <span>▼</span>
-           </div>`);
+            : (isExtraMode
+                ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🎟️ 下拉使用額外獲得次數（剩 ${avail.extraCount} 次）</div>
+                   <div class="drag-arrow-stack">
+                       <span>▼</span>
+                       <span>▼</span>
+                   </div>`
+                : `<div class="drag-pill">往下拖曳滑動開門</div>
+                   <div class="drag-arrow-stack">
+                       <span>▼</span>
+                       <span>▼</span>
+                   </div>`));
 
     arena.innerHTML = `
         <div class="seal-glow" id="sealGlow"></div>
@@ -1041,13 +1317,13 @@ function bindGateDragEvents() {
             return;
         }
         const slotInfo = getActiveSlotInfo();
-        if (hasPulledToday(nick)) {
-            showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
-            return;
-        }
-        const devRec = getDevicePullRecordToday();
-        if (devRec) {
-            showToast(`此裝置本時段已由【${devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        const avail = getDrawAvailability(nick);
+        if (!avail.canDraw) {
+            if (avail.reason === "SLOT_USED") {
+                showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+            } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
+                showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+            }
             return;
         }
 
@@ -1169,25 +1445,28 @@ async function completeSingleCardSummon(nick) {
         return;
     }
     const slotInfo = getActiveSlotInfo();
-    if (hasPulledToday(nick)) {
+    const avail = getDrawAvailability(nick);
+    if (!avail.canDraw) {
         mountGrandGate();
         refreshUI();
-        showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        if (avail.reason === "SLOT_USED") {
+            showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
+            showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        }
         return;
     }
-    const devRec = getDevicePullRecordToday();
-    if (devRec) {
-        mountGrandGate();
-        refreshUI();
-        showToast(`此裝置本時段已由【${devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
-        return;
-    }
+    const plannedMode = avail.mode;
 
     isSummoning = true;
 
     const titleEl = document.getElementById('stageTitle');
     const hintEl = document.getElementById('pullMeterHint');
-    if (titleEl) titleEl.textContent = `🌸 花間夜櫻匯聚中・為【${nick}】抽出本時段小卡...`;
+    if (titleEl) {
+        titleEl.textContent = plannedMode === "extra"
+            ? `🎟️ 花間夜櫻匯聚中・為【${nick}】使用額外獲得次數抽卡...`
+            : `🌸 花間夜櫻匯聚中・為【${nick}】抽出本時段小卡...`;
+    }
     if (hintEl) hintEl.textContent = '✨ 卡片旋舞共鳴中，即將揭曉...';
 
     // 立即切入「花間夜櫻 3D 懸浮旋轉蓄力」演出，與雲端寫入並行執行，自然消化等待時間
@@ -1242,35 +1521,50 @@ async function completeSingleCardSummon(nick) {
         return;
     }
 
+    const usedExtra = (resData && resData.usedSource === "額外獲得") || (!resData && plannedMode === "extra");
+    const dailyBonusGranted = Boolean(resData && resData.dailyBonusGranted);
+
     if (resData && resData.ok && resData.state) {
         applyServerState(resData.state);
+    } else {
+        // 若後端暫時未回傳 state，本機先同步狀態確保 UI 一致
+        const activeAfter = getActiveSlotInfo();
+        cloudState.slotKey = activeAfter.slotKey;
+        cloudState.slotLabel = activeAfter.slotLabel;
+        cloudState.nextResetLabel = activeAfter.nextResetLabel;
+        if (usedExtra) {
+            const prevExtra = getMemberExtraDraws(nick);
+            cloudState.bonusByMember[nick] = Math.max(0, prevExtra - 1);
+            cloudState.logs.unshift({
+                member: nick,
+                cardId: chosen.id,
+                cardName: chosen.name,
+                date: today,
+                time: nowParts.time,
+                slotKey: activeAfter.slotKey,
+                source: "額外獲得"
+            });
+        } else {
+            cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey, source: "時段免費" };
+            cloudState.logs.unshift({
+                member: nick,
+                cardId: chosen.id,
+                cardName: chosen.name,
+                date: today,
+                time: nowParts.time,
+                slotKey: activeAfter.slotKey,
+                source: "時段免費"
+            });
+        }
+        if (!cloudState.dex[chosen.id]) {
+            cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+        }
+        saveLocalDailyLock(cloudState);
     }
 
-    // 無論後端回傳格式如何，都在前端明確寫入該成員本時段已抽狀態與圖鑑
-    const activeAfter = getActiveSlotInfo();
-    cloudState.slotKey = activeAfter.slotKey;
-    cloudState.slotLabel = activeAfter.slotLabel;
-    cloudState.nextResetLabel = activeAfter.nextResetLabel;
-    cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey };
-    const alreadyInLogs = (cloudState.logs || []).some(
-        x => String(x.member || "").trim() === nick && (x.slotKey || getSlotKeyFromDateTime(x.date || today, x.time || "")) === activeAfter.slotKey
-    );
-    if (!alreadyInLogs) {
-        cloudState.logs.unshift({
-            member: nick,
-            cardId: chosen.id,
-            cardName: chosen.name,
-            date: today,
-            time: nowParts.time,
-            slotKey: activeAfter.slotKey
-        });
+    if (!usedExtra) {
+        saveDevicePullRecordToday(nick, chosen.name);
     }
-    // 僅在圖鑑尚未收錄此卡時寫入，保留首位發現該卡片的成員暱稱
-    if (!cloudState.dex[chosen.id]) {
-        cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
-    }
-    saveLocalDailyLock(cloudState);
-    saveDevicePullRecordToday(nick, chosen.name);
 
     // 高潮衝刺：卡片加速發光旋轉 -> 粉金白光閃現 -> 櫻吹雪揭曉卡面
     const chargeWrap = document.getElementById('chargeCardWrap');
@@ -1291,6 +1585,9 @@ async function completeSingleCardSummon(nick) {
             justRevealed = true;
             refreshUI();
             if (titleEl) titleEl.textContent = `🎉 【${nick}】抽中了【${chosen.name}】！`;
+            if (dailyBonusGranted) {
+                showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
+            }
 
             if (flash) {
                 setTimeout(() => flash.classList.remove('active'), 260);
@@ -1309,6 +1606,34 @@ function refreshUI() {
     const titleEl = document.getElementById('stageTitle');
     const hintEl = document.getElementById('pullMeterHint');
 
+    const extraCount = nick ? getMemberExtraDraws(nick) : 0;
+    const dailyProg = nick ? getMemberDailyProgress(nick) : null;
+    const extraBarEl = document.getElementById('extraDrawsBar');
+    const extraNumEl = document.getElementById('extraDrawsCount');
+    const dailyChipEl = document.getElementById('dailyMilestoneChip');
+
+    if (extraBarEl && extraNumEl && dailyChipEl) {
+        if (!nick) {
+            extraBarEl.classList.remove('has-bonus');
+            extraNumEl.textContent = '--';
+            dailyChipEl.className = 'daily-milestone-chip';
+            dailyChipEl.textContent = '📅 當日抽滿 3 次贈 1 次免費抽';
+        } else {
+            extraBarEl.classList.toggle('has-bonus', extraCount > 0);
+            extraNumEl.textContent = String(extraCount);
+            if (dailyProg && dailyProg.rewarded) {
+                dailyChipEl.className = 'daily-milestone-chip done';
+                dailyChipEl.textContent = `🎉 今日滿 ${dailyProg.target} 抽已達標（+1 已入帳）`;
+            } else {
+                const shownCnt = dailyProg ? Math.min(dailyProg.count, dailyProg.target) : 0;
+                const targetCnt = dailyProg ? dailyProg.target : 3;
+                dailyChipEl.className = 'daily-milestone-chip';
+                dailyChipEl.textContent = `📅 今日抽卡進度：${shownCnt} / ${targetCnt}（滿 ${targetCnt} 贈 1）`;
+            }
+        }
+    }
+
+    const avail = getDrawAvailability(nick);
     if (isFullDexCompleted()) {
         pill.className = 'quota-pill completed';
         pill.textContent = '✨ 全圖鑑已集滿（敬請期待）';
@@ -1330,7 +1655,21 @@ function refreshUI() {
             titleEl.textContent = '✨ 先點選公會暱稱，再按住大門往下拖曳滑動 ✨';
             if (hintEl) hintEl.textContent = '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）';
         }
-    } else if (hasPulledToday(nick)) {
+    } else if (avail.canDraw && avail.mode === "slot") {
+        pill.className = 'quota-pill ready';
+        pill.textContent = `${nick} 本時段可抽（1/1）`;
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`;
+            if (hintEl) hintEl.textContent = `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`;
+        }
+    } else if (avail.canDraw && avail.mode === "extra") {
+        pill.className = 'quota-pill completed';
+        pill.textContent = `🎟️ 可用額外次數（剩 ${extraCount} 次）`;
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = `🎟️ 【${nick}】可使用「額外獲得次數」繼續抽卡！（剩 ${extraCount} 次）`;
+            if (hintEl) hintEl.textContent = `👇 本時段免費已用完，往下拖曳大門將扣除 1 次「額外獲得次數」（不受時段限制）`;
+        }
+    } else if (avail.reason === "SLOT_USED") {
         const prev = getPulledRecordForToday(nick) || { cardName: "花間小卡" };
         pill.className = 'quota-pill used';
         pill.textContent = `${nick} 本時段已抽（0/1）`;
@@ -1338,20 +1677,13 @@ function refreshUI() {
             titleEl.textContent = `🌙 ${nick} 本時段已抽中【${prev.cardName}】，${slotInfo.nextResetLabel} 重置`;
             if (hintEl) hintEl.textContent = `✅ ${nick} 本時段（${slotInfo.slotLabel}）次數已使用｜每日 00/08/12/20 點重置`;
         }
-    } else if (hasDevicePulledToday()) {
-        const devRec = getDevicePullRecordToday();
+    } else {
+        const devRec = avail.devRec || getDevicePullRecordToday() || { member: "其他成員" };
         pill.className = 'quota-pill used';
         pill.textContent = '此裝置本時段已抽（0/1）';
         if (!isSummoning && !justRevealed) {
             titleEl.textContent = `🔒 此裝置本時段已由【${devRec.member}】抽過卡，${slotInfo.nextResetLabel} 重置`;
             if (hintEl) hintEl.textContent = `✅ 每台裝置每時段限抽一次（下次重置：${slotInfo.nextResetLabel}）`;
-        }
-    } else {
-        pill.className = 'quota-pill ready';
-        pill.textContent = `${nick} 本時段可抽（1/1）`;
-        if (!isSummoning && !justRevealed) {
-            titleEl.textContent = `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`;
-            if (hintEl) hintEl.textContent = `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`;
         }
     }
 
@@ -1415,6 +1747,10 @@ function renderCardReveal(card, memberName, initialOrientation = "") {
            </div>`;
 
     const metaSuffix = hasRealImg ? '點擊卡面可放大' : '敬請期待';
+    const nextAvail = getDrawAvailability(memberName);
+    const continueBtnHtml = (nextAvail.canDraw && nextAvail.mode === "extra")
+        ? `<button type="button" class="reveal-extra-btn" onclick="continueWithExtraDraw()">🎟️ 使用額外獲得次數再抽 1 次（剩 ${nextAvail.extraCount} 次）</button>`
+        : '';
     arena.innerHTML = `
         <div class="seal-glow summon-hot"></div>
         ${buildRevealBurstHtml()}
@@ -1424,12 +1760,19 @@ function renderCardReveal(card, memberName, initialOrientation = "") {
             </div>
             <div class="reveal-name">${escapeHtml(card.name)}</div>
             <div class="reveal-meta">抽取者：${escapeHtml(memberName)}・${metaSuffix}</div>
+            ${continueBtnHtml}
         </div>
     `;
     const revealedImg = arena.querySelector('.reveal-img.real-card-img');
     if (revealedImg && revealedImg.complete && revealedImg.naturalWidth) {
         adaptRevealCardOrientation(revealedImg);
     }
+}
+
+function continueWithExtraDraw() {
+    justRevealed = false;
+    mountGrandGate();
+    refreshUI();
 }
 
 function openFullDex() {
@@ -1525,6 +1868,7 @@ document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         closeZoom();
         closeFullDex();
+        closeRedeemModal();
     }
 });
 
