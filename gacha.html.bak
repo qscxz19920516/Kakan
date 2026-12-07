@@ -249,7 +249,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261206_v2";
+const SITE_VERSION = "20261206_v3";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -276,8 +276,8 @@ const SITE_VERSION = "20261206_v2";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261206_v2"></script>
-<script src="leaderboard-config.js?v=20261206_v2"></script>
+<script src="site-menu.js?v=20261206_v3"></script>
+<script src="leaderboard-config.js?v=20261206_v3"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -368,18 +368,18 @@ const SITE_VERSION = "20261206_v2";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261206_v2"></script>
+<script src="menu-sync.js?v=20261206_v3"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261206_v2";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261206_v2";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261206_v3";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261206_v3";
 const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.jpg?v=20261206_v2",
-    "抽卡卡背.JPG?v=20261206_v2",
-    "抽卡卡背.png?v=20261206_v2",
-    "角色圖鑑/抽卡卡背.jpg?v=20261206_v2",
-    "角色圖鑑/抽卡卡背.JPG?v=20261206_v2",
-    "角色圖鑑/抽卡卡背.png?v=20261206_v2"
+    "抽卡卡背.jpg?v=20261206_v3",
+    "抽卡卡背.JPG?v=20261206_v3",
+    "抽卡卡背.png?v=20261206_v3",
+    "角色圖鑑/抽卡卡背.jpg?v=20261206_v3",
+    "角色圖鑑/抽卡卡背.JPG?v=20261206_v3",
+    "角色圖鑑/抽卡卡背.png?v=20261206_v3"
 ];
 
 function fallbackCardBack(img) {
@@ -413,7 +413,7 @@ const GUILD_MEMBERS = [
 ];
 
 const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261206_v2";
+const GACHA_CARD_VER = "20261206_v3";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -860,22 +860,29 @@ function getDrawAvailability(nick) {
     const slotPulled = hasPulledToday(cleanNick);
     const devRec = getDevicePullRecordToday();
     const extraCount = getMemberExtraDraws(cleanNick);
+    const deviceLockedByOther = Boolean(devRec && devRec.member !== cleanNick);
 
-    // 若此裝置本時段是由「另一位成員」抽過免費卡，禁止切換別人的暱稱來抽免費或動用他人的額外次數
-    if (devRec && devRec.member !== cleanNick) {
-        return { canDraw: false, mode: "none", reason: "DEVICE_LOCKED", devRec, extraCount };
-    }
-
-    // 1. 優先消耗本時段免費 1 抽
+    // 1. 本時段免費 1 抽仍維持同裝置鎖（防止同裝置無限切換暱稱白嫖免費抽）
     if (!slotPulled && !devRec) {
-        return { canDraw: true, mode: "slot", reason: "OK", extraCount };
+        return { canDraw: true, mode: "slot", reason: "OK", extraCount, deviceLockedByOther: false, forceExtra: false };
     }
 
-    // 2. 本時段免費額度已用完，但仍有「額外獲得次數」：直接解鎖繼續抽（不受時段限制）
+    // 2. 只要該成員擁有「額外獲得次數」，一律開放抽卡（不受時段與同裝置鎖限制）
     if (extraCount > 0) {
-        return { canDraw: true, mode: "extra", reason: "OK", extraCount };
+        return {
+            canDraw: true,
+            mode: "extra",
+            reason: "OK",
+            extraCount,
+            deviceLockedByOther: deviceLockedByOther,
+            forceExtra: Boolean(!slotPulled && deviceLockedByOther)
+        };
     }
 
+    // 3. 無額外獲得次數時，維持原本的同裝置鎖／本時段已抽提示
+    if (deviceLockedByOther) {
+        return { canDraw: false, mode: "none", reason: "DEVICE_LOCKED", devRec, extraCount: 0 };
+    }
     if (slotPulled) {
         return { canDraw: false, mode: "none", reason: "SLOT_USED", extraCount: 0 };
     }
@@ -1005,7 +1012,7 @@ async function fetchCloudGachaState() {
     }
 }
 
-async function postCloudGachaSummon(member, card) {
+async function postCloudGachaSummon(member, card, forceExtra = false) {
     const apiUrl = getGachaApiUrl();
     if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
         return { ok: false, error: "NO_API_URL" };
@@ -1026,6 +1033,7 @@ async function postCloudGachaSummon(member, card) {
             member: member,
             cardId: card.id,
             cardName: card.name,
+            forceExtra: Boolean(forceExtra),
             ip: clientIp || ""
         })
     });
@@ -1457,6 +1465,7 @@ async function completeSingleCardSummon(nick) {
         return;
     }
     const plannedMode = avail.mode;
+    const forceExtra = Boolean(avail.forceExtra);
 
     isSummoning = true;
 
@@ -1497,7 +1506,7 @@ async function completeSingleCardSummon(nick) {
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
     const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
-    const apiPromise = postCloudGachaSummon(nick, chosen).catch(() => null);
+    const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra).catch(() => null);
 
     const [resData] = await Promise.all([apiPromise, minAnimPromise]);
 
@@ -1667,7 +1676,11 @@ function refreshUI() {
         pill.textContent = `🎟️ 可用額外次數（剩 ${extraCount} 次）`;
         if (!isSummoning && !justRevealed) {
             titleEl.textContent = `🎟️ 【${nick}】可使用「額外獲得次數」繼續抽卡！（剩 ${extraCount} 次）`;
-            if (hintEl) hintEl.textContent = `👇 本時段免費已用完，往下拖曳大門將扣除 1 次「額外獲得次數」（不受時段限制）`;
+            if (hintEl) {
+                hintEl.textContent = avail.deviceLockedByOther
+                    ? `👇 本裝置免費次數已使用，往下拖曳大門將直接使用【${nick}】的「額外獲得次數」（不受同裝置鎖限制）`
+                    : `👇 本時段免費已用完，往下拖曳大門將扣除 1 次「額外獲得次數」（不受時段限制）`;
+            }
         }
     } else if (avail.reason === "SLOT_USED") {
         const prev = getPulledRecordForToday(nick) || { cardName: "花間小卡" };

@@ -249,7 +249,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261206_v3";
+const SITE_VERSION = "20261207_v1";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -276,8 +276,8 @@ const SITE_VERSION = "20261206_v3";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261206_v3"></script>
-<script src="leaderboard-config.js?v=20261206_v3"></script>
+<script src="site-menu.js?v=20261207_v1"></script>
+<script src="leaderboard-config.js?v=20261207_v1"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -302,7 +302,7 @@ const SITE_VERSION = "20261206_v3";
                 <span>次</span>
                 <span class="extra-draws-sub">（不限時段）</span>
             </div>
-            <div class="daily-milestone-chip" id="dailyMilestoneChip">📅 當日抽滿 3 次贈 1 次免費抽</div>
+            <div class="daily-milestone-chip" id="dailyMilestoneChip" style="display:none">📅 當日抽滿 3 次贈 1 次免費抽</div>
         </div>
     </div>
 
@@ -368,18 +368,18 @@ const SITE_VERSION = "20261206_v3";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261206_v3"></script>
+<script src="menu-sync.js?v=20261207_v1"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261206_v3";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261206_v3";
+const GATE_COVER_IMG = "卡包封面1.jpg?v=20261207_v1";
+const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261207_v1";
 const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.jpg?v=20261206_v3",
-    "抽卡卡背.JPG?v=20261206_v3",
-    "抽卡卡背.png?v=20261206_v3",
-    "角色圖鑑/抽卡卡背.jpg?v=20261206_v3",
-    "角色圖鑑/抽卡卡背.JPG?v=20261206_v3",
-    "角色圖鑑/抽卡卡背.png?v=20261206_v3"
+    "抽卡卡背.jpg?v=20261207_v1",
+    "抽卡卡背.JPG?v=20261207_v1",
+    "抽卡卡背.png?v=20261207_v1",
+    "角色圖鑑/抽卡卡背.jpg?v=20261207_v1",
+    "角色圖鑑/抽卡卡背.JPG?v=20261207_v1",
+    "角色圖鑑/抽卡卡背.png?v=20261207_v1"
 ];
 
 function fallbackCardBack(img) {
@@ -413,7 +413,7 @@ const GUILD_MEMBERS = [
 ];
 
 const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261206_v3";
+const GACHA_CARD_VER = "20261207_v1";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -518,6 +518,7 @@ const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v3";
 const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
+const DEFAULT_DAILY_MILESTONE_ENABLED = false; // 每日抽滿 3 次贈 1 抽顯示開關（預設關閉，實際自動跟隨後端 ENABLE_DAILY_MILESTONE）
 
 function getTaipeiNowParts(dateObj = new Date()) {
     try {
@@ -687,6 +688,7 @@ let cloudState = {
     nextResetLabel: _initSlot.nextResetLabel,
     byMember: {},
     bonusByMember: {},
+    dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
     dailyProgress: {},
     logs: [],
     dex: {}
@@ -719,6 +721,7 @@ function loadLocalDailyLock() {
         const raw = JSON.parse(localStorage.getItem(LOCAL_DAILY_LOCK_KEY) || "null");
         if (raw && typeof raw === "object") {
             const savedBonus = (raw.bonusByMember && typeof raw.bonusByMember === "object") ? raw.bonusByMember : {};
+            const savedMilestoneEnabled = (typeof raw.dailyMilestoneEnabled === "boolean") ? raw.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED;
             if (normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs) && raw.dex) {
                 const sameSlot = raw.slotKey === curSlot.slotKey;
                 return {
@@ -728,6 +731,7 @@ function loadLocalDailyLock() {
                     nextResetLabel: curSlot.nextResetLabel,
                     byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
                     bonusByMember: savedBonus,
+                    dailyMilestoneEnabled: savedMilestoneEnabled,
                     dailyProgress: (raw.dailyProgress && typeof raw.dailyProgress === "object") ? raw.dailyProgress : {},
                     logs: raw.logs,
                     dex: raw.dex
@@ -740,6 +744,7 @@ function loadLocalDailyLock() {
                 nextResetLabel: curSlot.nextResetLabel,
                 byMember: {},
                 bonusByMember: savedBonus,
+                dailyMilestoneEnabled: savedMilestoneEnabled,
                 dailyProgress: {},
                 logs: [],
                 dex: (raw.dex && typeof raw.dex === "object") ? raw.dex : {}
@@ -753,6 +758,7 @@ function loadLocalDailyLock() {
         nextResetLabel: curSlot.nextResetLabel,
         byMember: {},
         bonusByMember: {},
+        dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
         dailyProgress: {},
         logs: [],
         dex: {}
@@ -770,6 +776,7 @@ function saveLocalDailyLock(st) {
             nextResetLabel: st.nextResetLabel || curSlot.nextResetLabel,
             byMember: st.byMember || {},
             bonusByMember: st.bonusByMember || {},
+            dailyMilestoneEnabled: (typeof st.dailyMilestoneEnabled === "boolean") ? st.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED,
             dailyProgress: st.dailyProgress || {},
             logs: Array.isArray(st.logs) ? st.logs : [],
             dex: st.dex || {}
@@ -979,6 +986,10 @@ function applyServerState(data) {
         });
     }
 
+    const dailyMilestoneEnabled = (typeof data.dailyMilestoneEnabled === "boolean")
+        ? data.dailyMilestoneEnabled
+        : DEFAULT_DAILY_MILESTONE_ENABLED;
+
     lastObservedSlotKey = activeSlotKey;
     cloudState = {
         date: normDate,
@@ -987,6 +998,7 @@ function applyServerState(data) {
         nextResetLabel: activeNextReset,
         byMember: normByMember,
         bonusByMember: normBonus,
+        dailyMilestoneEnabled: dailyMilestoneEnabled,
         dailyProgress: normDailyProgress,
         logs: normLogs,
         dex: (data.dex && typeof data.dex === "object") ? data.dex : {}
@@ -1621,23 +1633,34 @@ function refreshUI() {
     const extraNumEl = document.getElementById('extraDrawsCount');
     const dailyChipEl = document.getElementById('dailyMilestoneChip');
 
+    const showDailyMilestone = Boolean(cloudState && cloudState.dailyMilestoneEnabled);
     if (extraBarEl && extraNumEl && dailyChipEl) {
         if (!nick) {
             extraBarEl.classList.remove('has-bonus');
             extraNumEl.textContent = '--';
-            dailyChipEl.className = 'daily-milestone-chip';
-            dailyChipEl.textContent = '📅 當日抽滿 3 次贈 1 次免費抽';
+            if (showDailyMilestone) {
+                dailyChipEl.style.display = '';
+                dailyChipEl.className = 'daily-milestone-chip';
+                dailyChipEl.textContent = '📅 當日抽滿 3 次贈 1 次免費抽';
+            } else {
+                dailyChipEl.style.display = 'none';
+            }
         } else {
             extraBarEl.classList.toggle('has-bonus', extraCount > 0);
             extraNumEl.textContent = String(extraCount);
-            if (dailyProg && dailyProg.rewarded) {
-                dailyChipEl.className = 'daily-milestone-chip done';
-                dailyChipEl.textContent = `🎉 今日滿 ${dailyProg.target} 抽已達標（+1 已入帳）`;
+            if (showDailyMilestone) {
+                dailyChipEl.style.display = '';
+                if (dailyProg && dailyProg.rewarded) {
+                    dailyChipEl.className = 'daily-milestone-chip done';
+                    dailyChipEl.textContent = `🎉 今日滿 ${dailyProg.target} 抽已達標（+1 已入帳）`;
+                } else {
+                    const shownCnt = dailyProg ? Math.min(dailyProg.count, dailyProg.target) : 0;
+                    const targetCnt = dailyProg ? dailyProg.target : 3;
+                    dailyChipEl.className = 'daily-milestone-chip';
+                    dailyChipEl.textContent = `📅 今日抽卡進度：${shownCnt} / ${targetCnt}（滿 ${targetCnt} 贈 1）`;
+                }
             } else {
-                const shownCnt = dailyProg ? Math.min(dailyProg.count, dailyProg.target) : 0;
-                const targetCnt = dailyProg ? dailyProg.target : 3;
-                dailyChipEl.className = 'daily-milestone-chip';
-                dailyChipEl.textContent = `📅 今日抽卡進度：${shownCnt} / ${targetCnt}（滿 ${targetCnt} 贈 1）`;
+                dailyChipEl.style.display = 'none';
             }
         }
     }
