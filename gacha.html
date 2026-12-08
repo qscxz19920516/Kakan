@@ -15,6 +15,85 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .star-mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(192,132,252,.75) 55%,transparent 100%);animation:twinkle linear infinite;opacity:0}
 @keyframes twinkle{0%{transform:translateY(100vh) scale(.4);opacity:0}18%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
 
+/* 第二彈：微風晴空（清透霧藍 × 香檳銀白）主題切換 (body.pool-skyblue) */
+body{transition:background .35s ease}
+body.pool-skyblue{background:radial-gradient(circle at 50% 0%,#23476b 0%,#142942 52%,#091422 100%)}
+body.pool-skyblue .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(186,230,253,.88) 55%,transparent 100%)}
+body.pool-skyblue .top-panel{background:rgba(17,40,66,.86);border-color:rgba(165,212,245,.42);box-shadow:0 10px 28px rgba(4,16,32,.48)}
+body.pool-skyblue .panel-title{color:#f0f9ff}
+body.pool-skyblue .shared-badge{background:linear-gradient(135deg,#38bdf8,#0284c7);box-shadow:0 3px 10px rgba(56,189,248,.28)}
+body.pool-skyblue .redeem-open-btn{border-color:rgba(186,230,253,.72);background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(147,197,253,.2));color:#e0f2fe}
+body.pool-skyblue .redeem-open-btn:hover{background:linear-gradient(135deg,#38bdf8,#2563eb);border-color:#ffffff;color:#fff}
+body.pool-skyblue .sync-pool-btn{border-color:rgba(165,212,245,.45);color:#e0f2fe}
+body.pool-skyblue .sync-pool-btn:hover:not(:disabled){background:rgba(125,211,252,.22);border-color:#bae6fd;color:#ffffff}
+body.pool-skyblue .member-select{border-color:#7dd3fc;background:#0e253e}
+body.pool-skyblue .member-select:focus{border-color:#bae6fd;box-shadow:0 0 0 3px rgba(125,211,252,.22)}
+body.pool-skyblue .quota-pill{border-color:rgba(165,212,245,.38);color:#e0f2fe}
+body.pool-skyblue .quota-pill.completed{border-color:#93c5fd;color:#e0f2fe;background:rgba(147,197,253,.16)}
+body.pool-skyblue .extra-draws-bar{border-color:rgba(165,212,245,.32);background:rgba(224,242,254,.06);color:#e0f2fe}
+body.pool-skyblue .extra-draws-bar.has-bonus{border-color:rgba(186,230,253,.75);background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(232,213,181,.12));box-shadow:0 4px 14px rgba(56,189,248,.14)}
+body.pool-skyblue .extra-draws-main{color:#f0f9ff}
+body.pool-skyblue .extra-draws-num{background:rgba(125,211,252,.22);border-color:rgba(186,230,253,.6);color:#ffffff}
+body.pool-skyblue .extra-draws-sub{color:#bae6fd}
+body.pool-skyblue .gacha-stage{background:linear-gradient(180deg,rgba(29,63,99,.90) 0%,rgba(14,32,54,.96) 100%);border-color:rgba(186,230,253,.52);box-shadow:0 14px 36px rgba(4,16,32,.58),inset 0 0 42px rgba(147,210,250,.16)}
+body.pool-skyblue .stage-sub{color:#bae6fd;letter-spacing:1.4px}
+body.pool-skyblue .stage-title{color:#fef9e7;text-shadow:0 2px 14px rgba(147,210,250,.45)}
+body.pool-skyblue .seal-glow{background:radial-gradient(circle,rgba(147,210,250,.45) 0%,rgba(224,242,254,.22) 52%,transparent 74%)}
+body.pool-skyblue .grand-gate{border-color:rgba(219,234,254,.82);background:radial-gradient(circle at 50% 38%,#214266 0%,#0c1d32 78%);box-shadow:0 18px 40px rgba(4,16,32,.66),0 0 28px rgba(165,212,245,.32),inset 0 0 28px rgba(125,211,252,.24)}
+body.pool-skyblue .grand-gate.dragging{border-color:#ffffff;box-shadow:0 20px 46px rgba(4,16,32,.74),0 0 34px rgba(219,234,254,.55),0 0 48px rgba(125,211,252,.4)}
+body.pool-skyblue .single-card-back{border-color:rgba(219,234,254,.82);background:#0e253e}
+body.pool-skyblue .gate-door.left{border-right-color:rgba(219,234,254,.58)}
+body.pool-skyblue .gate-door.right{border-left-color:rgba(219,234,254,.58)}
+body.pool-skyblue .drag-pill{background:rgba(12,30,52,.82);border-color:rgba(186,230,253,.78);color:#f0f9ff}
+body.pool-skyblue .drag-arrow-stack{color:#bae6fd}
+body.pool-skyblue .pull-meter-track{border-color:rgba(186,230,253,.42)}
+body.pool-skyblue .pull-meter-fill{background:linear-gradient(90deg,#38bdf8,#93c5fd,#fef9e7)}
+body.pool-skyblue .pull-meter-hint{color:#dbeafe}
+body.pool-skyblue .reveal-card{background:linear-gradient(180deg,#1d3f63 0%,#0e2238 100%);border-color:rgba(219,234,254,.82);box-shadow:0 14px 34px rgba(4,16,32,.64),0 0 28px rgba(165,212,245,.38)}
+body.pool-skyblue .reveal-img-wrap{background:radial-gradient(circle at 50% 42%,#244b75 0%,#0b1b2e 85%);border-color:rgba(219,234,254,.42)}
+body.pool-skyblue .reveal-name{color:#fef9e7}
+body.pool-skyblue .reveal-meta{color:#bae6fd}
+body.pool-skyblue .reveal-extra-btn{border-color:#bae6fd;background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.35)}
+body.pool-skyblue .log-card{background:rgba(17,40,66,.86);border-color:rgba(165,212,245,.34)}
+body.pool-skyblue .log-title{color:#f0f9ff}
+body.pool-skyblue .log-sub{color:#bae6fd}
+body.pool-skyblue .log-item{border-color:rgba(165,212,245,.22)}
+body.pool-skyblue .log-what{color:#e0f2fe}
+body.pool-skyblue .dex-fab{background:linear-gradient(135deg,#38bdf8,#0284c7);border-color:#e0f2fe;box-shadow:0 8px 22px rgba(2,132,199,.42)}
+body.pool-skyblue .dex-dialog,body.pool-skyblue .redeem-dialog{background:#112944;border-color:#7dd3fc}
+body.pool-skyblue .dex-hd{background:linear-gradient(135deg,#1d4570,#102740);border-bottom-color:rgba(165,212,245,.32)}
+body.pool-skyblue .dex-hd h3{color:#f0f9ff}
+body.pool-skyblue .dex-summary{color:#bae6fd;border-bottom-color:rgba(165,212,245,.22)}
+body.pool-skyblue .dex-slot.unlocked{border-color:#7dd3fc;background:rgba(125,211,252,.10)}
+body.pool-skyblue .dex-puller-tag{background:rgba(125,211,252,.18);color:#e0f2fe;border-color:rgba(186,230,253,.38)}
+body.pool-skyblue .redeem-input{border-color:#7dd3fc;background:#0a1b2e}
+body.pool-skyblue .redeem-submit-btn{background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.35)}
+body.pool-skyblue .gacha-toast{background:rgba(12,30,52,.95);border-color:rgba(186,230,253,.85);color:#f0f9ff}
+
+/* 卡池切換頁籤 */
+.pool-switcher{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:460px;margin:0 auto 14px;padding:5px;border-radius:18px;background:rgba(12,6,22,.58);border:1.5px solid rgba(255,255,255,.16)}
+body.pool-skyblue .pool-switcher{background:rgba(9,22,38,.58);border-color:rgba(165,212,245,.28)}
+.pool-tab{border:1.5px solid transparent;background:transparent;color:#d8b4fe;border-radius:14px;padding:8px 10px;font-size:.86rem;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+body.pool-skyblue .pool-tab{color:#bae6fd}
+.pool-tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+.pool-tab.active[data-pool="pool1"]{background:linear-gradient(135deg,#7e22ce,#4c1d95);border-color:#fde047;color:#fef08a;box-shadow:0 4px 14px rgba(147,51,234,.42)}
+.pool-tab.active[data-pool="pool2"]{background:linear-gradient(135deg,#3b82c4,#235382);border-color:#dbeafe;color:#ffffff;box-shadow:0 4px 14px rgba(59,130,196,.42)}
+.pool-tab-badge{font-size:.72rem;font-weight:900;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.34);color:#fff;border:1px solid rgba(255,255,255,.22);flex-shrink:0}
+.pool-tab.active .pool-tab-badge{background:rgba(250,204,21,.22);border-color:rgba(253,224,71,.65);color:#fef08a}
+.pool-tab.active[data-pool="pool2"] .pool-tab-badge{background:rgba(219,234,254,.22);border-color:rgba(239,246,255,.7);color:#ffffff}
+
+/* 全圖鑑彈窗內的卡池切換列 */
+.dex-pool-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.12)}
+.dex-pool-tab{border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e9d5ff;border-radius:12px;padding:7px 10px;font-size:.82rem;font-weight:900;cursor:pointer;transition:.18s}
+.dex-pool-tab.active[data-pool="pool1"]{background:linear-gradient(135deg,#7e22ce,#4c1d95);border-color:#fde047;color:#fef08a}
+.dex-pool-tab.active[data-pool="pool2"]{background:linear-gradient(135deg,#3b82c4,#235382);border-color:#dbeafe;color:#ffffff}
+
+/* 今日抽卡紀錄牆：卡池標籤（兩池合併） */
+.log-left{display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.log-pool-tag{font-size:.68rem;font-weight:900;padding:1px 6px;border-radius:999px;letter-spacing:.3px;flex-shrink:0}
+.log-pool-tag.pool1{background:rgba(168,85,247,.25);border:1px solid rgba(216,180,254,.55);color:#e9d5ff}
+.log-pool-tag.pool2{background:rgba(125,211,252,.24);border:1px solid rgba(186,230,253,.65);color:#e0f2fe}
+
 .wrap{position:relative;z-index:1;max-width:780px;margin:18px auto 36px;padding:0 16px}
 
 /* 頂部狀態與成員選擇區 */
@@ -249,7 +328,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261207_v1";
+const SITE_VERSION = "20261208_v4";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -276,8 +355,8 @@ const SITE_VERSION = "20261207_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261207_v1"></script>
-<script src="leaderboard-config.js?v=20261207_v1"></script>
+<script src="site-menu.js?v=20261208_v4"></script>
+<script src="leaderboard-config.js?v=20261208_v4"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -307,7 +386,17 @@ const SITE_VERSION = "20261207_v1";
     </div>
 
     <div class="gacha-stage">
-        <div class="stage-sub">HUAJIAN LOUNGE・SAKURA CARD DRAW</div>
+        <div class="pool-switcher" id="poolSwitcher" style="display:none" role="tablist" aria-label="選擇抽卡卡池">
+            <button type="button" class="pool-tab active" id="poolTab_pool1" data-pool="pool1" role="tab" aria-selected="true" onclick="switchGachaPool('pool1')">
+                <span>🌸 第一彈・花間夜櫻</span>
+                <span class="pool-tab-badge" id="poolTabCount_pool1">0/0</span>
+            </button>
+            <button type="button" class="pool-tab" id="poolTab_pool2" data-pool="pool2" role="tab" aria-selected="false" onclick="switchGachaPool('pool2')">
+                <span>🌤️ 第二彈・微風晴空</span>
+                <span class="pool-tab-badge" id="poolTabCount_pool2">0/0</span>
+            </button>
+        </div>
+        <div class="stage-sub" id="stageSub">HUAJIAN LOUNGE・SAKURA CARD DRAW I</div>
         <div class="stage-title" id="stageTitle">✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨</div>
 
         <div class="seal-arena" id="sealArena"></div>
@@ -336,8 +425,12 @@ const SITE_VERSION = "20261207_v1";
 <div class="dex-modal" id="dexModal" onclick="if(event.target===this) closeFullDex()">
     <div class="dex-dialog">
         <div class="dex-hd">
-            <h3>📖 花間小卡全圖鑑</h3>
+            <h3 id="dexModalTitle">📖 花間小卡全圖鑑</h3>
             <button type="button" class="dex-close" onclick="closeFullDex()" aria-label="關閉全圖鑑">✕</button>
+        </div>
+        <div class="dex-pool-tabs" id="dexPoolTabs" style="display:none">
+            <button type="button" class="dex-pool-tab active" id="dexTab_pool1" data-pool="pool1" onclick="openFullDex('pool1')">🌸 第一彈・花間夜櫻</button>
+            <button type="button" class="dex-pool-tab" id="dexTab_pool2" data-pool="pool2" onclick="openFullDex('pool2')">🌤️ 第二彈・微風晴空</button>
         </div>
         <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
         <div class="dex-grid" id="dexGrid"></div>
@@ -368,25 +461,105 @@ const SITE_VERSION = "20261207_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261207_v1"></script>
+<script src="menu-sync.js?v=20261208_v4"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GATE_COVER_IMG = "卡包封面1.jpg?v=20261207_v1";
-const CARD_BACK_IMG = "抽卡卡背.jpg?v=20261207_v1";
-const CARD_BACK_FALLBACKS = [
-    "抽卡卡背.jpg?v=20261207_v1",
-    "抽卡卡背.JPG?v=20261207_v1",
-    "抽卡卡背.png?v=20261207_v1",
-    "角色圖鑑/抽卡卡背.jpg?v=20261207_v1",
-    "角色圖鑑/抽卡卡背.JPG?v=20261207_v1",
-    "角色圖鑑/抽卡卡背.png?v=20261207_v1"
-];
+const GACHA_CARD_VER = "20261208_v4";
+const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
+
+const GACHA_POOLS = {
+    pool1: {
+        id: "pool1",
+        icon: "🌸",
+        pillBorder: "#facc15",
+        pillColor: "#fef08a",
+        tabLabel: "🌸 第一彈・花間夜櫻",
+        shortLabel: "第一彈",
+        logBadge: "🌸 第一彈",
+        dexTitle: "📖 第一彈・花間夜櫻 全圖鑑",
+        stageSub: "HUAJIAN LOUNGE・SAKURA CARD DRAW I",
+        folder: "花間夜櫻抽卡",
+        themeClass: "",
+        gateCover: `卡包封面1.jpg?v=${GACHA_CARD_VER}`,
+        gateCoverFallbacks: [
+            `卡包封面1.jpg?v=${GACHA_CARD_VER}`,
+            `卡包封面1.JPG?v=${GACHA_CARD_VER}`,
+            `卡包封面1.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.jpg?v=${GACHA_CARD_VER}`
+        ],
+        cardBack: `抽卡卡背.jpg?v=${GACHA_CARD_VER}`,
+        cardBackFallbacks: [
+            `抽卡卡背.jpg?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.JPG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.png?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背.jpg?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背.JPG?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背.png?v=${GACHA_CARD_VER}`
+        ]
+    },
+    pool2: {
+        id: "pool2",
+        icon: "🌤️",
+        pillBorder: "#93c5fd",
+        pillColor: "#e0f2fe",
+        tabLabel: "🌤️ 第二彈・微風晴空",
+        shortLabel: "第二彈",
+        logBadge: "🌤️ 第二彈",
+        dexTitle: "📖 第二彈・微風晴空 全圖鑑",
+        stageSub: "HUAJIAN LOUNGE・BREEZY SKY II",
+        folder: "花間夜櫻抽卡2",
+        themeClass: "pool-skyblue",
+        gateCover: `卡包封面2.jpg?v=${GACHA_CARD_VER}`,
+        gateCoverFallbacks: [
+            `卡包封面2.jpg?v=${GACHA_CARD_VER}`,
+            `卡包封面2.JPG?v=${GACHA_CARD_VER}`,
+            `卡包封面2.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
+            `卡包封面1.jpg?v=${GACHA_CARD_VER}`
+        ],
+        cardBack: `抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
+        cardBackFallbacks: [
+            `抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
+            `抽卡卡背2.JPG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背2.png?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背2.JPG?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背2.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.jpg?v=${GACHA_CARD_VER}`
+        ]
+    }
+};
+
+function normalizePoolId(rawPool) {
+    return String(rawPool || "").trim().toLowerCase() === "pool2" ? "pool2" : "pool1";
+}
+
+let activePoolId = normalizePoolId(sessionStorage.getItem(ACTIVE_POOL_SESSION_KEY) || "pool1");
+let dexModalPoolId = activePoolId;
+
+function getPoolConfig(poolId = activePoolId) {
+    return GACHA_POOLS[normalizePoolId(poolId)] || GACHA_POOLS.pool1;
+}
+
+function fallbackGateCover(img) {
+    const poolCfg = getPoolConfig(img.dataset.poolId || activePoolId);
+    const list = poolCfg.gateCoverFallbacks || [];
+    const idx = Number(img.dataset.fbIdx || 0);
+    if (idx < list.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = list[idx];
+    } else {
+        img.onerror = null;
+    }
+}
 
 function fallbackCardBack(img) {
+    const poolCfg = getPoolConfig(img.dataset.poolId || activePoolId);
+    const list = poolCfg.cardBackFallbacks || [];
     const idx = Number(img.dataset.fbIdx || 0);
-    if (idx < CARD_BACK_FALLBACKS.length) {
+    if (idx < list.length) {
         img.dataset.fbIdx = String(idx + 1);
-        img.src = CARD_BACK_FALLBACKS[idx];
+        img.src = list[idx];
     } else {
         img.onerror = null;
     }
@@ -412,8 +585,6 @@ const GUILD_MEMBERS = [
     "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM", "阿龍","歐森","喵來"
 ];
 
-const GACHA_FOLDER = "花間夜櫻抽卡";
-const GACHA_CARD_VER = "20261207_v1";
 const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
 
 const FALLBACK_GACHA_CARDS = [
@@ -429,7 +600,10 @@ const FALLBACK_GACHA_CARDS = [
     { id: "c10", name: "花間神秘卡 #10", weight: 100, img: "" }
 ];
 
-let GACHA_CARDS = FALLBACK_GACHA_CARDS.slice();
+let GACHA_CARDS_BY_POOL = {
+    pool1: FALLBACK_GACHA_CARDS.slice(),
+    pool2: []
+};
 
 function encodeRepoPath(relPath) {
     return String(relPath || "").split("/").map(encodeURIComponent).join("/");
@@ -461,14 +635,14 @@ function parseGachaFilename(fileName) {
     return { order, name: cleanName, weight };
 }
 
-function parseGachaCardsFromTree(tree) {
+function parseGachaCardsFromTreeForFolder(tree, folderName) {
     if (!Array.isArray(tree) || !tree.length) return [];
     const list = [];
     tree.forEach(item => {
         if (item.type !== "blob") return;
         if (!/\.(jpg|jpeg|png|webp|gif)$/i.test(item.path)) return;
         const parts = item.path.split("/");
-        if (parts.length < 2 || parts[0] !== GACHA_FOLDER) return;
+        if (parts.length < 2 || parts[0] !== folderName) return;
 
         const fileName = parts[parts.length - 1];
         const parsed = parseGachaFilename(fileName);
@@ -488,28 +662,42 @@ function parseGachaCardsFromTree(tree) {
     return list;
 }
 
-const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v3";
+const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v4";
 let lastCardsSyncAt = 0;
 
 async function loadGachaCardsFromGitHub(bypassCache = false) {
     try {
         if (window.HuajianMenu && typeof window.HuajianMenu.fetchRepoTree === "function") {
             const tree = await window.HuajianMenu.fetchRepoTree(bypassCache);
-            const scanned = parseGachaCardsFromTree(tree);
-            if (scanned.length > 0) {
-                GACHA_CARDS = scanned;
+            if (Array.isArray(tree) && tree.length > 0) {
+                const scannedPool1 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool1.folder);
+                const scannedPool2 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool2.folder);
+                if (scannedPool1.length > 0) {
+                    GACHA_CARDS_BY_POOL.pool1 = scannedPool1;
+                }
+                GACHA_CARDS_BY_POOL.pool2 = scannedPool2;
                 lastCardsSyncAt = Date.now();
-                try { localStorage.setItem(GACHA_CARDS_FALLBACK_KEY, JSON.stringify(scanned)); } catch (e) {}
+                try {
+                    localStorage.setItem(GACHA_CARDS_FALLBACK_KEY, JSON.stringify({
+                        pool1: GACHA_CARDS_BY_POOL.pool1,
+                        pool2: GACHA_CARDS_BY_POOL.pool2
+                    }));
+                } catch (e) {}
                 return;
             }
         }
     } catch (e) {}
 
-    // 若遠端暫時無法連線，優先使用上次成功掃描到的真實卡片清單，不退回假卡
+    // 若遠端暫時無法連線，優先使用上次成功掃描到的真實卡片清單
     try {
         const cachedCards = JSON.parse(localStorage.getItem(GACHA_CARDS_FALLBACK_KEY) || "null");
-        if (Array.isArray(cachedCards) && cachedCards.length > 0) {
-            GACHA_CARDS = cachedCards;
+        if (cachedCards && typeof cachedCards === "object") {
+            if (Array.isArray(cachedCards.pool1) && cachedCards.pool1.length > 0) {
+                GACHA_CARDS_BY_POOL.pool1 = cachedCards.pool1;
+            }
+            if (Array.isArray(cachedCards.pool2)) {
+                GACHA_CARDS_BY_POOL.pool2 = cachedCards.pool2;
+            }
         }
     } catch (e) {}
 }
@@ -519,6 +707,7 @@ const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
 const DEFAULT_DAILY_MILESTONE_ENABLED = false; // 每日抽滿 3 次贈 1 抽顯示開關（預設關閉，實際自動跟隨後端 ENABLE_DAILY_MILESTONE）
+const DEFAULT_POOL2_ENABLED = false;           // 第二彈卡池開關（預設隱藏，實際自動跟隨後端試算表一鍵開關）
 
 function getTaipeiNowParts(dateObj = new Date()) {
     try {
@@ -689,9 +878,10 @@ let cloudState = {
     byMember: {},
     bonusByMember: {},
     dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
+    pool2Enabled: DEFAULT_POOL2_ENABLED,
     dailyProgress: {},
     logs: [],
-    dex: {}
+    dexByPool: { pool1: {}, pool2: {} }
 };
 
 function getGachaApiUrl() {
@@ -715,6 +905,23 @@ function getTodayKey() {
     return getTaipeiNowParts().date;
 }
 
+function extractDexByPoolFromRaw(raw) {
+    const res = { pool1: {}, pool2: {} };
+    if (!raw || typeof raw !== "object") return res;
+    if (raw.dexByPool && typeof raw.dexByPool === "object") {
+        if (raw.dexByPool.pool1 && typeof raw.dexByPool.pool1 === "object") {
+            res.pool1 = Object.assign({}, raw.dexByPool.pool1);
+        }
+        if (raw.dexByPool.pool2 && typeof raw.dexByPool.pool2 === "object") {
+            res.pool2 = Object.assign({}, raw.dexByPool.pool2);
+        }
+    }
+    if (raw.dex && typeof raw.dex === "object" && Object.keys(res.pool1).length === 0) {
+        res.pool1 = Object.assign({}, raw.dex);
+    }
+    return res;
+}
+
 function loadLocalDailyLock() {
     const curSlot = getCurrentSlotInfo();
     try {
@@ -722,7 +929,9 @@ function loadLocalDailyLock() {
         if (raw && typeof raw === "object") {
             const savedBonus = (raw.bonusByMember && typeof raw.bonusByMember === "object") ? raw.bonusByMember : {};
             const savedMilestoneEnabled = (typeof raw.dailyMilestoneEnabled === "boolean") ? raw.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED;
-            if (normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs) && raw.dex) {
+            const savedPool2Enabled = (typeof raw.pool2Enabled === "boolean") ? raw.pool2Enabled : DEFAULT_POOL2_ENABLED;
+            const savedDexByPool = extractDexByPoolFromRaw(raw);
+            if (normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs)) {
                 const sameSlot = raw.slotKey === curSlot.slotKey;
                 return {
                     date: curSlot.date,
@@ -732,9 +941,10 @@ function loadLocalDailyLock() {
                     byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
                     bonusByMember: savedBonus,
                     dailyMilestoneEnabled: savedMilestoneEnabled,
+                    pool2Enabled: savedPool2Enabled,
                     dailyProgress: (raw.dailyProgress && typeof raw.dailyProgress === "object") ? raw.dailyProgress : {},
                     logs: raw.logs,
-                    dex: raw.dex
+                    dexByPool: savedDexByPool
                 };
             }
             return {
@@ -745,9 +955,10 @@ function loadLocalDailyLock() {
                 byMember: {},
                 bonusByMember: savedBonus,
                 dailyMilestoneEnabled: savedMilestoneEnabled,
+                pool2Enabled: savedPool2Enabled,
                 dailyProgress: {},
                 logs: [],
-                dex: (raw.dex && typeof raw.dex === "object") ? raw.dex : {}
+                dexByPool: savedDexByPool
             };
         }
     } catch (e) {}
@@ -759,9 +970,10 @@ function loadLocalDailyLock() {
         byMember: {},
         bonusByMember: {},
         dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
+        pool2Enabled: DEFAULT_POOL2_ENABLED,
         dailyProgress: {},
         logs: [],
-        dex: {}
+        dexByPool: { pool1: {}, pool2: {} }
     };
 }
 
@@ -769,6 +981,9 @@ function saveLocalDailyLock(st) {
     try {
         const curSlot = getCurrentSlotInfo();
         const today = normalizeDateStr(st.date) || curSlot.date;
+        const dexByPool = (st.dexByPool && typeof st.dexByPool === "object")
+            ? { pool1: st.dexByPool.pool1 || {}, pool2: st.dexByPool.pool2 || {} }
+            : { pool1: {}, pool2: {} };
         localStorage.setItem(LOCAL_DAILY_LOCK_KEY, JSON.stringify({
             date: today,
             slotKey: st.slotKey || curSlot.slotKey,
@@ -777,9 +992,11 @@ function saveLocalDailyLock(st) {
             byMember: st.byMember || {},
             bonusByMember: st.bonusByMember || {},
             dailyMilestoneEnabled: (typeof st.dailyMilestoneEnabled === "boolean") ? st.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED,
+            pool2Enabled: (typeof st.pool2Enabled === "boolean") ? st.pool2Enabled : DEFAULT_POOL2_ENABLED,
             dailyProgress: st.dailyProgress || {},
             logs: Array.isArray(st.logs) ? st.logs : [],
-            dex: st.dex || {}
+            dex: dexByPool.pool1,
+            dexByPool: dexByPool
         }));
     } catch (e) {}
 }
@@ -896,26 +1113,38 @@ function getDrawAvailability(nick) {
     return { canDraw: false, mode: "none", reason: "DEVICE_LOCKED", devRec, extraCount: 0 };
 }
 
-function getDrawableCards() {
-    if (!Array.isArray(GACHA_CARDS)) return [];
-    return GACHA_CARDS.filter(c => Number(c.weight) > 0);
+function getPoolCards(poolId = activePoolId) {
+    const pid = normalizePoolId(poolId);
+    const list = GACHA_CARDS_BY_POOL[pid];
+    return Array.isArray(list) ? list : [];
 }
 
-function hasDrawableCards() {
-    return getDrawableCards().length > 0;
+function getPoolDex(poolId = activePoolId) {
+    const pid = normalizePoolId(poolId);
+    if (!cloudState || !cloudState.dexByPool) return {};
+    return cloudState.dexByPool[pid] || {};
 }
 
-function getVisibleDexCards() {
-    if (!Array.isArray(GACHA_CARDS)) return [];
-    const dexObj = cloudState.dex || {};
-    // 權重 > 0 的卡片全部顯示；權重為 0（_w0 停抽）的卡片僅在已解鎖時保留於圖鑑展示
-    return GACHA_CARDS.filter(c => Number(c.weight) > 0 || Boolean(dexObj[c.id]));
+function getDrawableCards(poolId = activePoolId) {
+    return getPoolCards(poolId).filter(c => Number(c.weight) > 0);
 }
 
-function isFullDexCompleted() {
-    const drawable = getDrawableCards();
+function hasDrawableCards(poolId = activePoolId) {
+    return getDrawableCards(poolId).length > 0;
+}
+
+function getVisibleDexCards(poolId = activePoolId) {
+    const pid = normalizePoolId(poolId);
+    const dexObj = getPoolDex(pid);
+    // 權重 > 0 的卡片全部顯示；權重為 0（_w0 停抽）的卡片僅在已解鎖時保留於該卡池圖鑑展示
+    return getPoolCards(pid).filter(c => Number(c.weight) > 0 || Boolean(dexObj[c.id]));
+}
+
+function isFullDexCompleted(poolId = activePoolId) {
+    const pid = normalizePoolId(poolId);
+    const drawable = getDrawableCards(pid);
     if (drawable.length === 0) return false;
-    const dexObj = cloudState.dex || {};
+    const dexObj = getPoolDex(pid);
     return drawable.every(c => Boolean(dexObj[c.id]));
 }
 
@@ -936,7 +1165,8 @@ function applyServerState(data) {
             date: itemDate,
             time: itemTime,
             slotKey: itemSlotKey,
-            member: String((item && item.member) || "").trim()
+            member: String((item && item.member) || "").trim(),
+            poolId: normalizePoolId(item && item.poolId)
         });
     });
 
@@ -956,7 +1186,8 @@ function applyServerState(data) {
                 normByMember[entry.member] = {
                     cardId: entry.cardId || "",
                     cardName: entry.cardName || "花間小卡",
-                    time: entry.time || ""
+                    time: entry.time || "",
+                    poolId: entry.poolId || "pool1"
                 };
             }
         });
@@ -986,9 +1217,19 @@ function applyServerState(data) {
         });
     }
 
+    const normDexByPool = extractDexByPoolFromRaw(data);
     const dailyMilestoneEnabled = (typeof data.dailyMilestoneEnabled === "boolean")
         ? data.dailyMilestoneEnabled
         : DEFAULT_DAILY_MILESTONE_ENABLED;
+    const pool2Enabled = (typeof data.pool2Enabled === "boolean")
+        ? data.pool2Enabled
+        : DEFAULT_POOL2_ENABLED;
+
+    if (!pool2Enabled && activePoolId === "pool2") {
+        activePoolId = "pool1";
+        dexModalPoolId = "pool1";
+        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool1"); } catch (e) {}
+    }
 
     lastObservedSlotKey = activeSlotKey;
     cloudState = {
@@ -999,9 +1240,10 @@ function applyServerState(data) {
         byMember: normByMember,
         bonusByMember: normBonus,
         dailyMilestoneEnabled: dailyMilestoneEnabled,
+        pool2Enabled: pool2Enabled,
         dailyProgress: normDailyProgress,
         logs: normLogs,
-        dex: (data.dex && typeof data.dex === "object") ? data.dex : {}
+        dexByPool: normDexByPool
     };
     // 完全以試算表回傳資料為準，同步覆寫本機快取
     saveLocalDailyLock(cloudState);
@@ -1024,7 +1266,7 @@ async function fetchCloudGachaState() {
     }
 }
 
-async function postCloudGachaSummon(member, card, forceExtra = false) {
+async function postCloudGachaSummon(member, card, forceExtra = false, poolId = activePoolId) {
     const apiUrl = getGachaApiUrl();
     if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
         return { ok: false, error: "NO_API_URL" };
@@ -1045,11 +1287,62 @@ async function postCloudGachaSummon(member, card, forceExtra = false) {
             member: member,
             cardId: card.id,
             cardName: card.name,
+            poolId: normalizePoolId(poolId),
             forceExtra: Boolean(forceExtra),
             ip: clientIp || ""
         })
     });
     return await res.json();
+}
+
+function isPool2EnabledNow() {
+    return Boolean(cloudState && cloudState.pool2Enabled);
+}
+
+function applyPoolTheme(poolId = activePoolId) {
+    const p2Open = isPool2EnabledNow();
+    const pid = p2Open ? normalizePoolId(poolId) : "pool1";
+    if (!p2Open && activePoolId !== "pool1") {
+        activePoolId = "pool1";
+        dexModalPoolId = "pool1";
+    }
+    const cfg = getPoolConfig(pid);
+    document.body.classList.toggle("pool-skyblue", p2Open && pid === "pool2");
+
+    const switcherEl = document.getElementById("poolSwitcher");
+    if (switcherEl) switcherEl.style.display = p2Open ? "" : "none";
+
+    const dexTabsEl = document.getElementById("dexPoolTabs");
+    if (dexTabsEl) dexTabsEl.style.display = p2Open ? "" : "none";
+
+    ["pool1", "pool2"].forEach(id => {
+        const tab = document.getElementById("poolTab_" + id);
+        if (tab) {
+            const isAct = id === pid;
+            tab.classList.toggle("active", isAct);
+            tab.setAttribute("aria-selected", String(isAct));
+        }
+    });
+
+    const subEl = document.getElementById("stageSub");
+    if (subEl) subEl.textContent = p2Open ? cfg.stageSub : "HUAJIAN LOUNGE・SAKURA CARD DRAW";
+}
+
+function switchGachaPool(poolId) {
+    if (isSummoning || dragState) return;
+    const nextPool = normalizePoolId(poolId);
+    if (nextPool === "pool2" && !isPool2EnabledNow()) {
+        showToast("🌤️ 第二彈卡池尚未開放喔，敬請期待！");
+        return;
+    }
+    activePoolId = nextPool;
+    dexModalPoolId = nextPool;
+    try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, nextPool); } catch (e) {}
+
+    justRevealed = false;
+    applyPoolTheme(nextPool);
+    mountGrandGate();
+    refreshUI();
 }
 
 async function postCloudGachaRedeem(member, code) {
@@ -1154,6 +1447,7 @@ async function loadAllMembersStateOnInit() {
         // 網路異常時安靜使用本機已合併狀態，不跳出制式錯誤
     } finally {
         isInitialLoading = false;
+        applyPoolTheme(activePoolId);
         if (!isSummoning && !dragState && !justRevealed) {
             mountGrandGate();
         }
@@ -1161,8 +1455,8 @@ async function loadAllMembersStateOnInit() {
     }
 }
 
-function pickWeightedCard() {
-    const pool = getDrawableCards();
+function pickWeightedCard(poolId = activePoolId) {
+    const pool = getDrawableCards(poolId);
     if (pool.length === 0) return null;
     const total = pool.reduce((sum, c) => sum + Number(c.weight), 0);
     let r = Math.random() * total;
@@ -1253,28 +1547,29 @@ function mountGrandGate() {
     const arena = document.getElementById('sealArena');
     if (!arena) return;
 
+    const poolCfg = getPoolConfig(activePoolId);
     const sel = document.getElementById('memberSelect');
     const nick = sel ? String(sel.value || "").trim() : "";
-    const completed = isFullDexCompleted();
-    const poolEmpty = !hasDrawableCards();
+    const completed = isFullDexCompleted(activePoolId);
+    const poolEmpty = !hasDrawableCards(activePoolId);
     const avail = getDrawAvailability(nick);
     const canDrag = avail.canDraw;
     const isExtraMode = avail.canDraw && avail.mode === "extra";
     const gateTitle = completed
-        ? '全圖鑑已集滿，敬請期待新卡登場'
+        ? `${poolCfg.shortLabel}全圖鑑已集滿，敬請期待新卡登場`
         : (poolEmpty
-            ? '目前卡池調整中，敬請期待新卡登場'
+            ? `${poolCfg.shortLabel}卡池準備中，敬請期待新卡登場`
             : (isExtraMode
                 ? `按住並往下拖曳滑動使用額外獲得次數抽卡（剩 ${avail.extraCount} 次）`
-                : (canDrag ? '按住並往下拖曳滑動開啟花間大門' : '請先選擇本時段可抽卡的暱稱')));
+                : (canDrag ? `按住並往下拖曳滑動開啟${poolCfg.shortLabel}大門` : '請先選擇本時段可抽卡的暱稱')));
     const guideHtml = completed
-        ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 圖鑑已集滿</div>
+        ? `<div class="drag-pill" style="border-color:${poolCfg.pillBorder};color:${poolCfg.pillColor}">${poolCfg.icon} ${poolCfg.shortLabel}已集滿</div>
            <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
         : (poolEmpty
-            ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🌸 卡池調整中</div>
+            ? `<div class="drag-pill" style="border-color:${poolCfg.pillBorder};color:${poolCfg.pillColor}">${poolCfg.icon} ${poolCfg.shortLabel}準備中</div>
                <div class="drag-pill" style="font-size:.76rem;margin-bottom:0">敬請期待新卡登場</div>`
             : (isExtraMode
-                ? `<div class="drag-pill" style="border-color:#facc15;color:#fef08a">🎟️ 下拉使用額外獲得次數（剩 ${avail.extraCount} 次）</div>
+                ? `<div class="drag-pill" style="border-color:${poolCfg.pillBorder};color:${poolCfg.pillColor}">🎟️ 下拉使用額外獲得次數（剩 ${avail.extraCount} 次）</div>
                    <div class="drag-arrow-stack">
                        <span>▼</span>
                        <span>▼</span>
@@ -1290,17 +1585,17 @@ function mountGrandGate() {
         <div class="grand-gate${canDrag ? '' : ' disabled'}" id="grandGate" title="${gateTitle}">
             <div class="single-card-slot">
                 <div class="single-card-back" id="singleCardBack">
-                    <img src="${CARD_BACK_IMG}" alt="花間卡背"
+                    <img src="${poolCfg.cardBack}" data-pool-id="${poolCfg.id}" alt="${poolCfg.shortLabel}卡背"
                         onerror="fallbackCardBack(this)">
                 </div>
             </div>
             <div class="gate-door left" id="gateDoorLeft">
-                <img src="${GATE_COVER_IMG}" alt="卡包封面1左門"
-                    onerror="fallbackCardBack(this)">
+                <img src="${poolCfg.gateCover}" data-pool-id="${poolCfg.id}" alt="${poolCfg.shortLabel}左門"
+                    onerror="fallbackGateCover(this)">
             </div>
             <div class="gate-door right" id="gateDoorRight">
-                <img src="${GATE_COVER_IMG}" alt="卡包封面1右門"
-                    onerror="fallbackCardBack(this)">
+                <img src="${poolCfg.gateCover}" data-pool-id="${poolCfg.id}" alt="${poolCfg.shortLabel}右門"
+                    onerror="fallbackGateCover(this)">
             </div>
             <div class="drag-guide" id="dragGuide">
                 ${guideHtml}
@@ -1408,9 +1703,10 @@ function bindGateDragEvents() {
     gate.addEventListener('pointercancel', handlePointerEnd);
 }
 
-function mountSummonChargeStage() {
+function mountSummonChargeStage(poolId = activePoolId) {
     const arena = document.getElementById('sealArena');
     if (!arena) return;
+    const poolCfg = getPoolConfig(poolId);
 
     let petalsHtml = '';
     for (let i = 0; i < 16; i++) {
@@ -1427,7 +1723,7 @@ function mountSummonChargeStage() {
             <div class="magic-ring-inner"></div>
             <div class="charge-card-wrap" id="chargeCardWrap">
                 <div class="charge-card-3d">
-                    <img src="${CARD_BACK_IMG}" alt="花間蓄力卡背"
+                    <img src="${poolCfg.cardBack}" data-pool-id="${poolCfg.id}" alt="${poolCfg.shortLabel}蓄力卡背"
                         onerror="fallbackCardBack(this)">
                 </div>
             </div>
@@ -1452,16 +1748,19 @@ function buildRevealBurstHtml() {
 
 async function completeSingleCardSummon(nick) {
     if (isSummoning) return;
-    if (isFullDexCompleted()) {
+    const targetPoolId = activePoolId;
+    const poolCfg = getPoolConfig(targetPoolId);
+
+    if (isFullDexCompleted(targetPoolId)) {
         mountGrandGate();
         refreshUI();
-        showToast("🌸 花間全圖鑑已集滿！敬請期待新卡登場～");
+        showToast(`🌸 ${poolCfg.shortLabel}全圖鑑已集滿！敬請期待新卡登場～`);
         return;
     }
-    if (!hasDrawableCards()) {
+    if (!hasDrawableCards(targetPoolId)) {
         mountGrandGate();
         refreshUI();
-        showToast("🌸 目前卡池調整中，暫無可抽取卡片，不會消耗本時段次數喔～");
+        showToast(`🌸 ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
         return;
     }
     const slotInfo = getActiveSlotInfo();
@@ -1485,24 +1784,24 @@ async function completeSingleCardSummon(nick) {
     const hintEl = document.getElementById('pullMeterHint');
     if (titleEl) {
         titleEl.textContent = plannedMode === "extra"
-            ? `🎟️ 花間夜櫻匯聚中・為【${nick}】使用額外獲得次數抽卡...`
-            : `🌸 花間夜櫻匯聚中・為【${nick}】抽出本時段小卡...`;
+            ? `🎟️ 【${poolCfg.shortLabel}】星芒匯聚中・為【${nick}】使用額外獲得次數抽卡...`
+            : `🌸 【${poolCfg.shortLabel}】星芒匯聚中・為【${nick}】抽出本時段小卡...`;
     }
     if (hintEl) hintEl.textContent = '✨ 卡片旋舞共鳴中，即將揭曉...';
 
     // 立即切入「花間夜櫻 3D 懸浮旋轉蓄力」演出，與雲端寫入並行執行，自然消化等待時間
-    mountSummonChargeStage();
+    mountSummonChargeStage(targetPoolId);
 
     if (Date.now() - lastCardsSyncAt > 90000) {
         await loadGachaCardsFromGitHub(false);
     }
 
-    const chosen = pickWeightedCard();
+    const chosen = pickWeightedCard(targetPoolId);
     if (!chosen) {
         isSummoning = false;
         mountGrandGate();
         refreshUI();
-        showToast("🌸 目前卡池調整中，暫無可抽取卡片，不會消耗本時段次數喔～");
+        showToast(`🌸 ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
         return;
     }
     const today = getTodayKey();
@@ -1518,12 +1817,24 @@ async function completeSingleCardSummon(nick) {
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
     const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
-    const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra).catch(() => null);
+    const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra, targetPoolId).catch(() => null);
 
     const [resData] = await Promise.all([apiPromise, minAnimPromise]);
 
     const nowParts = getTaipeiNowParts();
     const curSlotNow = getActiveSlotInfo();
+    if (resData && resData.poolDisabled) {
+        if (resData.state) applyServerState(resData.state);
+        activePoolId = "pool1";
+        dexModalPoolId = "pool1";
+        isSummoning = false;
+        applyPoolTheme("pool1");
+        mountGrandGate();
+        refreshUI();
+        showToast((resData && resData.message) || "🌤️ 第二彈卡池目前尚未開放喔，敬請期待！");
+        return;
+    }
+
     if (resData && resData.alreadyPulled) {
         if (resData.state) applyServerState(resData.state);
         const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
@@ -1563,10 +1874,11 @@ async function completeSingleCardSummon(nick) {
                 date: today,
                 time: nowParts.time,
                 slotKey: activeAfter.slotKey,
-                source: "額外獲得"
+                source: "額外獲得",
+                poolId: targetPoolId
             });
         } else {
-            cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey, source: "時段免費" };
+            cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey, source: "時段免費", poolId: targetPoolId };
             cloudState.logs.unshift({
                 member: nick,
                 cardId: chosen.id,
@@ -1574,11 +1886,13 @@ async function completeSingleCardSummon(nick) {
                 date: today,
                 time: nowParts.time,
                 slotKey: activeAfter.slotKey,
-                source: "時段免費"
+                source: "時段免費",
+                poolId: targetPoolId
             });
         }
-        if (!cloudState.dex[chosen.id]) {
-            cloudState.dex[chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
+        if (!cloudState.dexByPool[targetPoolId]) cloudState.dexByPool[targetPoolId] = {};
+        if (!cloudState.dexByPool[targetPoolId][chosen.id]) {
+            cloudState.dexByPool[targetPoolId][chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
         }
         saveLocalDailyLock(cloudState);
     }
@@ -1665,19 +1979,20 @@ function refreshUI() {
         }
     }
 
+    const activeCfg = getPoolConfig(activePoolId);
     const avail = getDrawAvailability(nick);
     if (isFullDexCompleted()) {
         pill.className = 'quota-pill completed';
         pill.textContent = '✨ 全圖鑑已集滿（敬請期待）';
         if (!isSummoning && !justRevealed) {
-            titleEl.textContent = '🌸 恭喜花間公會全圖鑑已集滿！敬請期待新卡登場 🌸';
+            titleEl.textContent = `${activeCfg.icon} 恭喜${activeCfg.shortLabel}全圖鑑已集滿！敬請期待新卡登場 ${activeCfg.icon}`;
             if (hintEl) hintEl.textContent = '✨ 目前圖鑑已全數解鎖，大門暫時鎖定（不消耗次數），敬請期待下一批新卡！';
         }
     } else if (!hasDrawableCards()) {
         pill.className = 'quota-pill completed';
-        pill.textContent = '🌸 卡池調整中（敬請期待）';
+        pill.textContent = `${activeCfg.icon} 卡池準備中（敬請期待）`;
         if (!isSummoning && !justRevealed) {
-            titleEl.textContent = '🌸 目前卡池調整中，敬請期待新卡登場 🌸';
+            titleEl.textContent = `${activeCfg.icon} ${activeCfg.tabLabel} 準備中，敬請期待新卡登場 ${activeCfg.icon}`;
             if (hintEl) hintEl.textContent = '✨ 卡池暫時關閉中（不消耗本時段次數），敬請期待新卡開放！';
         }
     } else if (!nick) {
@@ -1723,20 +2038,36 @@ function refreshUI() {
         }
     }
 
-    const visibleDexCards = getVisibleDexCards();
-    const unlockedCount = visibleDexCards.filter(c => Boolean(cloudState.dex && cloudState.dex[c.id])).length;
+    // 更新兩個卡池分頁上的各自圖鑑進度徽章
+    ["pool1", "pool2"].forEach(pid => {
+        const list = getVisibleDexCards(pid);
+        const dexMap = getPoolDex(pid);
+        const uCnt = list.filter(c => Boolean(dexMap[c.id])).length;
+        const badgeEl = document.getElementById("poolTabCount_" + pid);
+        if (badgeEl) badgeEl.textContent = `${uCnt}/${list.length}`;
+    });
+
+    const visibleDexCards = getVisibleDexCards(activePoolId);
+    const activeDexObj = getPoolDex(activePoolId);
+    const unlockedCount = visibleDexCards.filter(c => Boolean(activeDexObj[c.id])).length;
     document.getElementById('dexUnlockedCount').textContent = unlockedCount;
     document.getElementById('dexTotalCount').textContent = visibleDexCards.length;
 
-    document.getElementById('todayDateLabel').textContent = `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（重置 00/08/12/20 點）`;
+    const showPoolTags = isPool2EnabledNow() || (cloudState.logs || []).some(e => normalizePoolId(e && e.poolId) === "pool2");
+    document.getElementById('todayDateLabel').textContent = showPoolTags
+        ? `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（兩池合併紀錄）`
+        : `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（重置 00/08/12/20 點）`;
     const logList = document.getElementById('todayLogList');
     if (!cloudState.logs || !cloudState.logs.length) {
         logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱來抽今天第一張花間小卡吧！</div>`;
     } else {
         logList.innerHTML = cloudState.logs.map(entry => {
+            const entryPool = normalizePoolId(entry.poolId);
+            const pCfg = getPoolConfig(entryPool);
+            const poolTag = showPoolTags ? `<span class="log-pool-tag ${entryPool}">${pCfg.logBadge}</span>` : '';
             const hhmm = entry.time ? `<span style="opacity:.72;font-size:.74rem;margin-right:4px">${escapeHtml(String(entry.time).slice(0, 5))}</span>` : '';
             return `<div class="log-item">
-                <span class="log-who">${hhmm}👤 ${escapeHtml(entry.member)}</span>
+                <span class="log-left">${poolTag}<span class="log-who">${hhmm}👤 ${escapeHtml(entry.member)}</span></span>
                 <span class="log-what">✨ ${escapeHtml(entry.cardName)}</span>
             </div>`;
         }).join('');
@@ -1775,7 +2106,7 @@ function renderCardReveal(card, memberName, initialOrientation = "") {
                 onload="adaptRevealCardOrientation(this)"
                 onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}', '${escapeHtml(card.img)}')"
                 onerror="handleCardImgError(this)">`
-        : `<img class="reveal-img" src="${CARD_BACK_IMG}" alt="敬請期待" onerror="fallbackCardBack(this)">
+        : `<img class="reveal-img" src="${getPoolConfig(activePoolId).cardBack}" data-pool-id="${activePoolId}" alt="敬請期待" onerror="fallbackCardBack(this)">
            <div class="coming-soon-overlay">
                <div class="coming-soon-rune">✦</div>
                <div class="coming-soon-badge">敬請期待</div>
@@ -1811,16 +2142,35 @@ function continueWithExtraDraw() {
     refreshUI();
 }
 
-function openFullDex() {
+function openFullDex(targetPoolId = activePoolId) {
+    const p2Open = isPool2EnabledNow();
+    const pid = p2Open ? normalizePoolId(targetPoolId) : "pool1";
+    dexModalPoolId = pid;
+    const poolCfg = getPoolConfig(pid);
+    const titleEl = document.getElementById('dexModalTitle');
+    if (titleEl) titleEl.textContent = p2Open ? poolCfg.dexTitle : "📖 花間小卡全圖鑑";
+
+    const dexTabsEl = document.getElementById("dexPoolTabs");
+    if (dexTabsEl) dexTabsEl.style.display = p2Open ? "" : "none";
+
+    ["pool1", "pool2"].forEach(id => {
+        const t = document.getElementById("dexTab_" + id);
+        if (t) t.classList.toggle("active", id === pid);
+    });
+
     const grid = document.getElementById('dexGrid');
     const summary = document.getElementById('dexSummary');
-    const dexObj = cloudState.dex || {};
-    const visibleDexCards = getVisibleDexCards();
+    const dexObj = getPoolDex(pid);
+    const visibleDexCards = getVisibleDexCards(pid);
     const unlockedCount = visibleDexCards.filter(c => Boolean(dexObj[c.id])).length;
 
-    summary.textContent = isFullDexCompleted()
-        ? `🎉 恭喜！全圖鑑已集滿（${unlockedCount} / ${visibleDexCards.length} 張），敬請期待下一批新卡登場～`
-        : `圖鑑進度：已解鎖 ${unlockedCount} / ${visibleDexCards.length} 張（未抽出顯示「?」，已抽出顯示卡面與首位發現成員暱稱）`;
+    if (visibleDexCards.length === 0) {
+        summary.textContent = `🌸 ${poolCfg.tabLabel} 卡片準備中，敬請期待新卡登場！`;
+    } else if (isFullDexCompleted(pid)) {
+        summary.textContent = `🎉 恭喜！${poolCfg.shortLabel}全圖鑑已集滿（${unlockedCount} / ${visibleDexCards.length} 張），敬請期待下一批新卡登場～`;
+    } else {
+        summary.textContent = `${poolCfg.shortLabel}圖鑑進度：已解鎖 ${unlockedCount} / ${visibleDexCards.length} 張（未抽出顯示「?」，已抽出顯示卡面與首位發現成員暱稱）`;
+    }
 
     grid.innerHTML = visibleDexCards.map(card => {
         const record = dexObj[card.id];
@@ -1912,6 +2262,7 @@ window.addEventListener('DOMContentLoaded', async function() {
     createStarMotes();
     fetchClientIpOnce();
     cloudState = loadLocalDailyLock();
+    applyPoolTheme(activePoolId);
     populateMemberSelect();
     mountGrandGate();
     refreshUI();
@@ -1957,7 +2308,9 @@ window.addEventListener('DOMContentLoaded', async function() {
         if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中'; }
         try {
             await syncIfNeeded(true);
-            showToast(`✨ 已同步最新卡池（目前共 ${getVisibleDexCards().length} 張圖鑑）`);
+            showToast(isPool2EnabledNow()
+                ? `✨ 已同步最新卡池（${getPoolConfig(activePoolId).shortLabel}共 ${getVisibleDexCards(activePoolId).length} 張）`
+                : `✨ 已同步最新卡池（目前共 ${getVisibleDexCards("pool1").length} 張圖鑑）`);
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = '🔄 同步'; }
         }
