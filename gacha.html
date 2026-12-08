@@ -15,7 +15,7 @@ body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 
 .star-mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(192,132,252,.75) 55%,transparent 100%);animation:twinkle linear infinite;opacity:0}
 @keyframes twinkle{0%{transform:translateY(100vh) scale(.4);opacity:0}18%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
 
-/* 第二彈：微風晴空（清透霧藍 × 香檳銀白）主題切換 (body.pool-skyblue) */
+/* 第二彈：晨光花語（清透霧藍 × 香檳銀白）主題切換 (body.pool-skyblue) */
 body{transition:background .35s ease}
 body.pool-skyblue{background:radial-gradient(circle at 50% 0%,#23476b 0%,#142942 52%,#091422 100%)}
 body.pool-skyblue .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(186,230,253,.88) 55%,transparent 100%)}
@@ -328,7 +328,7 @@ body.pool-skyblue .pool-tab{color:#bae6fd}
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261208_v4";
+const SITE_VERSION = "20261208_v5";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -355,8 +355,8 @@ const SITE_VERSION = "20261208_v4";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261208_v4"></script>
-<script src="leaderboard-config.js?v=20261208_v4"></script>
+<script src="site-menu.js?v=20261208_v5"></script>
+<script src="leaderboard-config.js?v=20261208_v5"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -388,15 +388,15 @@ const SITE_VERSION = "20261208_v4";
     <div class="gacha-stage">
         <div class="pool-switcher" id="poolSwitcher" style="display:none" role="tablist" aria-label="選擇抽卡卡池">
             <button type="button" class="pool-tab active" id="poolTab_pool1" data-pool="pool1" role="tab" aria-selected="true" onclick="switchGachaPool('pool1')">
-                <span>🌸 第一彈・花間夜櫻</span>
+                <span>🌙 第一彈・夜穹星境</span>
                 <span class="pool-tab-badge" id="poolTabCount_pool1">0/0</span>
             </button>
             <button type="button" class="pool-tab" id="poolTab_pool2" data-pool="pool2" role="tab" aria-selected="false" onclick="switchGachaPool('pool2')">
-                <span>🌤️ 第二彈・微風晴空</span>
+                <span>🌸 第二彈・晨光花語</span>
                 <span class="pool-tab-badge" id="poolTabCount_pool2">0/0</span>
             </button>
         </div>
-        <div class="stage-sub" id="stageSub">HUAJIAN LOUNGE・SAKURA CARD DRAW I</div>
+        <div class="stage-sub" id="stageSub">HUAJIAN LOUNGE・NOCTURNAL STAR REALM</div>
         <div class="stage-title" id="stageTitle">✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨</div>
 
         <div class="seal-arena" id="sealArena"></div>
@@ -429,8 +429,8 @@ const SITE_VERSION = "20261208_v4";
             <button type="button" class="dex-close" onclick="closeFullDex()" aria-label="關閉全圖鑑">✕</button>
         </div>
         <div class="dex-pool-tabs" id="dexPoolTabs" style="display:none">
-            <button type="button" class="dex-pool-tab active" id="dexTab_pool1" data-pool="pool1" onclick="openFullDex('pool1')">🌸 第一彈・花間夜櫻</button>
-            <button type="button" class="dex-pool-tab" id="dexTab_pool2" data-pool="pool2" onclick="openFullDex('pool2')">🌤️ 第二彈・微風晴空</button>
+            <button type="button" class="dex-pool-tab active" id="dexTab_pool1" data-pool="pool1" onclick="openFullDex('pool1')">🌙 第一彈・夜穹星境</button>
+            <button type="button" class="dex-pool-tab" id="dexTab_pool2" data-pool="pool2" onclick="openFullDex('pool2')">🌸 第二彈・晨光花語</button>
         </div>
         <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
         <div class="dex-grid" id="dexGrid"></div>
@@ -461,37 +461,42 @@ const SITE_VERSION = "20261208_v4";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261208_v4"></script>
+<script src="menu-sync.js?v=20261208_v5"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261208_v4";
+const GACHA_CARD_VER = "20261208_v5";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 
 const GACHA_POOLS = {
     pool1: {
         id: "pool1",
-        icon: "🌸",
+        icon: "🌙",
         pillBorder: "#facc15",
         pillColor: "#fef08a",
-        tabLabel: "🌸 第一彈・花間夜櫻",
+        tabLabel: "🌙 第一彈・夜穹星境",
         shortLabel: "第一彈",
-        logBadge: "🌸 第一彈",
-        dexTitle: "📖 第一彈・花間夜櫻 全圖鑑",
-        stageSub: "HUAJIAN LOUNGE・SAKURA CARD DRAW I",
+        logBadge: "🌙 第一彈",
+        dexTitle: "📖 第一彈・夜穹星境 全圖鑑",
+        stageSub: "HUAJIAN LOUNGE・NOCTURNAL STAR REALM I",
         folder: "花間夜櫻抽卡",
         themeClass: "",
         gateCover: `卡包封面1.jpg?v=${GACHA_CARD_VER}`,
         gateCoverFallbacks: [
             `卡包封面1.jpg?v=${GACHA_CARD_VER}`,
             `卡包封面1.JPG?v=${GACHA_CARD_VER}`,
+            `卡包封面1.jpeg?v=${GACHA_CARD_VER}`,
+            `卡包封面1.JPEG?v=${GACHA_CARD_VER}`,
             `卡包封面1.png?v=${GACHA_CARD_VER}`,
+            `卡包封面1.PNG?v=${GACHA_CARD_VER}`,
             `抽卡卡背.jpg?v=${GACHA_CARD_VER}`
         ],
         cardBack: `抽卡卡背.jpg?v=${GACHA_CARD_VER}`,
         cardBackFallbacks: [
             `抽卡卡背.jpg?v=${GACHA_CARD_VER}`,
             `抽卡卡背.JPG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.jpeg?v=${GACHA_CARD_VER}`,
             `抽卡卡背.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.PNG?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背.jpg?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背.JPG?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背.png?v=${GACHA_CARD_VER}`
@@ -499,21 +504,24 @@ const GACHA_POOLS = {
     },
     pool2: {
         id: "pool2",
-        icon: "🌤️",
+        icon: "🌸",
         pillBorder: "#93c5fd",
         pillColor: "#e0f2fe",
-        tabLabel: "🌤️ 第二彈・微風晴空",
+        tabLabel: "🌸 第二彈・晨光花語",
         shortLabel: "第二彈",
-        logBadge: "🌤️ 第二彈",
-        dexTitle: "📖 第二彈・微風晴空 全圖鑑",
-        stageSub: "HUAJIAN LOUNGE・BREEZY SKY II",
+        logBadge: "🌸 第二彈",
+        dexTitle: "📖 第二彈・晨光花語 全圖鑑",
+        stageSub: "HUAJIAN LOUNGE・MORNING BLOOM II",
         folder: "花間夜櫻抽卡2",
         themeClass: "pool-skyblue",
         gateCover: `卡包封面2.jpg?v=${GACHA_CARD_VER}`,
         gateCoverFallbacks: [
             `卡包封面2.jpg?v=${GACHA_CARD_VER}`,
             `卡包封面2.JPG?v=${GACHA_CARD_VER}`,
+            `卡包封面2.jpeg?v=${GACHA_CARD_VER}`,
+            `卡包封面2.JPEG?v=${GACHA_CARD_VER}`,
             `卡包封面2.png?v=${GACHA_CARD_VER}`,
+            `卡包封面2.PNG?v=${GACHA_CARD_VER}`,
             `抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
             `卡包封面1.jpg?v=${GACHA_CARD_VER}`
         ],
@@ -521,7 +529,9 @@ const GACHA_POOLS = {
         cardBackFallbacks: [
             `抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
             `抽卡卡背2.JPG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背2.jpeg?v=${GACHA_CARD_VER}`,
             `抽卡卡背2.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背2.PNG?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背2.jpg?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背2.JPG?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背2.png?v=${GACHA_CARD_VER}`,
@@ -1325,14 +1335,14 @@ function applyPoolTheme(poolId = activePoolId) {
     });
 
     const subEl = document.getElementById("stageSub");
-    if (subEl) subEl.textContent = p2Open ? cfg.stageSub : "HUAJIAN LOUNGE・SAKURA CARD DRAW";
+    if (subEl) subEl.textContent = p2Open ? cfg.stageSub : "HUAJIAN LOUNGE・NOCTURNAL STAR REALM";
 }
 
 function switchGachaPool(poolId) {
     if (isSummoning || dragState) return;
     const nextPool = normalizePoolId(poolId);
     if (nextPool === "pool2" && !isPool2EnabledNow()) {
-        showToast("🌤️ 第二彈卡池尚未開放喔，敬請期待！");
+        showToast("🌸 第二彈卡池尚未開放喔，敬請期待！");
         return;
     }
     activePoolId = nextPool;
@@ -1754,13 +1764,13 @@ async function completeSingleCardSummon(nick) {
     if (isFullDexCompleted(targetPoolId)) {
         mountGrandGate();
         refreshUI();
-        showToast(`🌸 ${poolCfg.shortLabel}全圖鑑已集滿！敬請期待新卡登場～`);
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}全圖鑑已集滿！敬請期待新卡登場～`);
         return;
     }
     if (!hasDrawableCards(targetPoolId)) {
         mountGrandGate();
         refreshUI();
-        showToast(`🌸 ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
         return;
     }
     const slotInfo = getActiveSlotInfo();
@@ -1785,7 +1795,7 @@ async function completeSingleCardSummon(nick) {
     if (titleEl) {
         titleEl.textContent = plannedMode === "extra"
             ? `🎟️ 【${poolCfg.shortLabel}】星芒匯聚中・為【${nick}】使用額外獲得次數抽卡...`
-            : `🌸 【${poolCfg.shortLabel}】星芒匯聚中・為【${nick}】抽出本時段小卡...`;
+            : `${poolCfg.icon} 【${poolCfg.shortLabel}】星芒匯聚中・為【${nick}】抽出本時段小卡...`;
     }
     if (hintEl) hintEl.textContent = '✨ 卡片旋舞共鳴中，即將揭曉...';
 
@@ -1801,7 +1811,7 @@ async function completeSingleCardSummon(nick) {
         isSummoning = false;
         mountGrandGate();
         refreshUI();
-        showToast(`🌸 ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
         return;
     }
     const today = getTodayKey();
@@ -1831,7 +1841,7 @@ async function completeSingleCardSummon(nick) {
         applyPoolTheme("pool1");
         mountGrandGate();
         refreshUI();
-        showToast((resData && resData.message) || "🌤️ 第二彈卡池目前尚未開放喔，敬請期待！");
+        showToast((resData && resData.message) || "🌸 第二彈卡池目前尚未開放喔，敬請期待！");
         return;
     }
 
@@ -2165,7 +2175,7 @@ function openFullDex(targetPoolId = activePoolId) {
     const unlockedCount = visibleDexCards.filter(c => Boolean(dexObj[c.id])).length;
 
     if (visibleDexCards.length === 0) {
-        summary.textContent = `🌸 ${poolCfg.tabLabel} 卡片準備中，敬請期待新卡登場！`;
+        summary.textContent = `${poolCfg.tabLabel} 卡片準備中，敬請期待新卡登場！`;
     } else if (isFullDexCompleted(pid)) {
         summary.textContent = `🎉 恭喜！${poolCfg.shortLabel}全圖鑑已集滿（${unlockedCount} / ${visibleDexCards.length} 張），敬請期待下一批新卡登場～`;
     } else {
