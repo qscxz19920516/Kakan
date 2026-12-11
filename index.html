@@ -108,13 +108,51 @@ body.game-mode-active .topbar-omikuji-btn{display:none}
 
 .omikuji-done-note{margin-top:12px;background:#fff8f9;border:1.5px dashed #f2bec7;color:#8c7075;padding:7px 12px;border-radius:14px;font-size:.78rem;font-weight:700}
 
-.lb-portal-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:14px auto 0;background:linear-gradient(135deg,#fffbeb 0%,#fff1f2 100%);border:2px dashed #f59e0b;border-radius:22px;padding:14px 18px;cursor:pointer;transition:.25s;text-align:left}
-.lb-portal-banner:hover{transform:translateY(-3px);background:#fff;border-style:solid;box-shadow:0 8px 20px rgba(245,158,11,.22)}
-.lb-portal-left{display:flex;align-items:center;gap:12px}
-.lb-portal-icon{font-size:2.1rem;flex-shrink:0}
-.lb-portal-title{font-size:1.05rem;font-weight:900;color:#b45309}
-.lb-portal-desc{font-size:.8rem;color:#78350f;font-weight:700}
-.lb-portal-arrow{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:.82rem;font-weight:900;padding:7px 14px;border-radius:16px;white-space:nowrap;box-shadow:0 3px 8px rgba(217,119,6,.25)}
+.notice-portal-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:14px auto 0;background:linear-gradient(135deg,#fff8f9 0%,#fffdfd 100%);border:2px solid #f2bec7;border-radius:999px;padding:8px 10px 8px 12px;cursor:pointer;transition:.25s;text-align:left;box-shadow:0 4px 14px rgba(226,158,168,.14);overflow:hidden}
+.notice-portal-banner:hover{transform:translateY(-2px);background:#fff;border-color:#e26d82;box-shadow:0 8px 20px rgba(226,109,130,.2)}
+.notice-portal-banner.has-temp{background:linear-gradient(135deg,#fff6f8 0%,#fffbf2 100%);border-color:#f0a8b4}
+.notice-fixed-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ff8fa3,#e26d82);color:#fff;font-size:.76rem;font-weight:900;padding:5px 11px;border-radius:999px;letter-spacing:.4px;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 6px rgba(226,109,130,.24)}
+.notice-portal-banner.has-temp .notice-fixed-badge{background:linear-gradient(135deg,#f59e0b,#e26d82)}
+.notice-marquee-viewport{position:relative;flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.notice-marquee-track{display:inline-flex;align-items:center;width:max-content;will-change:transform;animation:noticeMarqueeScroll 22s linear infinite}
+.notice-portal-banner:hover .notice-marquee-track{animation-play-state:paused}
+.mq-group{display:inline-flex;align-items:center;padding-right:56px}
+.mq-item{display:inline-flex;align-items:center;gap:5px;font-size:.9rem;font-weight:800;color:#5a4649;letter-spacing:.2px}
+.mq-item b{font-weight:900;color:#4a373a}
+.mq-label{font-weight:900;font-size:.84rem}
+.mq-label.temp{color:#d97706}
+.mq-label.fixed{color:#c76272}
+.mq-sep{display:inline-block;margin:0 22px;color:#e5a5b0;font-size:.82rem}
+@keyframes noticeMarqueeScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+.notice-portal-arrow{background:#fff0f3;border:1.5px solid #f2bec7;color:#c76272;font-size:.78rem;font-weight:900;padding:5px 12px;border-radius:999px;white-space:nowrap;transition:.2s;flex-shrink:0}
+.notice-portal-banner:hover .notice-portal-arrow{background:#e26d82;border-color:#e26d82;color:#fff}
+@media(max-width:520px){
+    .notice-portal-banner{border-radius:20px;padding:8px 9px 8px 10px;gap:8px}
+    .notice-fixed-badge{font-size:.72rem;padding:4px 9px}
+    .mq-item{font-size:.85rem}
+    .notice-portal-arrow{font-size:.74rem;padding:4px 9px}
+}
+
+.notice-modal{display:none;position:fixed;inset:0;background:rgba(55,38,42,.58);backdrop-filter:blur(3px);z-index:168;align-items:center;justify-content:center;padding:16px}
+.notice-modal.open{display:flex}
+.notice-dialog{position:relative;background:linear-gradient(180deg,#fff 0%,#fff9fa 100%);width:100%;max-width:480px;max-height:88vh;border-radius:28px;border:3px solid #f9dfe3;box-shadow:0 14px 36px rgba(45,25,30,.28);padding:22px 18px 20px;text-align:left;display:flex;flex-direction:column;animation:omikujiModalPop .26s cubic-bezier(.22,1,.36,1)}
+.notice-scroll{overflow-y:auto;padding-right:2px;margin-top:10px;display:flex;flex-direction:column;gap:12px}
+.notice-sec-label{font-size:.82rem;font-weight:900;color:#c76272;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.notice-today-card{background:linear-gradient(135deg,#fff5f7,#fffbeb);border:2px solid #f2bec7;border-radius:18px;padding:12px 14px}
+.notice-today-main{font-size:1rem;font-weight:900;color:#5a4649;margin-bottom:4px}
+.notice-today-sub{font-size:.8rem;font-weight:800;color:#947479}
+.notice-temp-item{background:#fff;border:2px solid #fcd34d;border-radius:18px;padding:12px 14px;box-shadow:0 4px 12px rgba(245,158,11,.1)}
+.notice-temp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.notice-temp-title{font-size:.96rem;font-weight:900;color:#5a4649;margin-bottom:4px}
+.notice-temp-content{font-size:.84rem;color:#6e565a;font-weight:700;line-height:1.55;white-space:pre-line;word-break:break-word}
+.notice-temp-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;background:linear-gradient(135deg,#ff8fa3,#e26d82);color:#fff;text-decoration:none;font-size:.78rem;font-weight:900;padding:5px 12px;border-radius:12px}
+.weekly-table{background:#fff;border:2px solid #f7d7dc;border-radius:18px;overflow:hidden}
+.weekly-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px dashed #f7d7dc;font-size:.82rem}
+.weekly-row:last-child{border-bottom:none}
+.weekly-row.is-today{background:linear-gradient(90deg,#fff0f3,#fffbeb);font-weight:900}
+.weekly-day{color:#c76272;font-weight:900;min-width:44px;flex-shrink:0}
+.weekly-task{color:#5a4649;font-weight:800;text-align:right;flex:1}
+.weekly-row.muted .weekly-task{color:#9ca3af;font-weight:700}
 
 .global-lb-modal{display:none;position:fixed;inset:0;background:rgba(55,38,42,.58);backdrop-filter:blur(3px);z-index:165;align-items:center;justify-content:center;padding:16px}
 .global-lb-modal.open{display:flex}
@@ -240,7 +278,7 @@ body.game-mode-active .topbar-omikuji-btn{display:none}
 </style>
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <script>
-const SITE_VERSION = "20261208_v5";
+const SITE_VERSION = "20261211_v4";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_site_ver_checked";
@@ -265,8 +303,8 @@ const SITE_VERSION = "20261208_v5";
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261208_v5"></script>
-<script src="leaderboard-config.js?v=20261208_v5"></script>
+<script src="site-menu.js?v=20261211_v4"></script>
+<script src="leaderboard-config.js?v=20261211_v4"></script>
 
 <div class="wrap" id="mainWrap">
     <div class="home-view" id="homeView">
@@ -295,15 +333,14 @@ const SITE_VERSION = "20261208_v5";
                 <div class="portal-desc">每日拉開夜櫻大門抽出專屬卡片，攜手解鎖公會共同圖鑑</div>
             </a>
         </div>
-        <div class="lb-portal-banner" onclick="openGlobalLeaderboardModal('MeowMilk')" role="button" tabindex="0">
-            <div class="lb-portal-left">
-                <span class="lb-portal-icon">🏆</span>
-                <div>
-                    <div class="lb-portal-title">花間小遊戲・公會總排行榜</div>
-                    <div class="lb-portal-desc">一鍵切換查看《喵喵乳糖挑戰》與《暴打小菜雞》即時前 10 名</div>
+        <div class="notice-portal-banner" id="guildNoticeBanner" onclick="openGuildNoticeModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openGuildNoticeModal()">
+            <span class="notice-fixed-badge" id="noticeFixedBadge">📢 公會公告</span>
+            <div class="notice-marquee-viewport" id="noticeMarqueeViewport">
+                <div class="notice-marquee-track" id="noticeMarqueeTrack">
+                    <div class="mq-group"><span class="mq-item">載入公會公告與今日提醒中...</span></div>
                 </div>
             </div>
-            <span class="lb-portal-arrow">查看排行 ＞</span>
+            <span class="notice-portal-arrow">詳情 ＞</span>
         </div>
     </div>
 
@@ -339,6 +376,14 @@ const SITE_VERSION = "20261208_v5";
     </div>
 </div>
 
+<div class="notice-modal" id="noticeModal" onclick="if(event.target===this) closeGuildNoticeModal()">
+    <div class="notice-dialog">
+        <button type="button" class="omikuji-close" onclick="closeGuildNoticeModal()" aria-label="關閉公告視窗">✕</button>
+        <div class="omikuji-hd">📢 花間小憩・公會公告與排程 📢</div>
+        <div class="notice-scroll" id="noticeModalBody"></div>
+    </div>
+</div>
+
 <div class="global-lb-modal" id="globalLbModal" onclick="if(event.target===this) closeGlobalLeaderboardModal()">
     <div class="global-lb-dialog">
         <button type="button" class="omikuji-close" onclick="closeGlobalLeaderboardModal()" aria-label="關閉總排行榜">✕</button>
@@ -365,8 +410,239 @@ const SITE_VERSION = "20261208_v5";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261208_v5"></script>
+<script src="menu-sync.js?v=20261211_v4"></script>
 <script>
+
+const NOTICE_CACHE_KEY = 'huajian_guild_announcements_v1';
+const CHAOS_ANCHOR_SUNDAY = { year: 2026, month: 12, day: 13 }; // 2026/12/13 (本週日) = 混沌；2026/12/20 (下週日) = 競猜＋界域挑戰賽
+let cachedAnnouncements = [];
+
+function getTaipeiDateParts(dateObj = new Date()) {
+    try {
+        const fmt = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Taipei',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            weekday: 'short'
+        });
+        const parts = {};
+        fmt.formatToParts(dateObj).forEach(p => { parts[p.type] = p.value; });
+        const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const y = parseInt(parts.year, 10) || dateObj.getFullYear();
+        const m = parseInt(parts.month, 10) || (dateObj.getMonth() + 1);
+        const d = parseInt(parts.day, 10) || dateObj.getDate();
+        const weekday = (parts.weekday in wdMap) ? wdMap[parts.weekday] : new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        return {
+            year: y,
+            month: m,
+            day: d,
+            weekday: weekday,
+            dateStr: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+        };
+    } catch (e) {
+        const y = dateObj.getFullYear();
+        const m = dateObj.getMonth() + 1;
+        const d = dateObj.getDate();
+        return {
+            year: y,
+            month: m,
+            day: d,
+            weekday: dateObj.getDay(),
+            dateStr: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+        };
+    }
+}
+
+function getSundayCycleInfo(tpParts) {
+    const daysUntilSun = (7 - tpParts.weekday) % 7;
+    const targetSunUTC = Date.UTC(tpParts.year, tpParts.month - 1, tpParts.day + daysUntilSun);
+    const anchorSunUTC = Date.UTC(CHAOS_ANCHOR_SUNDAY.year, CHAOS_ANCHOR_SUNDAY.month - 1, CHAOS_ANCHOR_SUNDAY.day);
+    const weeksDiff = Math.round((targetSunUTC - anchorSunUTC) / (7 * 86400 * 1000));
+    const isChaosWeek = Math.abs(weeksDiff % 2) === 0;
+    const sunDateObj = new Date(targetSunUTC);
+    const sunLabel = `${sunDateObj.getUTCMonth() + 1}/${sunDateObj.getUTCDate()}`;
+    return {
+        isChaosWeek: isChaosWeek,
+        sunDateLabel: sunLabel,
+        icon: isChaosWeek ? '🌀' : '🎯',
+        shortActivity: isChaosWeek ? '混沌' : '競猜＋界域挑戰賽',
+        reminderText: isChaosWeek ? '記得打混沌！' : '記得競猜＋界域挑戰賽！'
+    };
+}
+
+function getWeeklyScheduleData(tpParts) {
+    const sunInfo = getSundayCycleInfo(tpParts);
+    const items = [
+        { day: 1, dayLabel: '週一', icon: '⚔️', text: '記得打工會戰、競技場', hasEvent: true },
+        { day: 2, dayLabel: '週二', icon: '🍵', text: '無固定日課', hasEvent: false },
+        { day: 3, dayLabel: '週三', icon: '⚔️', text: '記得打工會戰', hasEvent: true },
+        { day: 4, dayLabel: '週四', icon: '🍵', text: '無特殊固定日課', hasEvent: false },
+        { day: 5, dayLabel: '週五', icon: '🏆', text: '記得挑戰賽、公會戰', hasEvent: true },
+        { day: 6, dayLabel: '週六', icon: '🛠️', text: '記得調整挑戰賽技能', hasEvent: true },
+        { day: 0, dayLabel: '週日', icon: sunInfo.icon, text: `${sunInfo.reminderText}（雙週輪替）`, hasEvent: true }
+    ];
+    const todayItem = items.find(it => it.day === tpParts.weekday) || items[0];
+    return { items, todayItem, sunInfo };
+}
+
+function escapeNoticeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function renderGuildNoticeBanner() {
+    const banner = document.getElementById('guildNoticeBanner');
+    const badgeEl = document.getElementById('noticeFixedBadge');
+    const trackEl = document.getElementById('noticeMarqueeTrack');
+    if (!banner || !trackEl) return;
+
+    const tp = getTaipeiDateParts();
+    const { todayItem } = getWeeklyScheduleData(tp);
+    const tempList = Array.isArray(cachedAnnouncements) ? cachedAnnouncements : [];
+    const hasTemp = tempList.length > 0;
+
+    banner.classList.toggle('has-temp', hasTemp);
+
+    if (badgeEl) {
+        badgeEl.textContent = hasTemp ? `📢 公會公告 (${tempList.length})` : `📅 ${todayItem.dayLabel}提醒`;
+    }
+
+    // 跑馬燈順序：1. 先跑試算表設定的公告（依順序） → 2. 後續再跑今日固定公告
+    const segments = [];
+    tempList.forEach(ann => {
+        const cleanTag = String(ann.tag || '公告').replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '').trim() || '公告';
+        const cleanContent = ann.content ? ann.content.replace(/\s+/g, ' ').trim() : '';
+        const shortContent = cleanContent.length > 80 ? cleanContent.slice(0, 80) + '…' : cleanContent;
+        const textPart = shortContent
+            ? `<b>${escapeNoticeHtml(ann.title)}</b> — ${escapeNoticeHtml(shortContent)}`
+            : `<b>${escapeNoticeHtml(ann.title)}</b>`;
+        segments.push(`<span class="mq-item"><span class="mq-label temp">【${escapeNoticeHtml(cleanTag)}】</span><span>${textPart}</span></span>`);
+    });
+
+    segments.push(
+        `<span class="mq-item"><span class="mq-label fixed">【${escapeNoticeHtml(todayItem.dayLabel)}提醒】</span><span>${escapeNoticeHtml(todayItem.icon)} <b>${escapeNoticeHtml(todayItem.text)}</b></span></span>`
+    );
+
+    const groupHtml = `<div class="mq-group">${segments.join('<span class="mq-sep">✦</span>')}</div>`;
+    trackEl.style.animation = 'none';
+    trackEl.innerHTML = groupHtml + groupHtml;
+
+    requestAnimationFrame(() => {
+        const firstGroup = trackEl.querySelector('.mq-group');
+        const groupWidth = firstGroup ? firstGroup.offsetWidth : 520;
+        const durationSec = Math.max(15, groupWidth / 36);
+        trackEl.style.animation = `noticeMarqueeScroll ${durationSec.toFixed(2)}s linear infinite`;
+    });
+}
+
+function openGuildNoticeModal() {
+    const bodyEl = document.getElementById('noticeModalBody');
+    if (!bodyEl) return;
+
+    const tp = getTaipeiDateParts();
+    const { items, todayItem } = getWeeklyScheduleData(tp);
+    const hasTemp = Array.isArray(cachedAnnouncements) && cachedAnnouncements.length > 0;
+
+    let tempHtml = '';
+    if (hasTemp) {
+        const cards = cachedAnnouncements.map(ann => {
+            const metaParts = [];
+            if (ann.date) metaParts.push(`發布：${ann.date}`);
+            if (ann.expireDate) metaParts.push(`有效至：${ann.expireDate}`);
+            const metaText = metaParts.join('｜');
+            const safeLink = (ann.link && /^(https?:\/\/|[a-zA-Z0-9_./#-]+$)/.test(ann.link)) ? ann.link : '';
+            const linkBtn = safeLink
+                ? `<a class="notice-temp-link" href="${escapeNoticeHtml(safeLink)}">前往相關頁面 ＞</a>`
+                : '';
+            return `<div class="notice-temp-item">
+                <div class="notice-temp-hd">
+                    <span class="notice-tag-pill temp">${escapeNoticeHtml(ann.tag)}</span>
+                    <span style="font-size:.73rem;color:#947479;font-weight:700">${escapeNoticeHtml(metaText)}</span>
+                </div>
+                <div class="notice-temp-title">${escapeNoticeHtml(ann.title)}</div>
+                ${ann.content ? `<div class="notice-temp-content">${escapeNoticeHtml(ann.content)}</div>` : ''}
+                ${linkBtn}
+            </div>`;
+        }).join('');
+        tempHtml = `<div>
+            <div class="notice-sec-label"><span>🔥 公會最新／臨時公告</span><span>共 ${cachedAnnouncements.length} 則</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px">${cards}</div>
+        </div>`;
+    }
+
+    const weeklyRowsHtml = items.map(it => {
+        const isToday = it.day === tp.weekday;
+        const rowCls = `weekly-row${isToday ? ' is-today' : ''}${it.hasEvent ? '' : ' muted'}`;
+        const todayBadge = isToday ? ' <span style="font-size:.7rem;background:#e26d82;color:#fff;padding:1px 6px;border-radius:8px;margin-left:3px">今天</span>' : '';
+        return `<div class="${rowCls}">
+            <span class="weekly-day">${it.dayLabel}${todayBadge}</span>
+            <span class="weekly-task">${it.icon} ${it.text}</span>
+        </div>`;
+    }).join('');
+
+    bodyEl.innerHTML = `
+        ${tempHtml}
+        <div>
+            <div class="notice-sec-label"><span>📌 今日固定提醒（${tp.dateStr} ${todayItem.dayLabel}）</span></div>
+            <div class="notice-today-card">
+                <div class="notice-today-main">${todayItem.icon} ${todayItem.text}</div>
+            </div>
+        </div>
+        <div>
+            <div class="notice-sec-label"><span>🗓️ 每週固定活動排程表</span><span>台北時間自動切換</span></div>
+            <div class="weekly-table">${weeklyRowsHtml}</div>
+        </div>
+    `;
+
+    document.getElementById('noticeModal').classList.add('open');
+}
+
+function closeGuildNoticeModal() {
+    document.getElementById('noticeModal').classList.remove('open');
+}
+
+async function initGuildAnnouncements() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(NOTICE_CACHE_KEY) || 'null');
+        if (saved && Array.isArray(saved.announcements)) {
+            cachedAnnouncements = saved.announcements;
+        }
+    } catch (e) {}
+
+    renderGuildNoticeBanner();
+
+    const lb = window.HUAJIAN_LEADERBOARD;
+    if (!lb || !lb.isConfigured()) return;
+    try {
+        const sep = lb.API_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${lb.API_URL}${sep}action=announcements&_=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.announcements)) {
+            cachedAnnouncements = data.announcements;
+            try {
+                localStorage.setItem(NOTICE_CACHE_KEY, JSON.stringify({
+                    ts: Date.now(),
+                    announcements: cachedAnnouncements
+                }));
+            } catch (e) {}
+            renderGuildNoticeBanner();
+            if (document.getElementById('noticeModal').classList.contains('open')) {
+                openGuildNoticeModal();
+            }
+        }
+    } catch (e) {}
+}
+
+function openGlobalLeaderboardFromMenu(event) {
+    if (event) event.preventDefault();
+    toggleMenuIfOpen();
+    openGlobalLeaderboardModal('MeowMilk');
+}
+
 let currentGlobalLbGame = 'MeowMilk';
 
 function openGlobalLeaderboardModal(defaultGame) {
@@ -853,8 +1129,13 @@ function toggleMenuIfOpen(){
 
 window.addEventListener('DOMContentLoaded', async function(){
     updateTopbarOmikujiBtn();
+    initGuildAnnouncements();
     if (window.location.hash === '#meow-milk') openGame();
     else if (window.location.hash === '#hit-meow') openGame1();
+    else if (window.location.hash === '#leaderboard') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        openGlobalLeaderboardModal('MeowMilk');
+    }
     const bg=document.getElementById('fxBg');
     for(let i=0;i<45;i++){
         const p=document.createElement('div');p.className='petal';

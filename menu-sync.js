@@ -2,7 +2,7 @@
 (function(){
     const GITHUB_OWNER = "qscxz19920516";
     const GITHUB_REPO = "Kakan";
-    const SITE_VER = "20261208_v5";
+    const SITE_VER = "20261211_v4";
     const TREE_CACHE_KEY = "huajian_kakan_raw_tree_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const CACHE_KEY = "huajian_kakan_series_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const EXCLUDED_FOLDERS = new Set([".github", "assets", "css", "js", "images", "img", "fonts", "職業", "職業介紹", "小卡", "小卡圖鑑", "角色圖鑑", "腳色圖鑑", "card", "cards", "御神籤", "遊戲攻略", "小說", "花間夜櫻抽卡", "花間夜櫻抽卡2"]);
@@ -52,7 +52,8 @@
             label: "公會小遊戲",
             items: [
                 { icon: "🥛", label: "喵喵乳糖挑戰", hash: "#meow-milk", handler: "openGame" },
-                { icon: "🩴", label: "暴打小菜雞", hash: "#hit-meow", handler: "openGame1" }
+                { icon: "🩴", label: "暴打小菜雞", hash: "#hit-meow", handler: "openGame1" },
+                { icon: "🏆", label: "遊戲總排行榜", hash: "#leaderboard", handler: "openGlobalLeaderboardFromMenu" }
             ]
         }
     ];
