@@ -405,7 +405,7 @@ body.pool-forest .pool-tab{color:#c7ddd0}
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261213_v1";
+const SITE_VERSION = "20261214_v1";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -432,8 +432,8 @@ const SITE_VERSION = "20261213_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261213_v1"></script>
-<script src="leaderboard-config.js?v=20261213_v1"></script>
+<script src="site-menu.js?v=20261214_v1"></script>
+<script src="leaderboard-config.js?v=20261214_v1"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -543,11 +543,12 @@ const SITE_VERSION = "20261213_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261213_v1"></script>
+<script src="menu-sync.js?v=20261214_v1"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261213_v1";
+const GACHA_CARD_VER = "20261214_v1";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
+const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
 const GACHA_POOLS = {
     pool1: {
@@ -665,6 +666,7 @@ function normalizePoolId(rawPool) {
     return "pool1";
 }
 
+let userManuallySelectedPool = sessionStorage.getItem(MANUAL_POOL_SESSION_KEY) === "1";
 let activePoolId = normalizePoolId(sessionStorage.getItem(ACTIVE_POOL_SESSION_KEY) || "pool1");
 let dexModalPoolId = activePoolId;
 
@@ -796,6 +798,23 @@ function parseGachaCardsFromTreeForFolder(tree, folderName) {
 
 const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v5";
 let lastCardsSyncAt = 0;
+
+function hydrateCachedGachaCardsSync() {
+    try {
+        const cachedCards = JSON.parse(localStorage.getItem(GACHA_CARDS_FALLBACK_KEY) || "null");
+        if (cachedCards && typeof cachedCards === "object") {
+            if (Array.isArray(cachedCards.pool1) && cachedCards.pool1.length > 0) {
+                GACHA_CARDS_BY_POOL.pool1 = cachedCards.pool1;
+            }
+            if (Array.isArray(cachedCards.pool2)) {
+                GACHA_CARDS_BY_POOL.pool2 = cachedCards.pool2;
+            }
+            if (Array.isArray(cachedCards.pool3)) {
+                GACHA_CARDS_BY_POOL.pool3 = cachedCards.pool3;
+            }
+        }
+    } catch (e) {}
+}
 
 async function loadGachaCardsFromGitHub(bypassCache = false) {
     try {
@@ -1536,6 +1555,39 @@ function applyPoolTheme(poolId = activePoolId) {
     if (subEl) subEl.textContent = hasMultiPools ? cfg.stageSub : "HUAJIAN LOUNGE・NOCTURNAL STAR REALM";
 }
 
+function pickBestDefaultPoolId() {
+    const poolOrder = ["pool1", "pool2", "pool3"];
+    // 1. 優先挑選「已開放 + 有可抽卡片 + 尚未集滿全圖鑑」的第一個卡池（例如第一彈已抽完時自動跳第二彈）
+    for (const pid of poolOrder) {
+        if (isPoolAllowedNow(pid) && hasDrawableCards(pid) && !isFullDexCompleted(pid)) {
+            return pid;
+        }
+    }
+    // 2. 若有卡池的所有可抽卡片都已集滿，退而挑選「已開放 + 尚未集滿」的卡池（例如新卡池敬請期待）
+    for (const pid of poolOrder) {
+        if (isPoolAllowedNow(pid) && !isFullDexCompleted(pid)) {
+            return pid;
+        }
+    }
+    // 3. 若全部已開放卡池皆已集滿，保留目前合法卡池或預設第一彈
+    return isPoolAllowedNow(activePoolId) ? activePoolId : "pool1";
+}
+
+function autoSelectDefaultPool(isInitialLoad = false) {
+    if (isSummoning || dragState) return;
+    // 若使用者在本分頁已手動點選切換過特定卡池，背景自動同步時尊重使用者選擇；但每次重新開啟網頁時一律自動導向尚未抽完的卡池
+    if (!isInitialLoad && userManuallySelectedPool) return;
+    if (isPoolAllowedNow(activePoolId) && hasDrawableCards(activePoolId) && !isFullDexCompleted(activePoolId)) {
+        return;
+    }
+    const bestPool = pickBestDefaultPoolId();
+    if (bestPool && bestPool !== activePoolId) {
+        activePoolId = bestPool;
+        dexModalPoolId = bestPool;
+        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, bestPool); } catch (e) {}
+    }
+}
+
 function switchGachaPool(poolId) {
     if (isSummoning || dragState) return;
     const nextPool = normalizePoolId(poolId);
@@ -1547,9 +1599,13 @@ function switchGachaPool(poolId) {
         showToast("🌿 第三彈「秘境森語」卡池尚未開放喔，敬請期待！");
         return;
     }
+    userManuallySelectedPool = true;
     activePoolId = nextPool;
     dexModalPoolId = nextPool;
-    try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, nextPool); } catch (e) {}
+    try {
+        sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, nextPool);
+        sessionStorage.setItem(MANUAL_POOL_SESSION_KEY, "1");
+    } catch (e) {}
 
     justRevealed = false;
     applyPoolTheme(nextPool);
@@ -2503,7 +2559,9 @@ document.addEventListener('keydown', function(e) {
 window.addEventListener('DOMContentLoaded', async function() {
     createStarMotes();
     fetchClientIpOnce();
+    hydrateCachedGachaCardsSync();
     cloudState = loadLocalDailyLock();
+    autoSelectDefaultPool(true);
     applyPoolTheme(activePoolId);
     populateMemberSelect();
     mountGrandGate();
@@ -2518,6 +2576,8 @@ window.addEventListener('DOMContentLoaded', async function() {
         loadGachaCardsFromGitHub(),
         loadAllMembersStateOnInit()
     ]);
+    autoSelectDefaultPool(true);
+    applyPoolTheme(activePoolId);
     if (!isSummoning && !dragState) {
         mountGrandGate();
     }
@@ -2538,7 +2598,10 @@ window.addEventListener('DOMContentLoaded', async function() {
                 loadAllMembersStateOnInit()
             ]);
             if (!isSummoning && !dragState) {
-                if (shouldRemountGate) mountGrandGate();
+                const prevPool = activePoolId;
+                autoSelectDefaultPool(false);
+                applyPoolTheme(activePoolId);
+                if (shouldRemountGate || activePoolId !== prevPool) mountGrandGate();
                 refreshUI();
             }
         }
