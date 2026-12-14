@@ -1,4 +1,4 @@
-// ★ 花間小憩・公會小遊戲排行榜、御神籤 & 花間夜櫻抽卡後端 (Google Apps Script) [版本: 20261214_v1]
+// ★ 花間小憩・公會小遊戲排行榜、御神籤 & 花間夜櫻抽卡後端 (Google Apps Script) [版本: 20261214_v3]
 // 支援：三卡池獨立圖鑑（pool1/pool2/pool3）＋共用次數、每日四時段重置、額外獲得次數錢包、後端贈禮管理選單、兌換碼系統
 
 const ALLOWED_GAME_SHEETS = ["MeowMilk", "HitMeow"];
@@ -12,8 +12,9 @@ const GACHA_CODE_CLAIMS_SHEET_NAME = "GachaCodeClaims";
 const ANNOUNCEMENTS_SHEET_NAME = "Announcements";
 
 const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
-const ENABLE_DAILY_MILESTONE = false;     // ★ 每日抽滿 3 次贈 1 抽福利開關（false = 暫時取消；未來想重開改回 true 並重新部署即可）
-const BACKEND_VERSION = "20261214_v1";        // ★ 前後端對齊版本號
+const DEFAULT_ENABLE_DAILY_MILESTONE = true;  // ★ 每日抽滿 3 次贈 1 抽福利預設開關（true = 已恢復開啟；也可直接點試算表選單一鍵即時切換，免重新部署）
+const PROP_DAILY_MILESTONE_ENABLED = "GACHA_DAILY_MILESTONE_ENABLED";
+const BACKEND_VERSION = "20261214_v3";        // ★ 前後端對齊版本號
 const DEFAULT_ENABLE_POOL2 = false;       // ★ 第二彈卡池預設開關（false = 先隱藏不開放；之後直接點試算表選單即可一鍵即時切換，免重新部署）
 const PROP_POOL2_ENABLED = "GACHA_POOL2_ENABLED";
 const DEFAULT_ENABLE_POOL3 = false;       // ★ 第三彈「🌿 秘境森語」卡池預設開關（false = 先隱藏不開放；點試算表選單即可一鍵即時切換，免重新部署）
@@ -34,6 +35,7 @@ function onOpen() {
       .createMenu("🌸 花間抽卡管理")
       .addItem("🌸 開啟／關閉第二彈卡池", "adminTogglePool2Dialog")
       .addItem("🌿 開啟／關閉第三彈卡池", "adminTogglePool3Dialog")
+      .addItem("📅 開啟／關閉每日滿 3 抽送 1 抽", "adminToggleDailyMilestoneDialog")
       .addSeparator()
       .addItem("📢 新增公會公告", "adminCreateAnnouncementDialog")
       .addItem("🎁 贈送成員額外次數", "adminGiftBonusDialog")
@@ -102,6 +104,51 @@ function adminTogglePool3Dialog() {
     next
       ? "✅ 「第三彈・秘境森語」已立即開啟！\n\n成員重新整理網頁或點右上角「🔄 同步」就會看到第三彈頁籤（資料夾上傳前會顯示「敬請期待」）。"
       : "✅ 「第三彈・秘境森語」已暫時關閉並於前端隱藏。"
+  );
+}
+
+// ★ 讀取「每日抽滿 3 次贈 1 抽」福利開關狀態（優先讀取試算表即時設定，未設定時使用 DEFAULT_ENABLE_DAILY_MILESTONE）
+function isDailyMilestoneEnabled() {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty(PROP_DAILY_MILESTONE_ENABLED);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch (e) {}
+  return DEFAULT_ENABLE_DAILY_MILESTONE;
+}
+
+// ★ 試算表管理選單：一鍵即時開啟／關閉「每日抽滿 3 次贈 1 抽」（免改程式碼、免重新部署）
+function adminToggleDailyMilestoneDialog() {
+  const ui = SpreadsheetApp.getUi();
+  const cur = isDailyMilestoneEnabled();
+  const next = !cur;
+  const promptTitle = next ? "📅 開啟「每日抽滿 3 次送 1 抽」福利" : "🔒 關閉「每日抽滿 3 次送 1 抽」福利";
+  const promptMsg = next
+    ? "目前狀態：【已關閉】\n\n確定要「立即開啟」當日正常時段抽滿 3 次贈送 1 次額外抽卡嗎？\n（開啟後會自動檢查並補算今日已達標但尚未領獎的成員）"
+    : "目前狀態：【已開啟】\n\n確定要「暫時關閉」每日抽滿 3 次送 1 抽福利嗎？\n（關閉後已發放的額外獲得次數仍完整保留）";
+  const res = ui.alert(promptTitle, promptMsg, ui.ButtonSet.YES_NO);
+  if (res !== ui.Button.YES) return;
+
+  PropertiesService.getScriptProperties().setProperty(PROP_DAILY_MILESTONE_ENABLED, next ? "true" : "false");
+  let grantedMsg = "";
+  if (next) {
+    const lock = LockService.getScriptLock();
+    try {
+      lock.waitLock(10000);
+      const nowObj = new Date();
+      const today = getGachaDateKey(nowObj);
+      const granted = grantMissingDailyMilestonesLocked(today, nowObj, "當日抽滿3個時段贈送（開啟福利自動補算）");
+      if (granted.length > 0) {
+        grantedMsg = `\n\n🎉 同時已自動補發 +1 次給今日已達標成員（${granted.length} 位）：${granted.join("、")}`;
+      }
+    } finally {
+      lock.releaseLock();
+    }
+  }
+  ui.alert(
+    next
+      ? "✅ 「每日抽滿 3 次送 1 抽」已立即開啟！" + grantedMsg
+      : "✅ 「每日抽滿 3 次送 1 抽」已暫時關閉。"
   );
 }
 
@@ -524,7 +571,7 @@ function getNormalSlotCountsForDate(pullsSheet, targetDate) {
 
 // 內部補算工具（須在已持有 LockService 鎖定或單線程環境下呼叫）
 function grantMissingDailyMilestonesLocked(targetDate, nowObj, noteText) {
-  if (!ENABLE_DAILY_MILESTONE) return [];
+  if (!isDailyMilestoneEnabled()) return [];
   const pullsSheet = getOrCreateGachaPullsSheet();
   const giftLogSheet = getOrCreateGachaGiftLogSheet();
   const counts = getNormalSlotCountsForDate(pullsSheet, targetDate);
@@ -553,9 +600,9 @@ function grantMissingDailyMilestonesLocked(targetDate, nowObj, noteText) {
 
 // ★ 手動或自動補算「今天」已抽滿 3 次但尚未領獎的成員（會把今天既有抽卡紀錄一併計入）
 function backfillTodayDailyMilestones() {
-  if (!ENABLE_DAILY_MILESTONE) {
+  if (!isDailyMilestoneEnabled()) {
     try {
-      SpreadsheetApp.getUi().alert("⏸️ 目前「每日抽滿 3 次贈 1 抽」福利已暫時取消（ENABLE_DAILY_MILESTONE = false），未執行補發。\n\n未來若要重新開啟，將腳本上方的 ENABLE_DAILY_MILESTONE 改回 true 即可。");
+      SpreadsheetApp.getUi().alert("⏸️ 目前「每日抽滿 3 次贈 1 抽」福利已暫時取消（目前選單開關為關閉），未執行補發。\n\n若要重新開啟，請直接點選試算表選單「🌸 花間抽卡管理 → 📅 開啟／關閉每日滿 3 抽送 1 抽」即可！");
     } catch (e) {}
     return [];
   }
@@ -773,7 +820,7 @@ function getGachaState(skipAutoBackfill) {
   let rewardedToday = getDailyRewardedMemberSet(giftLogSheet, today);
 
   // 若發現今天已經有人抽滿 3 個時段但還沒補發獎勵，安全加鎖自動補發（確保不重複發放）
-  if (ENABLE_DAILY_MILESTONE && !skipAutoBackfill) {
+  if (isDailyMilestoneEnabled() && !skipAutoBackfill) {
     let hasPendingBackfill = false;
     const memberKeys = Object.keys(normalSlotsByMember);
     for (let k = 0; k < memberKeys.length; k++) {
@@ -849,7 +896,7 @@ function getGachaState(skipAutoBackfill) {
     nextResetLabel: slotInfo.nextResetLabel,
     byMember: byMember,
     bonusByMember: bonusByMember,
-    dailyMilestoneEnabled: ENABLE_DAILY_MILESTONE,
+    dailyMilestoneEnabled: isDailyMilestoneEnabled(),
     pool2Enabled: isPool2Enabled(),
     pool3Enabled: isPool3Enabled(),
     dailyProgress: dailyProgress,
@@ -901,7 +948,7 @@ function handleGachaSummon(body) {
   const giftLogSheet = getOrCreateGachaGiftLogSheet();
 
   // 先檢查今天該成員是否已抽滿 3 次既有紀錄卻還沒補發（在鎖內安全執行）
-  if (ENABLE_DAILY_MILESTONE) {
+  if (isDailyMilestoneEnabled()) {
     grantMissingDailyMilestonesLocked(today, nowObj, "當日抽滿3個時段贈送（含今日既有紀錄補算）");
   }
 
@@ -958,7 +1005,7 @@ function handleGachaSummon(body) {
   pullsSheet.appendRow([today, member, cardId, cardName, nowTime, clientIp, usedSource, poolId]);
 
   // 若為本時段正常抽卡，檢查是否剛好達成「當日抽滿 3 次」
-  if (ENABLE_DAILY_MILESTONE && usedSource === SOURCE_SLOT_FREE) {
+  if (isDailyMilestoneEnabled() && usedSource === SOURCE_SLOT_FREE) {
     memberNormalSlotsToday[slotInfo.slotKey] = true;
     const normalCountToday = Object.keys(memberNormalSlotsToday).length;
     if (normalCountToday >= DAILY_MILESTONE_TARGET) {

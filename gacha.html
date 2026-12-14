@@ -284,6 +284,74 @@ body.pool-forest .pool-tab{color:#c7ddd0}
     100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(1.15) rotate(var(--rot,180deg))}
 }
 
+/* ★ 全新未解鎖卡片專屬特效（蓄力超載、聖光放射、衝擊波光環、全息掃光、NEW 皇冠徽章） */
+.charge-card-wrap.climax.is-new-unlock .charge-card-3d{animation:cardClimaxNew .44s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes cardClimaxNew{
+    0%{transform:rotateY(0deg) scale(1);filter:brightness(1.35) drop-shadow(0 0 18px #fde047)}
+    55%{transform:rotateY(270deg) scale(1.18);filter:brightness(2.1) hue-rotate(25deg) drop-shadow(0 0 34px #fef08a)}
+    100%{transform:rotateY(540deg) scale(1.34);filter:brightness(3.0) drop-shadow(0 0 52px #ffffff)}
+}
+.flash-overlay.is-new-flash{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#fef9c3 36%,#fbcfe8 68%,#fde047 100%)}
+.gacha-stage.new-unlock-shake{animation:stageNewShake .52s cubic-bezier(.36,.07,.19,.97)}
+@keyframes stageNewShake{
+    0%,100%{transform:translate3d(0,0,0)}
+    16%{transform:translate3d(-4px,2px,0)}
+    32%{transform:translate3d(4px,-2px,0)}
+    48%{transform:translate3d(-3px,-1px,0)}
+    64%{transform:translate3d(3px,1px,0)}
+    80%{transform:translate3d(-1px,0,0)}
+}
+
+.new-sunburst-rays{position:absolute;left:50%;top:50%;width:430px;height:430px;margin-left:-215px;margin-top:-215px;border-radius:50%;pointer-events:none;z-index:1;background:repeating-conic-gradient(from 0deg,rgba(253,224,71,.26) 0deg 10deg,transparent 10deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,.65) 48%,transparent 72%);mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,.65) 48%,transparent 72%);animation:newSunburstSpin 14s linear infinite, newSunburstFadeIn .5s ease-out forwards}
+body.pool-skyblue .new-sunburst-rays{background:repeating-conic-gradient(from 0deg,rgba(186,230,253,.3) 0deg 10deg,rgba(254,240,138,.18) 10deg 15deg,transparent 15deg 24deg)}
+body.pool-forest .new-sunburst-rays{background:repeating-conic-gradient(from 0deg,rgba(212,182,121,.32) 0deg 10deg,rgba(243,237,224,.18) 10deg 15deg,transparent 15deg 24deg)}
+@keyframes newSunburstSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes newSunburstFadeIn{0%{opacity:0;transform:scale(.45) rotate(0deg)}100%{opacity:1;transform:scale(1) rotate(12deg)}}
+
+.new-shockwave-ring{position:absolute;left:50%;top:50%;width:140px;height:140px;margin-left:-70px;margin-top:-70px;border-radius:50%;border:3px solid rgba(253,224,71,.92);box-shadow:0 0 24px rgba(250,204,21,.75),inset 0 0 18px rgba(255,255,255,.65);pointer-events:none;z-index:2;opacity:0;animation:newShockwaveExpand .95s cubic-bezier(.16,1,.3,1) forwards}
+.new-shockwave-ring.delay{border-color:rgba(244,114,182,.85);animation-delay:.14s}
+@keyframes newShockwaveExpand{
+    0%{opacity:1;transform:scale(.45)}
+    70%{opacity:.75}
+    100%{opacity:0;transform:scale(2.85)}
+}
+
+.burst-star{position:absolute;left:50%;top:50%;font-size:var(--sz,15px);line-height:1;color:var(--col,#fde047);text-shadow:0 0 10px var(--col,#fde047),0 0 18px #ffffff;opacity:0;animation:starBurst var(--dur,1.15s) cubic-bezier(.16,1,.3,1) var(--delay,0s) forwards}
+@keyframes starBurst{
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0deg)}
+    65%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px))) scale(1.25) rotate(var(--rot,240deg))}
+}
+
+.reveal-card.is-new-unlock{border-color:#fde047;box-shadow:0 16px 40px rgba(0,0,0,.72),0 0 32px rgba(250,204,21,.62),0 0 56px rgba(236,72,153,.35);animation:revealPopNew .62s cubic-bezier(.16,1,.3,1), newCardAuraPulse 2.4s ease-in-out .62s infinite}
+body.pool-skyblue .reveal-card.is-new-unlock{border-color:#fef08a;box-shadow:0 16px 40px rgba(4,16,32,.72),0 0 34px rgba(125,211,252,.65),0 0 56px rgba(253,224,71,.38)}
+body.pool-forest .reveal-card.is-new-unlock{border-color:#d4b679;box-shadow:0 16px 40px rgba(3,14,10,.74),0 0 34px rgba(212,182,121,.68),0 0 56px rgba(107,143,120,.42)}
+@keyframes revealPopNew{
+    0%{opacity:0;transform:scale(.45) translateY(34px) rotate(-3deg)}
+    65%{opacity:1;transform:scale(1.06) translateY(-4px) rotate(1deg)}
+    85%{transform:scale(.99) translateY(1px) rotate(0deg)}
+    100%{opacity:1;transform:scale(1) translateY(0) rotate(0deg)}
+}
+@keyframes newCardAuraPulse{
+    0%,100%{box-shadow:0 16px 40px rgba(0,0,0,.72),0 0 30px rgba(250,204,21,.56),0 0 52px rgba(236,72,153,.32)}
+    50%{box-shadow:0 18px 44px rgba(0,0,0,.76),0 0 42px rgba(253,224,71,.82),0 0 72px rgba(244,114,182,.48)}
+}
+
+.new-unlock-banner{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:-4px auto 9px;padding:4px 14px;border-radius:999px;background:linear-gradient(135deg,#f59e0b 0%,#ec4899 52%,#8b5cf6 100%);border:1.5px solid #fef08a;color:#ffffff;font-size:.78rem;font-weight:900;letter-spacing:1px;box-shadow:0 4px 14px rgba(245,158,11,.52);animation:newBadgeFloat 1.8s ease-in-out infinite}
+body.pool-forest .new-unlock-banner{background:linear-gradient(135deg,#1e463a 0%,#6b8f78 52%,#b5924c 100%);border-color:#f3ede0;color:#f3ede0;box-shadow:0 4px 14px rgba(212,182,121,.48)}
+@keyframes newBadgeFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.04)}}
+
+.new-card-sheen{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.15) 42%,rgba(254,240,138,.62) 50%,rgba(255,255,255,.18) 58%,transparent 75%);transform:translateX(-140%);animation:newCardSheenSweep 2.6s ease-in-out .15s infinite}
+@keyframes newCardSheenSweep{
+    0%{transform:translateX(-140%)}
+    42%,100%{transform:translateX(140%)}
+}
+
+.reveal-meta.is-new-meta{color:#fde047;font-weight:900}
+body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
+
+.log-new-tag{display:inline-flex;align-items:center;padding:0 5px;border-radius:999px;font-size:.64rem;font-weight:900;letter-spacing:.4px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:1px solid #fef08a;flex-shrink:0}
+
 /* 抽卡揭曉卡片（支援橫式／直式自動偵測與手機滿版適配） */
 .reveal-card{position:relative;z-index:3;width:min(264px,84vw);background:linear-gradient(180deg,#2d184d 0%,#190e2e 100%);border-radius:22px;padding:12px;border:3px solid rgba(235,232,248,.78);box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 26px rgba(226,224,245,.38);animation:revealPop .48s cubic-bezier(.16,1,.3,1);transition:width .22s ease}
 .reveal-card.is-landscape{width:min(440px,92vw)}
@@ -405,7 +473,7 @@ body.pool-forest .pool-tab{color:#c7ddd0}
 <link rel="stylesheet" href="site-menu.css?v=20261121_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261214_v1";
+const SITE_VERSION = "20261214_v3";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -432,8 +500,8 @@ const SITE_VERSION = "20261214_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261214_v1"></script>
-<script src="leaderboard-config.js?v=20261214_v1"></script>
+<script src="site-menu.js?v=20261214_v3"></script>
+<script src="leaderboard-config.js?v=20261214_v3"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -543,10 +611,10 @@ const SITE_VERSION = "20261214_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261214_v1"></script>
+<script src="menu-sync.js?v=20261214_v3"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261214_v1";
+const GACHA_CARD_VER = "20261214_v3";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -863,7 +931,7 @@ const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v3";
 const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
-const DEFAULT_DAILY_MILESTONE_ENABLED = false; // 每日抽滿 3 次贈 1 抽顯示開關（預設關閉，實際自動跟隨後端 ENABLE_DAILY_MILESTONE）
+const DEFAULT_DAILY_MILESTONE_ENABLED = true;  // 每日抽滿 3 次贈 1 抽顯示開關（已恢復開啟，並自動跟隨後端試算表即時設定）
 const DEFAULT_POOL2_ENABLED = false;           // 第二彈卡池開關（預設隱藏，實際自動跟隨後端試算表一鍵開關）
 const DEFAULT_POOL3_ENABLED = false;           // 第三彈「🌿 秘境森語」卡池開關（預設隱藏，實際自動跟隨後端試算表一鍵開關；支援 ?previewPool3=1 預覽）
 
@@ -2003,15 +2071,33 @@ function mountSummonChargeStage(poolId = activePoolId) {
     `;
 }
 
-function buildRevealBurstHtml() {
+function buildRevealBurstHtml(isNewUnlock = false) {
     let html = '<div class="reveal-burst-layer">';
-    for (let i = 0; i < 18; i++) {
-        const rad = (Math.PI * 2 * i) / 18 + (Math.random() * 0.25 - 0.12);
-        const dist = 105 + Math.random() * 70;
+    const petalCount = isNewUnlock ? 20 : 18;
+    for (let i = 0; i < petalCount; i++) {
+        const rad = (Math.PI * 2 * i) / petalCount + (Math.random() * 0.25 - 0.12);
+        const dist = (isNewUnlock ? 120 : 105) + Math.random() * 78;
         const tx = Math.round(Math.cos(rad) * dist);
         const ty = Math.round(Math.sin(rad) * dist);
         const rot = Math.round(120 + Math.random() * 260);
         html += `<span class="burst-petal" style="--tx:${tx}px;--ty:${ty}px;--rot:${rot}deg"></span>`;
+    }
+    if (isNewUnlock) {
+        const starIcons = ['✦', '✧', '★', '✨'];
+        const starColors = ['#fde047', '#fef08a', '#f9a8d4', '#bae6fd', '#d4b679'];
+        for (let j = 0; j < 18; j++) {
+            const rad = (Math.PI * 2 * j) / 18 + (Math.random() * 0.3 - 0.15);
+            const dist = 95 + Math.random() * 115;
+            const tx = Math.round(Math.cos(rad) * dist);
+            const ty = Math.round(Math.sin(rad) * dist);
+            const rot = Math.round(160 + Math.random() * 320);
+            const sz = Math.round(12 + Math.random() * 9);
+            const dur = (0.95 + Math.random() * 0.45).toFixed(2);
+            const delay = (Math.random() * 0.16).toFixed(2);
+            const icon = starIcons[j % starIcons.length];
+            const col = starColors[j % starColors.length];
+            html += `<span class="burst-star" style="--tx:${tx}px;--ty:${ty}px;--rot:${rot}deg;--sz:${sz}px;--dur:${dur}s;--delay:${delay}s;--col:${col}">${icon}</span>`;
+        }
     }
     html += '</div>';
     return html;
@@ -2126,6 +2212,7 @@ async function completeSingleCardSummon(nick) {
 
     const usedExtra = (resData && resData.usedSource === "額外獲得") || (!resData && plannedMode === "extra");
     const dailyBonusGranted = Boolean(resData && resData.dailyBonusGranted);
+    const wasAlreadyUnlocked = Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
 
     if (resData && resData.ok && resData.state) {
         applyServerState(resData.state);
@@ -2168,38 +2255,85 @@ async function completeSingleCardSummon(nick) {
         saveLocalDailyLock(cloudState);
     }
 
+    const postDexRecord = findDexRecord(getPoolDex(targetPoolId), chosen.id);
+    const forceNewFxPreview = (() => {
+        try {
+            const p = new URLSearchParams(window.location.search).get("testNewFx");
+            return p === "1" || p === "true";
+        } catch (e) {
+            return false;
+        }
+    })();
+    const isNewUnlock = forceNewFxPreview || (!wasAlreadyUnlocked && (!postDexRecord || postDexRecord.pulledBy === nick));
+
     if (!usedExtra) {
         saveDevicePullRecordToday(nick, chosen.name);
     }
 
-    // 高潮衝刺：卡片加速發光旋轉 -> 粉金白光閃現 -> 櫻吹雪揭曉卡面
+    // 高潮衝刺：全新未解鎖觸發「黄金星芒超載＋聖光放射＋衝擊波」專屬特效；已解鎖維持櫻吹雪揭曉
     const chargeWrap = document.getElementById('chargeCardWrap');
-    if (chargeWrap) chargeWrap.classList.add('climax');
-    if (titleEl) titleEl.textContent = `✦ 花開揭曉・【${nick}】的小卡即將顯現！`;
-    if (hintEl) hintEl.textContent = '🌸 櫻光綻放！';
+    if (chargeWrap) {
+        chargeWrap.classList.add('climax');
+        if (isNewUnlock) chargeWrap.classList.add('is-new-unlock');
+    }
+    if (titleEl) {
+        titleEl.textContent = isNewUnlock
+            ? `🌟 感應到全新未解鎖羈絆・【${nick}】即將點亮全圖鑑！`
+            : `✦ 花開揭曉・【${nick}】的小卡即將顯現！`;
+    }
+    if (hintEl) {
+        hintEl.textContent = isNewUnlock ? '✨ NEW！全新圖鑑星芒共鳴爆發中！' : '🌸 櫻光綻放！';
+    }
+
+    const climaxDelay = isNewUnlock ? 420 : 240;
+    const flashDelay = isNewUnlock ? 270 : 230;
 
     setTimeout(() => {
         const flash = document.getElementById('flashOverlay');
-        if (flash) flash.classList.add('active');
+        if (flash) {
+            flash.classList.toggle('is-new-flash', isNewUnlock);
+            flash.classList.add('active');
+        }
 
         setTimeout(() => {
             const meterWrap = document.getElementById('pullMeterWrap');
             if (meterWrap) meterWrap.style.display = 'none';
 
-            renderCardReveal(chosen, nick, preloadedOrientation);
+            if (isNewUnlock) {
+                const stageEl = document.querySelector('.gacha-stage');
+                if (stageEl) {
+                    stageEl.classList.remove('new-unlock-shake');
+                    void stageEl.offsetWidth;
+                    stageEl.classList.add('new-unlock-shake');
+                }
+            }
+
+            renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
             isSummoning = false;
             justRevealed = true;
             refreshUI();
-            if (titleEl) titleEl.textContent = `🎉 【${nick}】抽中了【${chosen.name}】！`;
+            if (titleEl) {
+                titleEl.textContent = isNewUnlock
+                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${chosen.name}】！`
+                    : `🎉 【${nick}】抽中了【${chosen.name}】！`;
+            }
+            if (isNewUnlock) {
+                showToast(`🌟 恭喜【${nick}】解鎖全新圖鑑【${chosen.name}】！`, 3400);
+            }
             if (dailyBonusGranted) {
-                showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
+                setTimeout(() => {
+                    showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
+                }, isNewUnlock ? 1600 : 0);
             }
 
             if (flash) {
-                setTimeout(() => flash.classList.remove('active'), 260);
+                setTimeout(() => {
+                    flash.classList.remove('active');
+                    flash.classList.remove('is-new-flash');
+                }, isNewUnlock ? 340 : 260);
             }
-        }, 230);
-    }, 240);
+        }, flashDelay);
+    }, climaxDelay);
 }
 
 function refreshUI() {
@@ -2334,13 +2468,30 @@ function refreshUI() {
     if (!cloudState.logs || !cloudState.logs.length) {
         logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱來抽今天第一張花間小卡吧！</div>`;
     } else {
-        logList.innerHTML = cloudState.logs.map(entry => {
+        // 找出今日各卡池每張卡片最早一次由首位發現者解鎖的紀錄索引（logs 為新到舊排列，最後一筆符合者即最早解鎖）
+        const firstUnlockLogIdx = new Set();
+        const seenUnlockKeys = new Set();
+        for (let idx = cloudState.logs.length - 1; idx >= 0; idx--) {
+            const e = cloudState.logs[idx];
+            if (!e) continue;
+            const ePool = normalizePoolId(e.poolId);
+            const eCardKey = String(e.cardId || e.cardName || "").trim();
+            if (!eCardKey) continue;
+            const dexRec = findDexRecord(getPoolDex(ePool), eCardKey);
+            const comboKey = `${ePool}::${eCardKey}`;
+            if (dexRec && dexRec.pulledBy === e.member && dexRec.pulledDate === (normalizeDateStr(e.date) || todayStr) && !seenUnlockKeys.has(comboKey)) {
+                seenUnlockKeys.add(comboKey);
+                firstUnlockLogIdx.add(idx);
+            }
+        }
+        logList.innerHTML = cloudState.logs.map((entry, idx) => {
             const entryPool = normalizePoolId(entry.poolId);
             const pCfg = getPoolConfig(entryPool);
             const poolTag = showPoolTags ? `<span class="log-pool-tag ${entryPool}">${pCfg.logBadge}</span>` : '';
+            const newTag = firstUnlockLogIdx.has(idx) ? `<span class="log-new-tag">NEW</span>` : '';
             const hhmm = entry.time ? `<span style="opacity:.72;font-size:.74rem;margin-right:4px">${escapeHtml(String(entry.time).slice(0, 5))}</span>` : '';
             return `<div class="log-item">
-                <span class="log-left">${poolTag}<span class="log-who">${hhmm}👤 ${escapeHtml(entry.member)}</span></span>
+                <span class="log-left">${poolTag}${newTag}<span class="log-who">${hhmm}👤 ${escapeHtml(entry.member)}</span></span>
                 <span class="log-what">✨ ${formatCardDisplayHtml(entry.cardName)}</span>
             </div>`;
         }).join('');
@@ -2373,16 +2524,18 @@ function adaptRevealCardOrientation(img) {
     }
 }
 
-function renderCardReveal(card, memberName, initialOrientation = "") {
+function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock = false) {
     const arena = document.getElementById('sealArena');
     const hasRealImg = Boolean(card.img && card.img.trim());
     const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
     const orientCls = (hasRealImg && initialOrientation) ? ` ${initialOrientation}` : '';
+    const newCardCls = isNewUnlock ? ' is-new-unlock' : '';
+    const sheenHtml = (hasRealImg && isNewUnlock) ? '<div class="new-card-sheen"></div>' : '';
     const mediaHtml = hasRealImg
         ? `<img class="reveal-img real-card-img" src="${imgUrl}" data-raw-path="${escapeHtml(card.img)}" alt="${escapeHtml(card.name)}"
                 onload="adaptRevealCardOrientation(this)"
-                onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・抽取者：${escapeHtml(memberName)}', '${escapeHtml(card.img)}')"
-                onerror="handleCardImgError(this)">`
+                onclick="openZoom(this.currentSrc || '${imgUrl}', '${escapeHtml(card.name)}・${isNewUnlock ? '首位發現' : '抽取者'}：${escapeHtml(memberName)}', '${escapeHtml(card.img)}')"
+                onerror="handleCardImgError(this)">${sheenHtml}`
         : `<img class="reveal-img" src="${getPoolConfig(activePoolId).cardBack}" data-pool-id="${activePoolId}" alt="敬請期待" onerror="fallbackCardBack(this)">
            <div class="coming-soon-overlay">
                <div class="coming-soon-rune">✦</div>
@@ -2391,19 +2544,32 @@ function renderCardReveal(card, memberName, initialOrientation = "") {
            </div>`;
 
     const metaSuffix = hasRealImg ? '點擊卡面可放大' : '敬請期待';
+    const metaLabel = isNewUnlock
+        ? `🌟 首位發現者：${escapeHtml(memberName)}・${metaSuffix}`
+        : `抽取者：${escapeHtml(memberName)}・${metaSuffix}`;
+    const newBannerHtml = isNewUnlock
+        ? `<div class="new-unlock-banner">✨ NEW！全圖鑑首次解鎖 ✨</div>`
+        : '';
+    const newBackdropHtml = isNewUnlock
+        ? `<div class="new-sunburst-rays"></div>
+           <div class="new-shockwave-ring"></div>
+           <div class="new-shockwave-ring delay"></div>`
+        : '';
     const nextAvail = getDrawAvailability(memberName);
     const continueBtnHtml = (nextAvail.canDraw && nextAvail.mode === "extra")
         ? `<button type="button" class="reveal-extra-btn" onclick="continueWithExtraDraw()">🎟️ 使用額外獲得次數再抽 1 次（剩 ${nextAvail.extraCount} 次）</button>`
         : '';
     arena.innerHTML = `
         <div class="seal-glow summon-hot"></div>
-        ${buildRevealBurstHtml()}
-        <div class="reveal-card${orientCls}">
+        ${newBackdropHtml}
+        ${buildRevealBurstHtml(isNewUnlock)}
+        <div class="reveal-card${orientCls}${newCardCls}">
+            ${newBannerHtml}
             <div class="reveal-img-wrap">
                 ${mediaHtml}
             </div>
             <div class="reveal-name">${formatCardDisplayHtml(card.name)}</div>
-            <div class="reveal-meta">抽取者：${escapeHtml(memberName)}・${metaSuffix}</div>
+            <div class="reveal-meta${isNewUnlock ? ' is-new-meta' : ''}">${metaLabel}</div>
             ${continueBtnHtml}
         </div>
     `;
