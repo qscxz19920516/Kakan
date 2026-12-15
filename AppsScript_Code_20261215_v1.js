@@ -1,4 +1,4 @@
-// ★ 花間小憩・公會小遊戲排行榜、御神籤 & 花間夜櫻抽卡後端 (Google Apps Script) [版本: 20261214_v3]
+// ★ 花間小憩・公會小遊戲排行榜、御神籤 & 花間夜櫻抽卡後端 (Google Apps Script) [版本: 20261215_v1]
 // 支援：三卡池獨立圖鑑（pool1/pool2/pool3）＋共用次數、每日四時段重置、額外獲得次數錢包、後端贈禮管理選單、兌換碼系統
 
 const ALLOWED_GAME_SHEETS = ["MeowMilk", "HitMeow"];
@@ -14,11 +14,13 @@ const ANNOUNCEMENTS_SHEET_NAME = "Announcements";
 const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
 const DEFAULT_ENABLE_DAILY_MILESTONE = true;  // ★ 每日抽滿 3 次贈 1 抽福利預設開關（true = 已恢復開啟；也可直接點試算表選單一鍵即時切換，免重新部署）
 const PROP_DAILY_MILESTONE_ENABLED = "GACHA_DAILY_MILESTONE_ENABLED";
-const BACKEND_VERSION = "20261214_v3";        // ★ 前後端對齊版本號
+const BACKEND_VERSION = "20261215_v1";        // ★ 前後端對齊版本號
 const DEFAULT_ENABLE_POOL2 = false;       // ★ 第二彈卡池預設開關（false = 先隱藏不開放；之後直接點試算表選單即可一鍵即時切換，免重新部署）
 const PROP_POOL2_ENABLED = "GACHA_POOL2_ENABLED";
 const DEFAULT_ENABLE_POOL3 = false;       // ★ 第三彈「🌿 秘境森語」卡池預設開關（false = 先隱藏不開放；點試算表選單即可一鍵即時切換，免重新部署）
 const PROP_POOL3_ENABLED = "GACHA_POOL3_ENABLED";
+const DEFAULT_ENABLE_POOL4 = true;        // ★ 第四彈「🔮 花魂覺醒」卡池預設開關（點試算表選單即可一鍵即時切換，免重新部署）
+const PROP_POOL4_ENABLED = "GACHA_POOL4_ENABLED";
 const DAILY_MILESTONE_TARGET = 3;         // 當日正常時段抽滿 3 次贈送 1 次免費抽
 const DAILY_MILESTONE_REWARD = 1;
 const SOURCE_SLOT_FREE = "時段免費";
@@ -35,6 +37,7 @@ function onOpen() {
       .createMenu("🌸 花間抽卡管理")
       .addItem("🌸 開啟／關閉第二彈卡池", "adminTogglePool2Dialog")
       .addItem("🌿 開啟／關閉第三彈卡池", "adminTogglePool3Dialog")
+      .addItem("🔮 開啟／關閉第四彈卡池", "adminTogglePool4Dialog")
       .addItem("📅 開啟／關閉每日滿 3 抽送 1 抽", "adminToggleDailyMilestoneDialog")
       .addSeparator()
       .addItem("📢 新增公會公告", "adminCreateAnnouncementDialog")
@@ -105,6 +108,31 @@ function adminTogglePool3Dialog() {
       ? "✅ 「第三彈・秘境森語」已立即開啟！\n\n成員重新整理網頁或點右上角「🔄 同步」就會看到第三彈頁籤（資料夾上傳前會顯示「敬請期待」）。"
       : "✅ 「第三彈・秘境森語」已暫時關閉並於前端隱藏。"
   );
+}
+
+// ★ 讀取第四彈「🔮 花魂覺醒」卡池開關狀態（優先讀取試算表即時設定，未設定時使用 DEFAULT_ENABLE_POOL4）
+function isPool4Enabled() {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty(PROP_POOL4_ENABLED);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch (e) {}
+  return DEFAULT_ENABLE_POOL4;
+}
+
+// ★ 試算表管理選單：一鍵即時開啟／關閉第四彈「🔮 花魂覺醒」卡池
+function adminTogglePool4Dialog() {
+  const ui = SpreadsheetApp.getUi();
+  const cur = isPool4Enabled();
+  const next = !cur;
+  const promptTitle = next ? "🔮 開啟「第四彈・花魂覺醒」卡池" : "🔒 關閉「第四彈・花魂覺醒」卡池";
+  const promptMsg = next
+    ? "確定要立即開啟「🔮 第四彈・花魂覺醒」卡池嗎？\n\n開啟後前台抽卡頁將顯示第四彈頁籤與 3D 橫向拆包介面（與前幾彈共用抽卡次數）。"
+    : "確定要隱藏／關閉「🔮 第四彈・花魂覺醒」卡池嗎？\n\n關閉後前台將隱藏第四彈頁籤（已抽到的第四彈圖鑑資料仍會完整保留）。";
+  const resp = ui.alert(promptTitle, promptMsg, ui.ButtonSet.OK_CANCEL);
+  if (resp !== ui.Button.OK) return;
+  PropertiesService.getScriptProperties().setProperty(PROP_POOL4_ENABLED, next ? "true" : "false");
+  ui.alert(next ? "✅ 已開啟「🔮 第四彈・花魂覺醒」卡池！" : "✅ 已關閉「🔮 第四彈・花魂覺醒」卡池！");
 }
 
 // ★ 讀取「每日抽滿 3 次贈 1 抽」福利開關狀態（優先讀取試算表即時設定，未設定時使用 DEFAULT_ENABLE_DAILY_MILESTONE）
@@ -438,7 +466,7 @@ function parseNumericScore(val) {
 
 function normalizePoolId(rawPool) {
   const p = String(rawPool || "").trim().toLowerCase();
-  if (p === "pool2" || p === "pool3") return p;
+  if (p === "pool2" || p === "pool3" || p === "pool4") return p;
   return "pool1";
 }
 
@@ -865,7 +893,7 @@ function getGachaState(skipAutoBackfill) {
 
   const bonusByMember = getBonusMap(bonusSheet);
 
-  const dexByPool = { pool1: {}, pool2: {}, pool3: {} };
+  const dexByPool = { pool1: {}, pool2: {}, pool3: {}, pool4: {} };
   const dLastRow = dexSheet.getLastRow();
   if (dLastRow > 1) {
     const dColCount = Math.max(5, dexSheet.getLastColumn());
@@ -899,6 +927,7 @@ function getGachaState(skipAutoBackfill) {
     dailyMilestoneEnabled: isDailyMilestoneEnabled(),
     pool2Enabled: isPool2Enabled(),
     pool3Enabled: isPool3Enabled(),
+    pool4Enabled: isPool4Enabled(),
     dailyProgress: dailyProgress,
     logs: logs,
     dex: dexByPool.pool1,
@@ -934,6 +963,16 @@ function handleGachaSummon(body) {
       poolDisabled: true,
       error: "POOL3_DISABLED",
       message: "第三彈「🌿 秘境森語」卡池尚未開放喔，敬請期待！",
+      state: getGachaState(true)
+    });
+  }
+
+  if (poolId === "pool4" && !isPool4Enabled()) {
+    return jsonResponse({
+      ok: false,
+      poolDisabled: true,
+      error: "POOL4_DISABLED",
+      message: "第四彈「🔮 花魂覺醒」卡池尚未開放喔，敬請期待！",
       state: getGachaState(true)
     });
   }
