@@ -548,10 +548,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261121_v1">
+<link rel="stylesheet" href="site-menu.css?v=20261215_v2">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261215_v1";
+const SITE_VERSION = "20261215_v2";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -579,8 +579,8 @@ const SITE_VERSION = "20261215_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261215_v1"></script>
-<script src="leaderboard-config.js?v=20261215_v1"></script>
+<script src="site-menu.js?v=20261215_v2"></script>
+<script src="leaderboard-config.js?v=20261215_v2"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -695,10 +695,10 @@ const SITE_VERSION = "20261215_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261215_v1"></script>
+<script src="menu-sync.js?v=20261215_v2"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261215_v1";
+const GACHA_CARD_VER = "20261215_v2";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -4185,7 +4185,7 @@ function openFullDex(targetPoolId = activePoolId) {
         dexTabsEl.classList.toggle("cols-4", openPoolsCnt >= 4);
     }
 
-    ["pool1", "pool2", "pool3"].forEach(id => {
+    ["pool1", "pool2", "pool3", "pool4"].forEach(id => {
         const t = document.getElementById("dexTab_" + id);
         if (t) {
             t.style.display = isPoolAllowedNow(id) ? "" : "none";
@@ -4358,19 +4358,53 @@ window.addEventListener('DOMContentLoaded', async function() {
         }
     }
 
+    let lastSyncClickAt = 0;
+
+    async function clearGachaCachesOnly() {
+        try { localStorage.removeItem(LOCAL_DAILY_LOCK_KEY); } catch (e) {}
+        try { localStorage.removeItem(GACHA_CARDS_FALLBACK_KEY); } catch (e) {}
+        try {
+            Object.keys(sessionStorage).forEach(k => {
+                if (k.startsWith('huajian_kakan_')) sessionStorage.removeItem(k);
+            });
+        } catch (e) {}
+
+        if ('caches' in window) {
+            try {
+                const keys = await caches.keys();
+                await Promise.all(keys.map(k => caches.delete(k)));
+            } catch (e) {}
+        }
+    }
+
     window.syncGachaManual = async function() {
         if (isSummoning || dragState) return;
+        const now = Date.now();
+        const isDoubleTap = (now - lastSyncClickAt) < 3000;
+        lastSyncClickAt = now;
+
         const btn = document.getElementById('syncPoolBtn');
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中'; }
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ 清快取同步中'; }
         try {
+            await clearGachaCachesOnly();
+
+            if (isDoubleTap) {
+                showToast('🧹 已清除快取，正在強制重新載入最新頁面...');
+                const url = new URL(window.location.href);
+                url.searchParams.set('v', String(Date.now()));
+                window.location.replace(url.toString());
+                return;
+            }
+
+            lastCardsSyncAt = 0;
             await syncIfNeeded(true);
             const _syncCfg = getPoolConfig(activePoolId);
             const _syncCnt = getVisibleDexCards(activePoolId).length;
             showToast((isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow())
                 ? (_syncCnt > 0
-                    ? `✨ 已同步最新卡池（${_syncCfg.shortLabel}共 ${_syncCnt} 張）`
-                    : `✨ 已同步最新狀態（${_syncCfg.tabLabel} 敬請期待）`)
-                : `✨ 已同步最新卡池（目前共 ${getVisibleDexCards("pool1").length} 張圖鑑）`);
+                    ? `✨ 已清快取並同步（${_syncCfg.shortLabel}共 ${_syncCnt} 張｜連點兩下強制重整）`
+                    : `✨ 已清快取並同步（${_syncCfg.tabLabel} 敬請期待）`)
+                : `✨ 已清快取並同步（目前共 ${getVisibleDexCards("pool1").length} 張圖鑑）`);
         } finally {
             if (btn) { btn.disabled = false; btn.textContent = '🔄 同步'; }
         }
