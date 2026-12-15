@@ -2071,8 +2071,9 @@ const V9_PACK_ENGINE = (() => {
     const LOGICAL_H = 450;
     const TOP_PAD = 32;
     const TOTAL_LOGICAL_H = LOGICAL_H + TOP_PAD;
-    const SEAM_RATIO = 0.132;        // 13.2% 封口撕裂線（往下微調至「花間小憩」上方壓紋溝槽處）
+    const SEAM_RATIO = 0.132;        // 13.2% 封口撕裂線
     const TEAR_HIT_MAX_RATIO = 0.19; // 頂部 19% 為撕開熱區，其餘為 3D 轉動端詳
+    const EDGE_START_ZONE = 0.22;    // 必須從左側 22% 以內或右側 78% 以外起撕
     const COMPLETE_THRESHOLD = 0.96; // 必須一路撕到 >= 96% 才正式打開
 
     const packArtCanvas = document.createElement('canvas');
@@ -2087,8 +2088,10 @@ const V9_PACK_ENGINE = (() => {
     let activePointerId = null;
     let isOpened = false;
 
-    let tearProgress = 0;
-    let targetTearProgress = 0;
+    // 雙向撕開狀態：tearDir = 'ltr'（左→右）或 'rtl'（右→左）
+    let tearDir = null;
+    let tearSpan = 0;       // 0 ~ 1：目前已撕開的封口長度比例
+    let targetTearSpan = 0; // 0 ~ 1：目標撕開長度比例
     let lastMoveX = 0;
     let lastMoveTime = 0;
     let lastAudioStep = 0;
@@ -2393,7 +2396,6 @@ const V9_PACK_ENGINE = (() => {
                 pCtx.clearRect(0, 0, pw, ph);
                 pCtx.drawImage(img, (pw - dw) / 2, (ph - dh) / 2, dw, dh);
 
-                // 若載入的不是已去背透明 PNG（例如 fallback .jpg），自動執行外緣洪泛去背
                 const sample = pCtx.getImageData(0, 0, pw, ph).data;
                 const c0 = sample[3];
                 const c1 = sample[(pw - 1) * 4 + 3];
@@ -2417,13 +2419,14 @@ const V9_PACK_ENGINE = (() => {
         const rect = packCanvas.getBoundingClientRect();
         const screenX = rect.left + (localX / LOGICAL_W) * rect.width;
         const screenY = rect.top + (localY / TOTAL_LOGICAL_H) * rect.height;
+        const vxSign = tearDir === 'rtl' ? 1.4 : -1.4;
 
         for (let i = 0; i < count; i++) {
             const col = PACK_THEME.particles[Math.floor(Math.random() * PACK_THEME.particles.length)];
             fxParticles.push({
                 x: screenX + (Math.random() - 0.5) * 8,
                 y: screenY + (Math.random() - 0.5) * 6,
-                vx: -1.4 - Math.random() * 2.4,
+                vx: vxSign + (Math.random() - 0.5) * 2.4,
                 vy: -1.6 + Math.random() * 3.2,
                 size: 2.2 + Math.random() * 2.8,
                 color: col,
@@ -2547,10 +2550,23 @@ const V9_PACK_ENGINE = (() => {
         }
     }
 
-    function getSmoothMicroSlitLift(x, tearX) {
-        if (tearX <= 0.5 || x >= tearX) return 0;
-        const ratio = Math.max(0, Math.min(1, 1 - x / tearX));
-        const maxSlit = 5.5 * Math.min(1, tearX / (LOGICAL_W * 0.45));
+    // 計算雙向微縫區間 [slitStartX, slitEndX] 與各 x 座標的微掀高度（最靠近起撕邊緣最高 5.5px，往撕開尖端平滑收合為 0px）
+    function getSlitRange(span, dir) {
+        const len = Math.max(0, Math.min(1, span)) * LOGICAL_W;
+        if (len <= 0.5) return { startX: 0, endX: 0, len: 0 };
+        if (dir === 'rtl') {
+            return { startX: LOGICAL_W - len, endX: LOGICAL_W, len };
+        }
+        return { startX: 0, endX: len, len };
+    }
+
+    function getSmoothMicroSlitLift(x, span, dir) {
+        const { startX, endX, len } = getSlitRange(span, dir);
+        if (len <= 0.5 || x < startX || x > endX) return 0;
+        const maxSlit = 5.5 * Math.min(1, len / (LOGICAL_W * 0.45));
+        const ratio = dir === 'rtl'
+            ? Math.max(0, Math.min(1, (x - startX) / len))
+            : Math.max(0, Math.min(1, 1 - (x - startX) / len));
         return -maxSlit * Math.pow(ratio, 1.45);
     }
 
@@ -2568,25 +2584,26 @@ const V9_PACK_ENGINE = (() => {
 
         const seamY = TOP_PAD + LOGICAL_H * SEAM_RATIO;
         const stripH = LOGICAL_H * SEAM_RATIO;
-        const tearX = tearProgress * LOGICAL_W;
+        const activeDir = tearDir || 'ltr';
+        const { startX, endX, len } = getSlitRange(tearSpan, activeDir);
         const tiltNormX = rotY / 24;
         const tiltNormY = rotX / 16;
 
         // A. 微縫撕開時顯示金屬鋁箔內袋與內部卡片頂緣
-        if (tearX > 0.5) {
+        if (len > 0.5) {
             ctx.save();
             ctx.beginPath();
-            ctx.moveTo(0, seamY + getSmoothMicroSlitLift(0, tearX) - 0.5);
-            for (let x = 2; x <= tearX; x += 2) {
-                ctx.lineTo(x, seamY + getSmoothMicroSlitLift(x, tearX) - 0.5);
+            ctx.moveTo(startX, seamY + getSmoothMicroSlitLift(startX, tearSpan, activeDir) - 0.5);
+            for (let x = startX + 2; x <= endX; x += 2) {
+                ctx.lineTo(x, seamY + getSmoothMicroSlitLift(x, tearSpan, activeDir) - 0.5);
             }
-            ctx.lineTo(tearX, seamY + 1.5);
-            ctx.lineTo(0, seamY + 1.5);
+            ctx.lineTo(endX, seamY + 1.5);
+            ctx.lineTo(startX, seamY + 1.5);
             ctx.closePath();
             ctx.clip();
 
             ctx.fillStyle = '#090712';
-            ctx.fillRect(0, seamY - 10, tearX + 2, 14);
+            ctx.fillRect(startX - 2, seamY - 10, len + 4, 14);
 
             const leakGrad = ctx.createLinearGradient(0, seamY - 7, 0, seamY + 1);
             leakGrad.addColorStop(0, PACK_THEME.leakCore);
@@ -2594,11 +2611,11 @@ const V9_PACK_ENGINE = (() => {
             leakGrad.addColorStop(1, 'rgba(9, 7, 18, 0)');
             ctx.globalAlpha = 0.72;
             ctx.fillStyle = leakGrad;
-            ctx.fillRect(4, seamY - 7, Math.max(0, tearX - 8), 9);
+            ctx.fillRect(startX + 2, seamY - 7, Math.max(0, len - 4), 9);
             ctx.globalAlpha = 1;
 
-            const cardLeft = 18;
-            const cardRight = Math.min(LOGICAL_W - 18, tearX - 3);
+            const cardLeft = Math.max(18, startX + 2);
+            const cardRight = Math.min(LOGICAL_W - 18, endX - 2);
             if (cardRight > cardLeft) {
                 [0, 3, 6].forEach((inset, idx) => {
                     const cy = seamY - 4.2 + idx * 1.25;
@@ -2635,22 +2652,22 @@ const V9_PACK_ENGINE = (() => {
         ctx.fillRect(0, TOP_PAD, LOGICAL_W, LOGICAL_H);
         ctx.restore();
 
-        if (tearX > 1) {
+        if (len > 1) {
             ctx.save();
-            const laserGrad = ctx.createLinearGradient(0, seamY, tearX, seamY);
+            const laserGrad = ctx.createLinearGradient(startX, seamY, endX, seamY);
             laserGrad.addColorStop(0, '#e9d5ff');
             laserGrad.addColorStop(0.5, '#ffffff');
             laserGrad.addColorStop(1, PACK_THEME.leakCore);
             ctx.strokeStyle = laserGrad;
             ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.moveTo(2, seamY + 0.5);
-            ctx.lineTo(tearX, seamY + 0.5);
+            ctx.moveTo(startX + 1, seamY + 0.5);
+            ctx.lineTo(endX - 1, seamY + 0.5);
             ctx.stroke();
             ctx.restore();
         }
 
-        // C. 上封條（0% ~ 8.8%）：未撕到底前右側貼死；撕斷後飛向右上淡出
+        // C. 上封條：未撕到底前依撕開方向微掀；撕斷後飛向右上淡出
         ctx.save();
         if (slashFX.active) {
             ctx.globalAlpha = Math.max(0, slashFX.stripAlpha);
@@ -2665,20 +2682,21 @@ const V9_PACK_ENGINE = (() => {
             const srcScaleX = packArtCanvas.width / LOGICAL_W;
             const srcScaleY = packArtCanvas.height / LOGICAL_H;
             for (let x = 0; x < LOGICAL_W; x += 1) {
-                const liftY = getSmoothMicroSlitLift(x, tearX);
+                const liftY = getSmoothMicroSlitLift(x, tearSpan, activeDir);
                 ctx.drawImage(
                     packArtCanvas,
                     x * srcScaleX, 0, srcScaleX, stripH * srcScaleY,
                     x, TOP_PAD + liftY, 1.1, stripH
                 );
             }
-            if (tearX > 1) {
+            if (len > 1) {
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                for (let x = 1; x <= tearX; x += 2) {
-                    const py = seamY + getSmoothMicroSlitLift(x, tearX);
-                    if (x === 1) ctx.moveTo(x, py);
+                let started = false;
+                for (let x = Math.max(0, Math.floor(startX)); x <= Math.min(LOGICAL_W - 1, Math.ceil(endX)); x += 2) {
+                    const py = seamY + getSmoothMicroSlitLift(x, tearSpan, activeDir);
+                    if (!started) { ctx.moveTo(x, py); started = true; }
                     else ctx.lineTo(x, py);
                 }
                 ctx.stroke();
@@ -2687,7 +2705,7 @@ const V9_PACK_ENGINE = (() => {
         ctx.restore();
 
         // D. 未開包且未觸控時的「緩慢由左而右隱約微光提示」（約 3.8 秒週期，無箭頭）
-        if (!isOpened && !isDragging && tearProgress < 0.01 && hasDrawableCards("pool4") && !isFullDexCompleted("pool4")) {
+        if (!isOpened && !isDragging && tearSpan < 0.01 && hasDrawableCards("pool4") && !isFullDexCompleted("pool4")) {
             const cycleMs = 3800;
             const phase = (nowMs % cycleMs) / cycleMs;
             if (phase < 0.62) {
@@ -2768,9 +2786,12 @@ const V9_PACK_ENGINE = (() => {
                     packCanvas.style.filter = `drop-shadow(${shadowX}px ${shadowY}px 26px rgba(4, 2, 14, 0.88))`;
                 }
                 const lerpRate = isDragging ? 0.42 : 0.24;
-                tearProgress += (targetTearProgress - tearProgress) * lerpRate;
-                if (Math.abs(targetTearProgress - tearProgress) < 0.001) {
-                    tearProgress = targetTearProgress;
+                tearSpan += (targetTearSpan - tearSpan) * lerpRate;
+                if (Math.abs(targetTearSpan - tearSpan) < 0.001) {
+                    tearSpan = targetTearSpan;
+                }
+                if (!isDragging && tearSpan === 0 && targetTearSpan === 0) {
+                    tearDir = null;
                 }
             }
 
@@ -2801,8 +2822,9 @@ const V9_PACK_ENGINE = (() => {
         activePointerId = null;
         isOpened = false;
         isChargingSpin = false;
-        tearProgress = 0;
-        targetTearProgress = 0;
+        tearDir = null;
+        tearSpan = 0;
+        targetTearSpan = 0;
         lastAudioStep = 0;
         rotX = 0;
         rotY = 0;
@@ -2810,6 +2832,19 @@ const V9_PACK_ENGINE = (() => {
         targetRotY = 0;
         slashFX.active = false;
         slashFX.progress = 0;
+    }
+
+    function computeSpanFromLx(lx, dir) {
+        const usableW = LOGICAL_W * 0.95;
+        if (dir === 'rtl') {
+            return Math.max(0, Math.min(1, (LOGICAL_W - lx) / usableW));
+        }
+        return Math.max(0, Math.min(1, lx / usableW));
+    }
+
+    function getCurrentTipLocalX(span, dir) {
+        const len = Math.max(0, Math.min(1, span)) * LOGICAL_W;
+        return dir === 'rtl' ? (LOGICAL_W - len) : len;
     }
 
     function bindEvents() {
@@ -2832,9 +2867,11 @@ const V9_PACK_ENGINE = (() => {
             const { lx, ly } = getLocalCoords(e.clientX, e.clientY);
             const packLocalY = ly - TOP_PAD;
             const tearZoneLimitY = LOGICAL_H * TEAR_HIT_MAX_RATIO;
+            const isLeftEdgeStart = lx <= LOGICAL_W * EDGE_START_ZONE;
+            const isRightEdgeStart = lx >= LOGICAL_W * (1 - EDGE_START_ZONE);
 
-            // 點在頂部 19% 撕開線熱區時，先驗證目前是否允許抽卡
-            if (packLocalY <= tearZoneLimitY) {
+            // 點在頂部封口線且起點在「左側邊緣」或「右側邊緣」才進入雙向撕開模式
+            if (packLocalY <= tearZoneLimitY && (isLeftEdgeStart || isRightEdgeStart)) {
                 if (isFullDexCompleted("pool4")) {
                     showToast("🔮 第四彈「花魂覺醒」全圖鑑已集滿！敬請期待新卡登場～");
                     return;
@@ -2860,9 +2897,11 @@ const V9_PACK_ENGINE = (() => {
                     return;
                 }
 
+                const chosenDir = isLeftEdgeStart ? 'ltr' : 'rtl';
                 isDragging = true;
                 activePointerId = e.pointerId;
                 interactionMode = 'tear';
+                tearDir = chosenDir;
                 dragState = { pointerId: e.pointerId, nick };
                 try { wrapper.setPointerCapture(e.pointerId); } catch (err) {}
 
@@ -2870,14 +2909,17 @@ const V9_PACK_ENGINE = (() => {
                 targetRotY = 0;
                 lastMoveX = lx;
                 lastMoveTime = performance.now();
-                const startProgress = Math.max(0, Math.min(1, lx / (LOGICAL_W * 0.94)));
-                if (startProgress < 0.28) {
-                    targetTearProgress = startProgress;
-                }
+                const initialSpan = computeSpanFromLx(lx, chosenDir);
+                targetTearSpan = initialSpan <= 0.28 ? initialSpan : 0.04;
+
                 const hintEl = document.getElementById('pullMeterHint');
-                if (hintEl) hintEl.textContent = '➡️ 沿頂部微光線繼續向右劃到底拆封...';
+                if (hintEl) {
+                    hintEl.textContent = chosenDir === 'ltr'
+                        ? '➡️ 從左側起撕，沿頂部封口線一路向右劃到底拆封...'
+                        : '⬅️ 從右側起撕，沿頂部封口線一路向左劃到底拆封...';
+                }
             } else {
-                // 點在主包身：自由 3D 轉動端詳卡包全息光澤（不觸發撕開）
+                // 點在主包身或封口中間區域：僅 3D 轉動端詳卡包，避免誤觸開包
                 isDragging = true;
                 activePointerId = e.pointerId;
                 interactionMode = 'rotate';
@@ -2896,20 +2938,22 @@ const V9_PACK_ENGINE = (() => {
                 targetRotY = Math.max(-24, Math.min(24, normX * 26));
                 targetRotX = Math.max(-16, Math.min(16, -normY * 18));
             } else if (interactionMode === 'tear') {
-                const rawProgress = Math.max(0, Math.min(1, lx / (LOGICAL_W * 0.95)));
-                targetTearProgress = rawProgress;
+                const dir = tearDir || 'ltr';
+                const rawSpan = computeSpanFromLx(lx, dir);
+                targetTearSpan = rawSpan;
 
                 const fill = document.getElementById('pullMeterFill');
-                if (fill) fill.style.width = `${Math.round(rawProgress * 100)}%`;
+                if (fill) fill.style.width = `${Math.round(rawSpan * 100)}%`;
 
                 const glow = document.getElementById('sealGlow');
-                if (glow) glow.classList.toggle('summon-hot', rawProgress > 0.55);
+                if (glow) glow.classList.toggle('summon-hot', rawSpan > 0.55);
 
                 const hintEl = document.getElementById('pullMeterHint');
                 if (hintEl) {
-                    hintEl.textContent = rawProgress >= 0.92
-                        ? '⚡ 即將完全撕開！繼續向右劃到底！'
-                        : `➡️ 橫向撕開進度：${Math.round(rawProgress * 100)}%`;
+                    const arrow = dir === 'rtl' ? '⬅️ 向左' : '➡️ 向右';
+                    hintEl.textContent = rawSpan >= 0.92
+                        ? `⚡ 即將完全撕開！繼續${arrow}劃到底！`
+                        : `${arrow}撕開進度：${Math.round(rawSpan * 100)}%`;
                 }
 
                 const now = performance.now();
@@ -2918,17 +2962,17 @@ const V9_PACK_ENGINE = (() => {
                 lastMoveX = lx;
                 lastMoveTime = now;
 
-                if (Math.abs(targetTearProgress - lastAudioStep) >= 0.055) {
-                    lastAudioStep = targetTearProgress;
+                if (Math.abs(targetTearSpan - lastAudioStep) >= 0.055) {
+                    lastAudioStep = targetTearSpan;
                     playFoilTearTick(Math.min(1, speed * 0.8));
-                    spawnTearSparkles(targetTearProgress * LOGICAL_W, TOP_PAD + LOGICAL_H * SEAM_RATIO, 3);
+                    spawnTearSparkles(getCurrentTipLocalX(targetTearSpan, dir), TOP_PAD + LOGICAL_H * SEAM_RATIO, 3);
                 }
 
-                if (targetTearProgress >= COMPLETE_THRESHOLD) {
+                if (targetTearSpan >= COMPLETE_THRESHOLD) {
                     const sel = document.getElementById('memberSelect');
                     const nick = (dragState && dragState.nick) || (sel ? String(sel.value || "").trim() : "");
-                    tearProgress = 1;
-                    targetTearProgress = 1;
+                    tearSpan = 1;
+                    targetTearSpan = 1;
                     isDragging = false;
                     interactionMode = null;
                     dragState = null;
@@ -2942,6 +2986,7 @@ const V9_PACK_ENGINE = (() => {
         function handleEnd(e) {
             if (!isDragging || e.pointerId !== activePointerId) return;
             const prevMode = interactionMode;
+            const prevDir = tearDir || 'ltr';
             const prevNick = dragState && dragState.nick;
             isDragging = false;
             activePointerId = null;
@@ -2953,23 +2998,25 @@ const V9_PACK_ENGINE = (() => {
                 targetRotX = 0;
                 targetRotY = 0;
             } else if (prevMode === 'tear' && !isOpened) {
-                if (targetTearProgress >= COMPLETE_THRESHOLD) {
-                    tearProgress = 1;
+                if (targetTearSpan >= COMPLETE_THRESHOLD) {
+                    tearSpan = 1;
                     const sel = document.getElementById('memberSelect');
                     const nick = prevNick || (sel ? String(sel.value || "").trim() : "");
                     completePackTearSummon(nick);
                 } else {
-                    if (targetTearProgress > 0.08) {
-                        showToast('還沒撕到底喔，向右劃到底才會打開！');
+                    if (targetTearSpan > 0.08) {
+                        showToast(prevDir === 'rtl'
+                            ? '還沒撕到底喔，從邊緣一路向左劃到底才會打開！'
+                            : '還沒撕到底喔，從邊緣一路向右劃到底才會打開！');
                     }
-                    targetTearProgress = 0;
+                    targetTearSpan = 0;
                     lastAudioStep = 0;
                     const fill = document.getElementById('pullMeterFill');
                     if (fill) fill.style.width = '0%';
                     const glow = document.getElementById('sealGlow');
                     if (glow) glow.classList.remove('summon-hot');
                     const hintEl = document.getElementById('pullMeterHint');
-                    if (hintEl) hintEl.textContent = '👉 按住包身可 3D 轉動端詳 · 沿頂部微光線向右劃到底拆封';
+                    if (hintEl) hintEl.textContent = '👉 按住包身可 3D 轉動 · 從左側向右劃到底或從右側向左劃到底拆封';
                 }
             }
         }
@@ -3930,7 +3977,7 @@ function refreshUI() {
                 ? '✨ 先點選公會暱稱，再沿卡包頂部微光線向右劃到底拆封 ✨'
                 : '✨ 先點選公會暱稱，再按住大門往下拖曳滑動 ✨';
             if (hintEl) hintEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? '👉 按住包身可 3D 轉動端詳 · 選擇暱稱後向右劃開頂部封口抽卡'
+                ? '👉 按住包身可 3D 轉動 · 從左邊劃到右邊，或從右邊劃到左邊即可拆封'
                 : '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）';
         }
     } else if (avail.canDraw && avail.mode === "slot") {
@@ -3938,10 +3985,10 @@ function refreshUI() {
         pill.textContent = `${nick} 本時段可抽（1/1）`;
         if (!isSummoning && !justRevealed) {
             titleEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? `🔮 【${nick}】沿卡包頂部微光線向右劃到底拆封！`
+                ? `🔮 【${nick}】從左邊劃到右邊，或從右邊劃到左邊即可拆封！`
                 : `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`;
             if (hintEl) hintEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? `👉 按住包身可 3D 轉動 · 沿頂部微光線向右劃到底拆封（下次重置：${slotInfo.nextResetLabel}）`
+                ? `👉 按住包身可 3D 轉動 · 封口左右兩邊皆可起撕並劃到底（下次重置：${slotInfo.nextResetLabel}）`
                 : `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`;
         }
     } else if (avail.canDraw && avail.mode === "extra") {
@@ -3952,8 +3999,8 @@ function refreshUI() {
             if (hintEl) {
                 if (activeCfg.openingMode === "pack_tear_v9") {
                     hintEl.textContent = avail.deviceLockedByOther
-                        ? `👉 本裝置免費次數已用，沿頂部微光線向右劃到底將使用【${nick}】的「額外獲得次數」`
-                        : `👉 本時段免費已用完，沿頂部微光線向右劃到底將扣除 1 次「額外獲得次數」`;
+                        ? `👉 本裝置免費次數已用，從封口左邊劃到右邊（或右邊劃到左邊）將使用【${nick}】的「額外獲得次數」`
+                        : `👉 本時段免費已用完，從封口左邊劃到右邊（或右邊劃到左邊）將扣除 1 次「額外獲得次數」`;
                 } else {
                     hintEl.textContent = avail.deviceLockedByOther
                         ? `👇 本裝置免費次數已使用，往下拖曳大門將直接使用【${nick}】的「額外獲得次數」（不受同裝置鎖限制）`
