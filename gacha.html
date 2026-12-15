@@ -186,9 +186,10 @@ body.pool-awakening .gacha-toast{background:rgba(18,11,36,.96);border-color:rgba
 .v9-pack-status-overlay{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;pointer-events:none;width:86%;max-width:228px;padding:8px 12px;border-radius:16px;background:rgba(14,9,28,.86);backdrop-filter:blur(4px);border:1.5px solid rgba(233,213,255,.78);box-shadow:0 8px 22px rgba(0,0,0,.68),0 0 18px rgba(192,132,252,.32);text-align:center}
 .v9-pack-status-title{font-family:"Noto Serif TC","Cormorant Garamond",serif;font-size:.92rem;font-weight:900;letter-spacing:1.6px;color:#fef3c7;text-shadow:0 0 10px rgba(233,213,255,.65)}
 .v9-pack-status-sub{font-size:.7rem;font-weight:700;color:#e9d5ff;margin-top:2px;line-height:1.35}
-.v9-astral-charge-stage{position:relative;z-index:3;width:274px;max-width:86vw;height:372px;display:flex;align-items:center;justify-content:center;overflow:visible}
-.v9-charge-core{position:relative;z-index:4;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#f5d0fe 38%,rgba(168,85,247,.32) 70%,transparent 100%);box-shadow:0 0 36px rgba(233,213,255,.85),0 0 64px rgba(244,114,182,.55);animation:v9CorePulse .85s ease-in-out infinite alternate}
-@keyframes v9CorePulse{0%{transform:scale(.82);opacity:.82}100%{transform:scale(1.18);opacity:1}}
+body.pool-awakening .magic-ring-outer{border-color:rgba(233,213,255,.88);box-shadow:0 0 30px rgba(192,132,252,.55),inset 0 0 24px rgba(244,114,182,.3)}
+body.pool-awakening .magic-ring-inner{border-color:rgba(253,230,138,.85);box-shadow:0 0 24px rgba(253,224,71,.48),inset 0 0 20px rgba(233,213,255,.4)}
+body.pool-awakening .charge-card-3d{border-color:rgba(233,213,255,.92);background:#140d29;box-shadow:0 18px 40px rgba(4,2,14,.78),0 0 32px rgba(233,213,255,.65),0 0 54px rgba(244,114,182,.42)}
+body.pool-awakening .vortex-petal{background:linear-gradient(135deg,#ffffff 0%,#f5d0fe 48%,#f472b6 100%);box-shadow:0 0 12px rgba(233,213,255,.9)}
 .v9-fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:135}
 
 /* 卡池切換頁籤 */
@@ -830,8 +831,16 @@ const GACHA_POOLS = {
             `卡包封面.jpg?v=${GACHA_CARD_VER}`,
             `卡包封面.JPG?v=${GACHA_CARD_VER}`
         ],
-        cardBack: "",
-        cardBackFallbacks: []
+        cardBack: `抽卡卡背4.jpg?v=${GACHA_CARD_VER}`,
+        cardBackFallbacks: [
+            `抽卡卡背4.jpg?v=${GACHA_CARD_VER}`,
+            `抽卡卡背4.JPG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背4.jpeg?v=${GACHA_CARD_VER}`,
+            `抽卡卡背4.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背4.PNG?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背4.jpg?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背4.png?v=${GACHA_CARD_VER}`
+        ]
     }
 };
 
@@ -862,7 +871,8 @@ function fallbackGateCover(img) {
 }
 
 function fallbackCardBack(img) {
-    const poolCfg = getPoolConfig(img.dataset.poolId || activePoolId);
+    const pid = img.dataset.poolId || activePoolId;
+    const poolCfg = getPoolConfig(pid);
     const list = poolCfg.cardBackFallbacks || [];
     const idx = Number(img.dataset.fbIdx || 0);
     if (idx < list.length) {
@@ -870,6 +880,9 @@ function fallbackCardBack(img) {
         img.src = list[idx];
     } else {
         img.onerror = null;
+        if (normalizePoolId(pid) === "pool4" && typeof V9_PACK_ENGINE !== "undefined" && V9_PACK_ENGINE.getFallbackCardBackDataUrl) {
+            img.src = V9_PACK_ENGINE.getFallbackCardBackDataUrl();
+        }
     }
 }
 
@@ -2058,8 +2071,8 @@ const V9_PACK_ENGINE = (() => {
     const LOGICAL_H = 450;
     const TOP_PAD = 32;
     const TOTAL_LOGICAL_H = LOGICAL_H + TOP_PAD;
-    const SEAM_RATIO = 0.088;        // 8.8% 封口撕裂線
-    const TEAR_HIT_MAX_RATIO = 0.14; // 頂部 14% 為撕開熱區，其餘為 3D 轉動端詳
+    const SEAM_RATIO = 0.132;        // 13.2% 封口撕裂線（往下微調至「花間小憩」上方壓紋溝槽處）
+    const TEAR_HIT_MAX_RATIO = 0.19; // 頂部 19% 為撕開熱區，其餘為 3D 轉動端詳
     const COMPLETE_THRESHOLD = 0.96; // 必須一路撕到 >= 96% 才正式打開
 
     const packArtCanvas = document.createElement('canvas');
@@ -2820,7 +2833,7 @@ const V9_PACK_ENGINE = (() => {
             const packLocalY = ly - TOP_PAD;
             const tearZoneLimitY = LOGICAL_H * TEAR_HIT_MAX_RATIO;
 
-            // 點在頂部 14% 撕開線熱區時，先驗證目前是否允許抽卡
+            // 點在頂部 19% 撕開線熱區時，先驗證目前是否允許抽卡
             if (packLocalY <= tearZoneLimitY) {
                 if (isFullDexCompleted("pool4")) {
                     showToast("🔮 第四彈「花魂覺醒」全圖鑑已集滿！敬請期待新卡登場～");
@@ -3033,10 +3046,62 @@ const V9_PACK_ENGINE = (() => {
         ensureLoopRunning();
     }
 
+    let fallbackCardBackUrl = "";
+    function getFallbackCardBackDataUrl() {
+        if (fallbackCardBackUrl) return fallbackCardBackUrl;
+        const c = document.createElement('canvas');
+        c.width = 540;
+        c.height = 756;
+        const bCtx = c.getContext('2d');
+        const bGrad = bCtx.createLinearGradient(0, 0, 540, 756);
+        bGrad.addColorStop(0, '#271745');
+        bGrad.addColorStop(0.5, '#120a24');
+        bGrad.addColorStop(1, '#2d1438');
+        bCtx.fillStyle = bGrad;
+        bCtx.fillRect(0, 0, 540, 756);
+
+        bCtx.strokeStyle = '#fde68a';
+        bCtx.lineWidth = 6;
+        bCtx.strokeRect(22, 22, 496, 712);
+        bCtx.lineWidth = 1.5;
+        bCtx.strokeRect(34, 34, 472, 688);
+
+        const cx = 270, cy = 378;
+        bCtx.strokeStyle = 'rgba(233, 213, 255, 0.78)';
+        bCtx.lineWidth = 3;
+        bCtx.beginPath();
+        bCtx.arc(cx, cy, 152, 0, Math.PI * 2);
+        bCtx.stroke();
+
+        bCtx.strokeStyle = '#fde68a';
+        bCtx.lineWidth = 2;
+        bCtx.beginPath();
+        bCtx.arc(cx, cy, 118, 0, Math.PI * 2);
+        bCtx.stroke();
+
+        for (let r = 0; r < 2; r++) {
+            bCtx.save();
+            bCtx.translate(cx, cy);
+            bCtx.rotate((r * Math.PI) / 4);
+            bCtx.strokeRect(-82, -82, 164, 164);
+            bCtx.restore();
+        }
+
+        bCtx.fillStyle = '#ffffff';
+        bCtx.font = 'italic 700 46px Georgia, serif';
+        bCtx.textAlign = 'center';
+        bCtx.fillText('KaKan', cx, cy + 14);
+        bCtx.font = '600 13px Inter, sans-serif';
+        bCtx.fillStyle = 'rgba(243, 232, 255, 0.85)';
+        bCtx.fillText('SOUL AWAKENING SERIES', cx, cy + 44);
+        fallbackCardBackUrl = c.toDataURL('image/png');
+        return fallbackCardBackUrl;
+    }
+
     function triggerStage2SinkAndAstralCharge() {
         const wrapper = document.getElementById('pack3DWrapper');
         if (wrapper) {
-            wrapper.style.transition = 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease';
+            wrapper.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease';
             wrapper.style.transform = 'translateY(88px) scale(0.92)';
             wrapper.style.opacity = '0';
         }
@@ -3044,18 +3109,34 @@ const V9_PACK_ENGINE = (() => {
             if (!isSummoning) return;
             const arena = document.getElementById('sealArena');
             if (!arena) return;
+            const poolCfg = getPoolConfig("pool4");
             playChargeHumSound();
             isChargingSpin = true;
             ensureLoopRunning();
+
+            let petalsHtml = '';
+            for (let i = 0; i < 16; i++) {
+                const ang = Math.round((360 / 16) * i + (Math.random() * 14 - 7));
+                const dur = (1.05 + Math.random() * 0.45).toFixed(2);
+                const delay = (-Math.random() * 1.1).toFixed(2);
+                petalsHtml += `<span class="vortex-petal" style="--ang:${ang}deg;--dur:${dur}s;--delay:${delay}s"></span>`;
+            }
+
             arena.innerHTML = `
                 <div class="seal-glow summon-hot"></div>
-                <div class="v9-astral-charge-stage">
-                    <div class="magic-ring-outer" style="opacity:1;animation:ringSpinCW 2.2s linear infinite"></div>
-                    <div class="magic-ring-inner" style="opacity:1;animation:ringSpinCCW 1.6s linear infinite"></div>
-                    <div class="v9-charge-core"></div>
+                <div class="summon-charge-stage" id="summonChargeStage">
+                    <div class="magic-ring-outer" style="opacity:1;animation:ringSpinCW 2.4s linear infinite"></div>
+                    <div class="magic-ring-inner" style="opacity:1;animation:ringSpinCCW 1.8s linear infinite"></div>
+                    <div class="charge-card-wrap" id="chargeCardWrap">
+                        <div class="charge-card-3d">
+                            <img src="${poolCfg.cardBack}" data-pool-id="pool4" alt="第四彈花魂覺醒卡背"
+                                onerror="fallbackCardBack(this)">
+                        </div>
+                    </div>
+                    <div class="summon-petal-vortex">${petalsHtml}</div>
                 </div>
             `;
-        }, 420);
+        }, 360);
     }
 
     function triggerStage3SupernovaReveal(isNewUnlock) {
@@ -3068,6 +3149,7 @@ const V9_PACK_ENGINE = (() => {
     return {
         mount,
         resetState,
+        getFallbackCardBackDataUrl,
         triggerStage1SnapSlash,
         triggerStage2SinkAndAstralCharge,
         triggerStage3SupernovaReveal
@@ -3349,10 +3431,10 @@ async function completePackTearSummon(nick) {
 
     // 第一階段：上封條扯斷飛出 + 橫向光刃 + 微震
     V9_PACK_ENGINE.triggerStage1SnapSlash();
-    // 第二階段 (320ms)：卡包下沉淡出 + 雙層星盤魔法光環蓄力（不顯示卡背，直接進入星芒蓄力）
+    // 第二階段 (280ms)：卡包下沉淡出 + 3D 卡背升起並高速旋轉蓄力
     setTimeout(() => {
         if (isSummoning) V9_PACK_ENGINE.triggerStage2SinkAndAstralCharge();
-    }, 320);
+    }, 280);
 
     if (Date.now() - lastCardsSyncAt > 90000) {
         await loadGachaCardsFromGitHub(false);
@@ -3379,7 +3461,7 @@ async function completePackTearSummon(nick) {
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
 
-    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 1380));
+    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
     const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra, targetPoolId).catch(() => null);
     const [resData] = await Promise.all([apiPromise, minAnimPromise]);
 
@@ -3475,53 +3557,72 @@ async function completePackTearSummon(nick) {
         saveDevicePullRecordToday(nick, chosen.name);
     }
 
-    // 第三階段：超新星柔光爆開 + 花瓣星鑽煙火 + 卡片正面華麗登場（保留完整新卡特效）
-    V9_PACK_ENGINE.triggerStage3SupernovaReveal(isNewUnlock);
-
-    const flash = document.getElementById('flashOverlay');
-    if (flash) {
-        flash.classList.toggle('is-new-flash', isNewUnlock);
-        flash.classList.add('active');
+    // 第三階段高潮衝刺：3D 旋轉卡片加速發光衝刺（新卡觸發黃金星芒超載）-> 超新星閃光 -> 卡片正面華麗登場
+    const chargeWrap = document.getElementById('chargeCardWrap');
+    if (chargeWrap) {
+        chargeWrap.classList.add('climax');
+        if (isNewUnlock) chargeWrap.classList.add('is-new-unlock');
+    }
+    if (titleEl) {
+        titleEl.textContent = isNewUnlock
+            ? `🌟 感應到全新未解鎖羈絆・【${nick}】即將點亮第四彈圖鑑！`
+            : `✦ 花魂覺醒・【${nick}】的小卡即將顯現！`;
+    }
+    if (hintEl) {
+        hintEl.textContent = isNewUnlock ? '✨ NEW！全新圖鑑星芒共鳴爆發中！' : '🔮 銀紫星芒綻放！';
     }
 
+    const climaxDelay = isNewUnlock ? 420 : 240;
+    const flashDelay = isNewUnlock ? 270 : 230;
+
     setTimeout(() => {
-        const meterWrap = document.getElementById('pullMeterWrap');
-        if (meterWrap) meterWrap.style.display = 'none';
+        V9_PACK_ENGINE.triggerStage3SupernovaReveal(isNewUnlock);
 
-        if (isNewUnlock) {
-            const stageEl = document.querySelector('.gacha-stage');
-            if (stageEl) {
-                stageEl.classList.remove('new-unlock-shake');
-                void stageEl.offsetWidth;
-                stageEl.classList.add('new-unlock-shake');
-            }
-        }
-
-        renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
-        isSummoning = false;
-        justRevealed = true;
-        refreshUI();
-        if (titleEl) {
-            titleEl.textContent = isNewUnlock
-                ? `🌟 NEW 解鎖！【${nick}】首次發現了【${chosen.name}】！`
-                : `🎉 【${nick}】拆包獲得了【${chosen.name}】！`;
-        }
-        if (isNewUnlock) {
-            showToast(`🌟 恭喜【${nick}】解鎖第四彈全新圖鑑【${chosen.name}】！`, 3400);
-        }
-        if (dailyBonusGranted) {
-            setTimeout(() => {
-                showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
-            }, isNewUnlock ? 1600 : 0);
-        }
-
+        const flash = document.getElementById('flashOverlay');
         if (flash) {
-            setTimeout(() => {
-                flash.classList.remove('active');
-                flash.classList.remove('is-new-flash');
-            }, isNewUnlock ? 340 : 260);
+            flash.classList.toggle('is-new-flash', isNewUnlock);
+            flash.classList.add('active');
         }
-    }, 180);
+
+        setTimeout(() => {
+            const meterWrap = document.getElementById('pullMeterWrap');
+            if (meterWrap) meterWrap.style.display = 'none';
+
+            if (isNewUnlock) {
+                const stageEl = document.querySelector('.gacha-stage');
+                if (stageEl) {
+                    stageEl.classList.remove('new-unlock-shake');
+                    void stageEl.offsetWidth;
+                    stageEl.classList.add('new-unlock-shake');
+                }
+            }
+
+            renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
+            isSummoning = false;
+            justRevealed = true;
+            refreshUI();
+            if (titleEl) {
+                titleEl.textContent = isNewUnlock
+                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${chosen.name}】！`
+                    : `🎉 【${nick}】拆包獲得了【${chosen.name}】！`;
+            }
+            if (isNewUnlock) {
+                showToast(`🌟 恭喜【${nick}】解鎖第四彈全新圖鑑【${chosen.name}】！`, 3400);
+            }
+            if (dailyBonusGranted) {
+                setTimeout(() => {
+                    showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
+                }, isNewUnlock ? 1600 : 0);
+            }
+
+            if (flash) {
+                setTimeout(() => {
+                    flash.classList.remove('active');
+                    flash.classList.remove('is-new-flash');
+                }, isNewUnlock ? 340 : 260);
+            }
+        }, flashDelay);
+    }, climaxDelay);
 }
 
 async function completeSingleCardSummon(nick) {
