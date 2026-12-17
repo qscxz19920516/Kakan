@@ -549,10 +549,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261215_v2">
+<link rel="stylesheet" href="site-menu.css?v=20261217_v1">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261215_v2";
+const SITE_VERSION = "20261217_v1";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -580,8 +580,8 @@ const SITE_VERSION = "20261215_v2";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261215_v2"></script>
-<script src="leaderboard-config.js?v=20261215_v2"></script>
+<script src="site-menu.js?v=20261217_v1"></script>
+<script src="leaderboard-config.js?v=20261217_v1"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -688,6 +688,46 @@ const SITE_VERSION = "20261215_v2";
     </div>
 </div>
 
+
+<style>
+.recycle-status-inline{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(253,224,71,.45);color:#fef08a;font-size:.76rem;font-weight:900}
+.reveal-recycle-btn{margin-top:9px;width:100%;padding:9px 14px;border-radius:14px;border:1.5px solid #fda4af;background:linear-gradient(135deg,#e11d48,#9d174d);color:#fff;font-size:.86rem;font-weight:900;cursor:pointer;box-shadow:0 5px 15px rgba(225,29,72,.35);transition:.2s}
+.reveal-recycle-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.reveal-recycle-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.recycle-confirm-modal{display:none;position:fixed;inset:0;background:rgba(8,5,16,.82);backdrop-filter:blur(4px);z-index:230;align-items:center;justify-content:center;padding:16px}
+.recycle-confirm-modal.open{display:flex}
+.recycle-confirm-dialog{width:100%;max-width:390px;background:#1e1333;border:2.5px solid #fda4af;border-radius:24px;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.72);color:#f8f4ff}
+.recycle-confirm-body{padding:18px 20px 20px;text-align:left}
+.recycle-confirm-card{font-size:.95rem;font-weight:900;color:#fde047;margin-bottom:8px;line-height:1.4}
+.recycle-confirm-info{font-size:.82rem;color:#e9d5ff;font-weight:700;margin-bottom:12px;line-height:1.55}
+.recycle-confirm-warn{padding:10px 12px;border-radius:14px;background:rgba(244,63,94,.16);border:1.5px solid rgba(251,113,133,.55);color:#fecdd3;font-size:.78rem;font-weight:800;line-height:1.5;margin-bottom:16px}
+.recycle-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recycle-cancel-btn{padding:10px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e9d5ff;font-size:.88rem;font-weight:800;cursor:pointer}
+.recycle-ok-btn{padding:10px 14px;border-radius:14px;border:none;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;font-size:.88rem;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(190,18,60,.4)}
+.recycle-ok-btn:disabled,.recycle-cancel-btn:disabled{opacity:.55;cursor:not-allowed}
+</style>
+
+<div class="recycle-confirm-modal" id="recycleConfirmModal" onclick="if(event.target===this) closeRecycleConfirmModal()">
+    <div class="recycle-confirm-dialog">
+        <div class="dex-hd">
+            <h3>♻️ 確認回收卡片</h3>
+            <button type="button" class="dex-close" id="recycleModalCloseBtn" onclick="closeRecycleConfirmModal()" aria-label="關閉回收確認">✕</button>
+        </div>
+        <div class="recycle-confirm-body">
+            <div class="recycle-confirm-card" id="recycleConfirmCardName"></div>
+            <div class="recycle-confirm-info" id="recycleConfirmInfo"></div>
+            <div class="recycle-confirm-warn">
+                ⚠️ <b>注意：卡片一旦回收即不可取消或復原！</b><br>
+                回收後該暱稱回收點數 +1，集滿 <b>10 點</b> 自動兌換「額外獲得次數 +1」並寫入雲端兌換紀錄。
+            </div>
+            <div class="recycle-confirm-actions">
+                <button type="button" class="recycle-cancel-btn" id="recycleCancelBtn" onclick="closeRecycleConfirmModal()">取消</button>
+                <button type="button" class="recycle-ok-btn" id="recycleOkBtn" onclick="confirmRecycleCard()">確定回收</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="zoom-modal" id="zoomModal" onclick="if(event.target===this) closeZoom()">
     <div class="zoom-card">
         <button type="button" class="dex-close" onclick="closeZoom()" style="position:absolute;top:-12px;right:-12px;background:#9333ea;border-color:#fde047" aria-label="關閉放大">✕</button>
@@ -696,10 +736,10 @@ const SITE_VERSION = "20261215_v2";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261215_v2"></script>
+<script src="menu-sync.js?v=20261217_v1"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261215_v2";
+const GACHA_CARD_VER = "20261217_v1";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1235,6 +1275,7 @@ let cloudState = {
     nextResetLabel: _initSlot.nextResetLabel,
     byMember: {},
     bonusByMember: {},
+    recycleByMember: {},
     dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
     pool2Enabled: DEFAULT_POOL2_ENABLED,
     pool3Enabled: DEFAULT_POOL3_ENABLED,
@@ -1308,6 +1349,7 @@ function loadLocalDailyLock() {
                     nextResetLabel: curSlot.nextResetLabel,
                     byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
                     bonusByMember: savedBonus,
+                    recycleByMember: (raw.recycleByMember && typeof raw.recycleByMember === "object") ? raw.recycleByMember : {},
                     dailyMilestoneEnabled: savedMilestoneEnabled,
                     pool2Enabled: savedPool2Enabled,
                     pool3Enabled: savedPool3Enabled,
@@ -1365,6 +1407,7 @@ function saveLocalDailyLock(st) {
             nextResetLabel: st.nextResetLabel || curSlot.nextResetLabel,
             byMember: st.byMember || {},
             bonusByMember: st.bonusByMember || {},
+            recycleByMember: st.recycleByMember || {},
             dailyMilestoneEnabled: (typeof st.dailyMilestoneEnabled === "boolean") ? st.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED,
             pool2Enabled: (typeof st.pool2Enabled === "boolean") ? st.pool2Enabled : DEFAULT_POOL2_ENABLED,
             pool3Enabled: (typeof st.pool3Enabled === "boolean") ? st.pool3Enabled : DEFAULT_POOL3_ENABLED,
@@ -1576,6 +1619,15 @@ function applyServerState(data) {
         });
     }
 
+    const normRecycle = {};
+    if (data.recycleByMember && typeof data.recycleByMember === "object") {
+        Object.keys(data.recycleByMember).forEach(k => {
+            const cleanK = String(k || "").trim();
+            const pts = Math.max(0, Math.floor(Number(data.recycleByMember[k] || 0)) || 0);
+            if (cleanK && pts > 0) normRecycle[cleanK] = pts;
+        });
+    }
+
     const normBonus = {};
     if (data.bonusByMember && typeof data.bonusByMember === "object") {
         Object.keys(data.bonusByMember).forEach(k => {
@@ -1641,6 +1693,7 @@ function applyServerState(data) {
         nextResetLabel: activeNextReset,
         byMember: normByMember,
         bonusByMember: normBonus,
+        recycleByMember: normRecycle,
         dailyMilestoneEnabled: dailyMilestoneEnabled,
         pool2Enabled: pool2Enabled,
         pool3Enabled: pool3Enabled,
@@ -4108,6 +4161,127 @@ function adaptRevealCardOrientation(img) {
     }
 }
 
+
+const RECYCLE_THRESHOLD = 10;
+let pendingRecycleCtx = null;
+let isRecyclingSubmitting = false;
+
+function getMemberRecyclePoints(nick) {
+    const cleanNick = String(nick || "").trim();
+    if (!cleanNick || !cloudState || !cloudState.recycleByMember) return 0;
+    return Math.max(0, Math.floor(Number(cloudState.recycleByMember[cleanNick] || 0)) || 0);
+}
+
+function canRecycleDrawnCard(card, memberName, poolId, isNewUnlock) {
+    if (!card || !memberName || isNewUnlock) return false;
+    const dexObj = getPoolDex(poolId);
+    return Boolean(findDexRecord(dexObj, card.id));
+}
+
+function openRecycleConfirmModal(payload, btnEl) {
+    if (isRecyclingSubmitting) return;
+    const pts = getMemberRecyclePoints(payload.memberName);
+    const nextPts = pts + 1;
+    const willExchange = nextPts >= RECYCLE_THRESHOLD;
+
+    pendingRecycleCtx = { payload, btnEl };
+    document.getElementById('recycleConfirmCardName').textContent =
+        `🃏 即將回收：${payload.cardName}（${getPoolConfig(payload.poolId).shortLabel}）`;
+    document.getElementById('recycleConfirmInfo').innerHTML =
+        `暱稱：<b>${escapeHtml(payload.memberName)}</b><br>` +
+        `目前回收點數：<b>${pts} / ${RECYCLE_THRESHOLD}</b> 點` +
+        (willExchange
+            ? `<br><span style="color:#6ee7b7;font-weight:900">✨ 本次回收後將集滿 10 點，自動兌換「額外獲得次數 +1」！</span>`
+            : `<br>回收後回收點數將變為：<b>${nextPts} / ${RECYCLE_THRESHOLD}</b> 點`);
+    document.getElementById('recycleConfirmModal').classList.add('open');
+}
+
+function closeRecycleConfirmModal() {
+    if (isRecyclingSubmitting) return;
+    pendingRecycleCtx = null;
+    document.getElementById('recycleConfirmModal').classList.remove('open');
+}
+
+async function confirmRecycleCard() {
+    if (!pendingRecycleCtx || isRecyclingSubmitting) return;
+    const { payload, btnEl } = pendingRecycleCtx;
+    const okBtn = document.getElementById('recycleOkBtn');
+    const cancelBtn = document.getElementById('recycleCancelBtn');
+    const closeBtn = document.getElementById('recycleModalCloseBtn');
+
+    isRecyclingSubmitting = true;
+    if (okBtn) { okBtn.disabled = true; okBtn.textContent = '回收中...'; }
+    if (cancelBtn) cancelBtn.disabled = true;
+    if (closeBtn) closeBtn.disabled = true;
+
+    try {
+        const apiUrl = getGachaApiUrl();
+        const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                action: "gacha_recycle",
+                type: "gacha_recycle",
+                member: payload.memberName,
+                poolId: payload.poolId,
+                cardId: payload.cardId,
+                cardName: payload.cardName,
+                pullKey: payload.pullKey
+            })
+        });
+        const data = await res.json();
+
+        if (!data || !data.ok) {
+            showToast((data && data.message) || "回收失敗，請稍後再試。", 3200);
+            return;
+        }
+
+        if (data.state) {
+            applyServerState(data.state);
+        } else {
+            if (!cloudState.recycleByMember) cloudState.recycleByMember = {};
+            if (!cloudState.bonusByMember) cloudState.bonusByMember = {};
+            let pts = getMemberRecyclePoints(payload.memberName) + 1;
+            let addedExtra = 0;
+            if (pts >= RECYCLE_THRESHOLD) {
+                addedExtra = Math.floor(pts / RECYCLE_THRESHOLD);
+                pts = pts % RECYCLE_THRESHOLD;
+                cloudState.bonusByMember[payload.memberName] = getMemberExtraDraws(payload.memberName) + addedExtra;
+            }
+            cloudState.recycleByMember[payload.memberName] = pts;
+            saveLocalDailyLock(cloudState);
+        }
+
+        if (btnEl) {
+            btnEl.disabled = true;
+            btnEl.textContent = '✅ 已回收';
+        }
+        const badgeEl = document.getElementById('recyclePointsBadge');
+        if (badgeEl) {
+            badgeEl.textContent = `♻️ ${payload.memberName} 回收點數：${getMemberRecyclePoints(payload.memberName)} / ${RECYCLE_THRESHOLD}`;
+        }
+
+        refreshUI();
+        isRecyclingSubmitting = false;
+        closeRecycleConfirmModal();
+
+        const exchanged = Boolean(data.exchanged) || Number(data.extraPullsAdded || 0) > 0;
+        showToast(
+            data.message || (exchanged
+                ? `🎉 已集滿 10 點！兌換額外獲得次數 +${data.extraPullsAdded || 1}（剩餘 ${getMemberRecyclePoints(payload.memberName)} 點）`
+                : `♻️ 回收成功！目前回收點數：${getMemberRecyclePoints(payload.memberName)} / ${RECYCLE_THRESHOLD}`),
+            3600
+        );
+    } catch (e) {
+        showToast("網路連線異常，卡片尚未回收，請稍後再試。", 3200);
+    } finally {
+        isRecyclingSubmitting = false;
+        if (okBtn) { okBtn.disabled = false; okBtn.textContent = '確定回收'; }
+        if (cancelBtn) cancelBtn.disabled = false;
+        if (closeBtn) closeBtn.disabled = false;
+    }
+}
+
 function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock = false) {
     const arena = document.getElementById('sealArena');
     const hasRealImg = Boolean(card.img && card.img.trim());
@@ -4140,6 +4314,13 @@ function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock
            <div class="new-shockwave-ring delay"></div>`
         : '';
     const nextAvail = getDrawAvailability(memberName);
+    const allowRecycle = canRecycleDrawnCard(card, memberName, activePoolId, isNewUnlock);
+    const currentPullKey = `${memberName}_${activePoolId}_${card.id}_${Date.now()}`;
+    const recyclePtsNow = getMemberRecyclePoints(memberName);
+    const recycleBtnHtml = allowRecycle
+        ? `<div class="recycle-status-inline" id="recyclePointsBadge">♻️ ${escapeHtml(memberName)} 回收點數：${recyclePtsNow} / ${RECYCLE_THRESHOLD}</div>
+           <button type="button" class="reveal-recycle-btn" id="revealRecycleBtn">♻️ 回收卡片 (+1 點)</button>`
+        : '';
     const continueBtnHtml = (nextAvail.canDraw && nextAvail.mode === "extra")
         ? `<button type="button" class="reveal-extra-btn" onclick="continueWithExtraDraw()">🎟️ 使用額外獲得次數再抽 1 次（剩 ${nextAvail.extraCount} 次）</button>`
         : '';
@@ -4154,12 +4335,25 @@ function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock
             </div>
             <div class="reveal-name">${formatCardDisplayHtml(card.name)}</div>
             <div class="reveal-meta${isNewUnlock ? ' is-new-meta' : ''}">${metaLabel}</div>
+            ${recycleBtnHtml}
             ${continueBtnHtml}
         </div>
     `;
     const revealedImg = arena.querySelector('.reveal-img.real-card-img');
     if (revealedImg && revealedImg.complete && revealedImg.naturalWidth) {
         adaptRevealCardOrientation(revealedImg);
+    }
+    if (allowRecycle) {
+        const recBtn = document.getElementById('revealRecycleBtn');
+        if (recBtn) {
+            recBtn.addEventListener('click', () => openRecycleConfirmModal({
+                memberName: memberName,
+                poolId: activePoolId,
+                cardId: card.id,
+                cardName: card.name,
+                pullKey: currentPullKey
+            }, recBtn));
+        }
     }
 }
 
