@@ -268,6 +268,11 @@ body.pool-awakening .pool-tab{color:#e9d5ff}
 .extra-draws-main{display:inline-flex;align-items:center;gap:6px;color:#fef08a;font-weight:900}
 .extra-draws-num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:1px 8px;border-radius:999px;background:rgba(250,204,21,.22);border:1px solid rgba(250,204,21,.55);color:#fde047;font-size:.9rem;font-weight:900}
 .extra-draws-sub{font-size:.74rem;color:#d8b4fe;font-weight:700}
+.recycle-points-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:rgba(251,113,133,.16);border:1px solid rgba(253,164,175,.55);color:#fecdd3;font-size:.78rem;font-weight:900}
+.recycle-points-num{color:#fde047;font-weight:900}
+body.pool-skyblue .recycle-points-pill{background:rgba(125,211,252,.16);border-color:rgba(186,230,253,.55);color:#e0f2fe}
+body.pool-forest .recycle-points-pill{background:rgba(212,182,121,.18);border-color:rgba(212,182,121,.6);color:#f3ede0}
+body.pool-awakening .recycle-points-pill{background:rgba(253,230,138,.16);border-color:rgba(253,230,138,.6);color:#fef3c7}
 .daily-milestone-chip{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;background:rgba(192,132,252,.14);border:1px solid rgba(216,180,254,.35);color:#e9d5ff}
 .daily-milestone-chip.done{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.55);color:#6ee7b7}
 
@@ -605,6 +610,7 @@ const SITE_VERSION = "20261217_v1";
                 <span class="extra-draws-num" id="extraDrawsCount">--</span>
                 <span>次</span>
                 <span class="extra-draws-sub">（不限時段）</span>
+                <span class="recycle-points-pill" id="topRecyclePointsPill">♻️ 回收點數：<span class="recycle-points-num" id="topRecyclePointsCount">0</span></span>
             </div>
             <div class="daily-milestone-chip" id="dailyMilestoneChip" style="display:none">📅 當日抽滿 3 次贈 1 次免費抽</div>
         </div>
@@ -1624,7 +1630,7 @@ function applyServerState(data) {
         Object.keys(data.recycleByMember).forEach(k => {
             const cleanK = String(k || "").trim();
             const pts = Math.max(0, Math.floor(Number(data.recycleByMember[k] || 0)) || 0);
-            if (cleanK && pts > 0) normRecycle[cleanK] = pts;
+            if (cleanK && pts >= 0) normRecycle[cleanK] = pts;
         });
     }
 
@@ -3976,6 +3982,11 @@ function refreshUI() {
     const dailyChipEl = document.getElementById('dailyMilestoneChip');
 
     const showDailyMilestone = Boolean(cloudState && cloudState.dailyMilestoneEnabled);
+    const recyclePtsTop = nick ? getMemberRecyclePoints(nick) : 0;
+    const topRecycleCountEl = document.getElementById('topRecyclePointsCount');
+    if (topRecycleCountEl) {
+        topRecycleCountEl.textContent = String(recyclePtsTop);
+    }
     if (extraBarEl && extraNumEl && dailyChipEl) {
         if (!nick) {
             extraBarEl.classList.remove('has-bonus');
