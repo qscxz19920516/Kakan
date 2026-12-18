@@ -69,7 +69,6 @@ body{background:linear-gradient(180deg,#fff6f5 0%,#fff9f8 50%,#fdf2f4 100%);colo
 .bg-鬥士{background:#b91c1c}
 .bg-賢者{background:#10b981}
 
-/* 全螢幕放大預覽彈窗 */
 .zoom-modal{display:none;position:fixed;inset:0;background:rgba(40,28,30,.84);z-index:200;align-items:center;justify-content:center;padding:16px}
 .zoom-modal.open{display:flex}
 .zoom-card{position:relative;background:#fff;padding:12px;border-radius:22px;border:3px solid #f9dfe3;max-width:96vw;max-height:92vh;box-shadow:0 15px 35px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center}
@@ -81,13 +80,13 @@ body{background:linear-gradient(180deg,#fff6f5 0%,#fff9f8 50%,#fdf2f4 100%);colo
     .viewer-nav-btn{width:34px;height:34px;font-size:.95rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261217_v1">
+<link rel="stylesheet" href="site-menu.css?v=20261217_v2">
 <style>.topbar{margin-bottom:22px}</style>
 </head>
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261217_v1"></script>
+<script src="site-menu.js?v=20261217_v2"></script>
 
 <div class="wrap">
     <div class="stat">
@@ -514,7 +513,7 @@ async function init() {
 
 init();
 </script>
-<script src="menu-sync.js?v=20261217_v1"></script>
+<script src="menu-sync.js?v=20261217_v2"></script>
 <script>
 window.addEventListener('DOMContentLoaded', async function() {
     if (window.HuajianMenu) {

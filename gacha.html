@@ -73,7 +73,6 @@ body.pool-skyblue .redeem-input{border-color:#7dd3fc;background:#0a1b2e}
 body.pool-skyblue .redeem-submit-btn{background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.35)}
 body.pool-skyblue .gacha-toast{background:rgba(12,30,52,.95);border-color:rgba(186,230,253,.85);color:#f0f9ff}
 
-
 /* 第三彈：秘境森語（深邃翡翠綠 #1E463A × 鼠尾草薄霧綠 #6B8F78 × 香檳流金 #D4B679 × 溫潤宣紙白 #F3EDE0）主題切換 (body.pool-forest) */
 body.pool-forest{background:radial-gradient(circle at 50% 0%,#1e463a 0%,#102921 54%,#07130f 100%);color:#f3ede0}
 body.pool-forest .star-mote{background:radial-gradient(circle,#f3ede0 0%,rgba(212,182,121,.88) 55%,transparent 100%)}
@@ -128,7 +127,6 @@ body.pool-forest .dex-puller-tag{background:rgba(212,182,121,.2);color:#f3ede0;b
 body.pool-forest .redeem-input{border-color:#6b8f78;background:#0a1c16}
 body.pool-forest .redeem-submit-btn{background:linear-gradient(135deg,#6b8f78,#1e463a);border:1px solid #d4b679;box-shadow:0 6px 18px rgba(30,70,58,.42)}
 body.pool-forest .gacha-toast{background:rgba(12,32,26,.96);border-color:rgba(212,182,121,.88);color:#f3ede0}
-
 
 /* 第四彈：花魂覺醒（柔曜黑曜 × 霧銀灰階雙色流光 × 香檳暖金星盤）主題切換 (body.pool-awakening) */
 body.pool-awakening{background:linear-gradient(96deg,#14111c 0%,#1d1929 44%,#2c283b 56%,#565266 100%);color:#f8f6ff}
@@ -554,10 +552,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261217_v1">
+<link rel="stylesheet" href="site-menu.css?v=20261217_v2">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261217_v1";
+const SITE_VERSION = "20261217_v2";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -585,8 +583,8 @@ const SITE_VERSION = "20261217_v1";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261217_v1"></script>
-<script src="leaderboard-config.js?v=20261217_v1"></script>
+<script src="site-menu.js?v=20261217_v2"></script>
+<script src="leaderboard-config.js?v=20261217_v2"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -694,7 +692,6 @@ const SITE_VERSION = "20261217_v1";
     </div>
 </div>
 
-
 <style>
 .recycle-status-inline{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(253,224,71,.45);color:#fef08a;font-size:.76rem;font-weight:900}
 .reveal-recycle-btn{margin-top:9px;width:100%;padding:9px 14px;border-radius:14px;border:1.5px solid #fda4af;background:linear-gradient(135deg,#e11d48,#9d174d);color:#fff;font-size:.86rem;font-weight:900;cursor:pointer;box-shadow:0 5px 15px rgba(225,29,72,.35);transition:.2s}
@@ -742,10 +739,10 @@ const SITE_VERSION = "20261217_v1";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261217_v1"></script>
+<script src="menu-sync.js?v=20261217_v2"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261217_v1";
+const GACHA_CARD_VER = "20261217_v2";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -953,7 +950,7 @@ const GUILD_MEMBERS = [
     "香香", "阿然", "烏拉", "獅獅", "克咪", "寶哥", "STORM", "阿龍","歐森","喵來"
 ];
 
-const DEFAULT_CARD_WEIGHT = 100; // 未標註 _w 權重時的預設值（支援千分比，例如總和 1000 時 w15 = 15‰ = 1.5%）
+const DEFAULT_CARD_WEIGHT = 100;
 
 const FALLBACK_GACHA_CARDS = [
     { id: "c01", name: "花間神秘卡 #01", weight: 80,  img: "" },
@@ -984,14 +981,12 @@ function parseGachaFilename(fileName) {
     let order = 999999;
     let weight = DEFAULT_CARD_WEIGHT;
 
-    // 1. 解析開頭排序編號（例如 01_夜櫻百百_w15）
     const orderMatch = base.match(/^(\d+)[_\-\s]+(.+)$/);
     if (orderMatch) {
         order = parseInt(orderMatch[1], 10);
         base = orderMatch[2].trim();
     }
 
-    // 2. 解析結尾權重 _w數字（支援 _w0 停抽與千分比整數/小數，例如 _w0、_w5、_w150、_w2.5）
     const weightMatch = base.match(/^(.*?)[_\-\s]*[wW](\d+(?:\.\d+)?)$/);
     if (weightMatch && weightMatch[1].trim()) {
         const parsedW = parseFloat(weightMatch[2]);
@@ -1084,7 +1079,6 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
         }
     } catch (e) {}
 
-    // 若遠端暫時無法連線，優先使用上次成功掃描到的真實卡片清單
     try {
         const cachedCards = JSON.parse(localStorage.getItem(GACHA_CARDS_FALLBACK_KEY) || "null");
         if (cachedCards && typeof cachedCards === "object") {
@@ -1107,11 +1101,11 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
 const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v3";
 const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
-const GACHA_RESET_HOURS = [0, 8, 12, 20]; // 每日四次重置：00:00、08:00、12:00、20:00（台北時間）
-const DEFAULT_DAILY_MILESTONE_ENABLED = true;  // 每日抽滿 3 次贈 1 抽顯示開關（已恢復開啟，並自動跟隨後端試算表即時設定）
-const DEFAULT_POOL2_ENABLED = false;           // 第二彈卡池開關（預設隱藏，實際自動跟隨後端試算表一鍵開關）
-const DEFAULT_POOL3_ENABLED = false;           // 第三彈「🌿 秘境森語」卡池開關（預設隱藏，實際自動跟隨後端試算表一鍵開關；支援 ?previewPool3=1 預覽）
-const DEFAULT_POOL4_ENABLED = true;            // 第四彈「🔮 花魂覺醒」卡池開關（預設顯示 3D 拆包卡包；實際自動跟隨後端試算表一鍵開關）
+const GACHA_RESET_HOURS = [0, 8, 12, 20];
+const DEFAULT_DAILY_MILESTONE_ENABLED = true;
+const DEFAULT_POOL2_ENABLED = false;
+const DEFAULT_POOL3_ENABLED = false;
+const DEFAULT_POOL4_ENABLED = true;
 
 function getTaipeiNowParts(dateObj = new Date()) {
     try {
@@ -1214,7 +1208,6 @@ function fetchClientIpOnce() {
                 }
             }
         } catch (e) {
-            // 查詢 IP 失敗或逾時時靜默略過，不影響正常抽卡
         } finally {
             if (timer) clearTimeout(timer);
         }
@@ -1341,6 +1334,7 @@ function loadLocalDailyLock() {
         const raw = JSON.parse(localStorage.getItem(LOCAL_DAILY_LOCK_KEY) || "null");
         if (raw && typeof raw === "object") {
             const savedBonus = (raw.bonusByMember && typeof raw.bonusByMember === "object") ? raw.bonusByMember : {};
+            const savedRecycle = (raw.recycleByMember && typeof raw.recycleByMember === "object") ? raw.recycleByMember : {};
             const savedMilestoneEnabled = (typeof raw.dailyMilestoneEnabled === "boolean") ? raw.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED;
             const savedPool2Enabled = (typeof raw.pool2Enabled === "boolean") ? raw.pool2Enabled : DEFAULT_POOL2_ENABLED;
             const savedPool3Enabled = (typeof raw.pool3Enabled === "boolean") ? raw.pool3Enabled : DEFAULT_POOL3_ENABLED;
@@ -1355,7 +1349,7 @@ function loadLocalDailyLock() {
                     nextResetLabel: curSlot.nextResetLabel,
                     byMember: (sameSlot && raw.byMember && typeof raw.byMember === "object") ? raw.byMember : {},
                     bonusByMember: savedBonus,
-                    recycleByMember: (raw.recycleByMember && typeof raw.recycleByMember === "object") ? raw.recycleByMember : {},
+                    recycleByMember: savedRecycle,
                     dailyMilestoneEnabled: savedMilestoneEnabled,
                     pool2Enabled: savedPool2Enabled,
                     pool3Enabled: savedPool3Enabled,
@@ -1372,6 +1366,7 @@ function loadLocalDailyLock() {
                 nextResetLabel: curSlot.nextResetLabel,
                 byMember: {},
                 bonusByMember: savedBonus,
+                recycleByMember: savedRecycle,
                 dailyMilestoneEnabled: savedMilestoneEnabled,
                 pool2Enabled: savedPool2Enabled,
                 pool3Enabled: savedPool3Enabled,
@@ -1389,6 +1384,7 @@ function loadLocalDailyLock() {
         nextResetLabel: curSlot.nextResetLabel,
         byMember: {},
         bonusByMember: {},
+        recycleByMember: {},
         dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
         pool2Enabled: DEFAULT_POOL2_ENABLED,
         pool3Enabled: DEFAULT_POOL3_ENABLED,
@@ -1482,7 +1478,6 @@ function getMemberDailyProgress(nick) {
             rewarded: Boolean(p.rewarded)
         };
     }
-    // 本機即時推算（若後端資料尚未同步完畢）
     const slotSet = {};
     if (cloudState && Array.isArray(cloudState.logs)) {
         cloudState.logs.forEach(entry => {
@@ -1511,12 +1506,10 @@ function getDrawAvailability(nick) {
     const extraCount = getMemberExtraDraws(cleanNick);
     const deviceLockedByOther = Boolean(devRec && devRec.member !== cleanNick);
 
-    // 1. 本時段免費 1 抽仍維持同裝置鎖（防止同裝置無限切換暱稱白嫖免費抽）
     if (!slotPulled && !devRec) {
         return { canDraw: true, mode: "slot", reason: "OK", extraCount, deviceLockedByOther: false, forceExtra: false };
     }
 
-    // 2. 只要該成員擁有「額外獲得次數」，一律開放抽卡（不受時段與同裝置鎖限制）
     if (extraCount > 0) {
         return {
             canDraw: true,
@@ -1528,7 +1521,6 @@ function getDrawAvailability(nick) {
         };
     }
 
-    // 3. 無額外獲得次數時，維持原本的同裝置鎖／本時段已抽提示
     if (deviceLockedByOther) {
         return { canDraw: false, mode: "none", reason: "DEVICE_LOCKED", devRec, extraCount: 0 };
     }
@@ -1568,7 +1560,6 @@ function findDexRecord(dexObj, cardId) {
 function getVisibleDexCards(poolId = activePoolId) {
     const pid = normalizePoolId(poolId);
     const dexObj = getPoolDex(pid);
-    // 權重 > 0 的卡片全部顯示；權重為 0（_w0 停抽）的卡片僅在已解鎖時保留於該卡池圖鑑展示
     return getPoolCards(pid).filter(c => Number(c.weight) > 0 || Boolean(findDexRecord(dexObj, c.id)));
 }
 
@@ -1611,7 +1602,6 @@ function applyServerState(data) {
             }
         });
     } else {
-        // 向下相容：若後端尚未更新，依每筆抽卡時間自動歸類為本時段
         normLogs.forEach(entry => {
             if (String(entry.source || "").trim() === "額外獲得") return;
             if (entry.member && entry.slotKey === activeSlotKey && !normByMember[entry.member]) {
@@ -1708,7 +1698,6 @@ function applyServerState(data) {
         logs: normLogs,
         dexByPool: normDexByPool
     };
-    // 完全以試算表回傳資料為準，同步覆寫本機快取
     saveLocalDailyLock(cloudState);
     return true;
 }
@@ -1734,12 +1723,8 @@ async function postCloudGachaSummon(member, card, forceExtra = false, poolId = a
     if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
         return { ok: false, error: "NO_API_URL" };
     }
-    let clientIp = cachedClientIp;
-    if (!clientIp) {
-        clientIp = await Promise.race([
-            fetchClientIpOnce(),
-            new Promise(resolve => setTimeout(() => resolve(""), 1200))
-        ]);
+    if (!cachedClientIp) {
+        fetchClientIpOnce();
     }
     const res = await fetch(apiUrl, {
         method: "POST",
@@ -1752,7 +1737,7 @@ async function postCloudGachaSummon(member, card, forceExtra = false, poolId = a
             cardName: card.name,
             poolId: normalizePoolId(poolId),
             forceExtra: Boolean(forceExtra),
-            ip: clientIp || ""
+            ip: cachedClientIp || ""
         })
     });
     return await res.json();
@@ -1864,25 +1849,21 @@ function applyPoolTheme(poolId = activePoolId) {
 
 function pickBestDefaultPoolId() {
     const poolOrder = ["pool1", "pool2", "pool3", "pool4"];
-    // 1. 優先挑選「已開放 + 有可抽卡片 + 尚未集滿全圖鑑」的第一個卡池（例如第一彈已抽完時自動跳第二彈）
     for (const pid of poolOrder) {
         if (isPoolAllowedNow(pid) && hasDrawableCards(pid) && !isFullDexCompleted(pid)) {
             return pid;
         }
     }
-    // 2. 若有卡池的所有可抽卡片都已集滿，退而挑選「已開放 + 尚未集滿」的卡池（例如新卡池敬請期待）
     for (const pid of poolOrder) {
         if (isPoolAllowedNow(pid) && !isFullDexCompleted(pid)) {
             return pid;
         }
     }
-    // 3. 若全部已開放卡池皆已集滿，保留目前合法卡池或預設第一彈
     return isPoolAllowedNow(activePoolId) ? activePoolId : "pool1";
 }
 
 function autoSelectDefaultPool(isInitialLoad = false) {
     if (isSummoning || dragState) return;
-    // 若使用者在本分頁已手動點選切換過特定卡池，背景自動同步時尊重使用者選擇；但每次重新開啟網頁時一律自動導向尚未抽完的卡池
     if (!isInitialLoad && userManuallySelectedPool) return;
     if (isPoolAllowedNow(activePoolId) && hasDrawableCards(activePoolId) && !isFullDexCompleted(activePoolId)) {
         return;
@@ -1929,12 +1910,8 @@ async function postCloudGachaRedeem(member, code) {
     if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
         return { ok: false, message: "後端連線尚未設定。" };
     }
-    let clientIp = cachedClientIp;
-    if (!clientIp) {
-        clientIp = await Promise.race([
-            fetchClientIpOnce(),
-            new Promise(resolve => setTimeout(() => resolve(""), 1200))
-        ]);
+    if (!cachedClientIp) {
+        fetchClientIpOnce();
     }
     const res = await fetch(apiUrl, {
         method: "POST",
@@ -1944,7 +1921,7 @@ async function postCloudGachaRedeem(member, code) {
             type: "gacha_redeem",
             member: member,
             code: code,
-            ip: clientIp || ""
+            ip: cachedClientIp || ""
         })
     });
     return await res.json();
@@ -2016,14 +1993,12 @@ async function submitRedeemCode() {
     }
 }
 
-// 只在開啟頁面時執行一次，把全體成員今日狀態與圖鑑一次載入
 async function loadAllMembersStateOnInit() {
     isInitialLoading = true;
     try {
         const data = await fetchCloudGachaState();
         applyServerState(data);
     } catch (e) {
-        // 網路異常時安靜使用本機已合併狀態，不跳出制式錯誤
     } finally {
         isInitialLoading = false;
         applyPoolTheme(activePoolId);
@@ -2058,7 +2033,6 @@ function populateMemberSelect() {
         }).join('');
 }
 
-// 切換公會成員時直接讀取記憶體內的最新全體狀態，不再重複發送同步請求
 function onMemberChange() {
     const sel = document.getElementById('memberSelect');
     const nick = sel ? String(sel.value || "").trim() : "";
@@ -2103,7 +2077,6 @@ function applyGateProgress(ratio, instant = false) {
         const slotEl = cardEl.parentElement;
         let maxSlideY = 74;
         if (gateEl && slotEl) {
-            // 計算卡片底邊精準對齊外門最底部的位移量
             maxSlideY = Math.max(40, gateEl.clientHeight - slotEl.offsetTop - slotEl.offsetHeight);
         }
         const startY = -36;
@@ -2122,19 +2095,15 @@ function applyGateProgress(ratio, instant = false) {
     }
 }
 
-
-// =========================================================================
-// ★ 第四彈《花魂覺醒》專屬：v9 3D 可轉動卡包 ＋ 橫向沿線無鋸齒撕開引擎
-// =========================================================================
 const V9_PACK_ENGINE = (() => {
     const LOGICAL_W = 300;
     const LOGICAL_H = 450;
     const TOP_PAD = 32;
     const TOTAL_LOGICAL_H = LOGICAL_H + TOP_PAD;
-    const SEAM_RATIO = 0.132;        // 13.2% 封口撕裂線
-    const TEAR_HIT_MAX_RATIO = 0.19; // 頂部 19% 為撕開熱區，其餘為 3D 轉動端詳
-    const EDGE_START_ZONE = 0.22;    // 必須從左側 22% 以內或右側 78% 以外起撕
-    const COMPLETE_THRESHOLD = 0.96; // 必須一路撕到 >= 96% 才正式打開
+    const SEAM_RATIO = 0.132;
+    const TEAR_HIT_MAX_RATIO = 0.19;
+    const EDGE_START_ZONE = 0.22;
+    const COMPLETE_THRESHOLD = 0.96;
 
     const packArtCanvas = document.createElement('canvas');
     packArtCanvas.width = 600;
@@ -2144,14 +2113,13 @@ const V9_PACK_ENGINE = (() => {
 
     let rafId = null;
     let isDragging = false;
-    let interactionMode = null; // 'tear' | 'rotate'
+    let interactionMode = null;
     let activePointerId = null;
     let isOpened = false;
 
-    // 雙向撕開狀態：tearDir = 'ltr'（左→右）或 'rtl'（右→左）
     let tearDir = null;
-    let tearSpan = 0;       // 0 ~ 1：目前已撕開的封口長度比例
-    let targetTearSpan = 0; // 0 ~ 1：目標撕開長度比例
+    let tearSpan = 0;
+    let targetTearSpan = 0;
     let lastMoveX = 0;
     let lastMoveTime = 0;
     let lastAudioStep = 0;
@@ -2267,15 +2235,15 @@ const V9_PACK_ENGINE = (() => {
             const osc = audioCtx.createOscillator();
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(220, now);
-            osc.frequency.exponentialRampToValueAtTime(660, now + 0.72);
+            osc.frequency.exponentialRampToValueAtTime(660, now + 0.55);
             const gain = audioCtx.createGain();
             gain.gain.setValueAtTime(0.01, now);
-            gain.gain.linearRampToValueAtTime(0.11, now + 0.48);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+            gain.gain.linearRampToValueAtTime(0.11, now + 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(now);
-            osc.stop(now + 0.77);
+            osc.stop(now + 0.6);
         } catch (e) {}
     }
 
@@ -2287,15 +2255,15 @@ const V9_PACK_ENGINE = (() => {
             freqs.forEach((f, idx) => {
                 const osc = audioCtx.createOscillator();
                 osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-                osc.frequency.setValueAtTime(f, now + idx * 0.035);
+                osc.frequency.setValueAtTime(f, now + idx * 0.03);
                 const g = audioCtx.createGain();
-                g.gain.setValueAtTime(0.001, now + idx * 0.035);
-                g.gain.linearRampToValueAtTime(0.11, now + idx * 0.035 + 0.04);
-                g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.035 + 0.85);
+                g.gain.setValueAtTime(0.001, now + idx * 0.03);
+                g.gain.linearRampToValueAtTime(0.11, now + idx * 0.03 + 0.03);
+                g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.03 + 0.7);
                 osc.connect(g);
                 g.connect(audioCtx.destination);
-                osc.start(now + idx * 0.035);
-                osc.stop(now + idx * 0.035 + 0.88);
+                osc.start(now + idx * 0.03);
+                osc.stop(now + idx * 0.03 + 0.72);
             });
         } catch (e) {}
     }
@@ -2504,7 +2472,7 @@ const V9_PACK_ENGINE = (() => {
         const rect = stageEl ? stageEl.getBoundingClientRect() : null;
         const cx = rect ? (rect.left + rect.width / 2) : (window.innerWidth / 2);
         const cy = rect ? (rect.top + rect.height / 2) : (window.innerHeight / 2);
-        const total = isNewUnlock ? 130 : 95;
+        const total = isNewUnlock ? 110 : 80;
 
         for (let i = 0; i < total; i++) {
             const angle = Math.random() * Math.PI * 2;
@@ -2518,7 +2486,7 @@ const V9_PACK_ENGINE = (() => {
                 size: 4 + Math.random() * 6,
                 color: col,
                 alpha: 1,
-                decay: 0.012 + Math.random() * 0.012,
+                decay: 0.014 + Math.random() * 0.012,
                 rot: Math.random() * Math.PI * 2,
                 vRot: (Math.random() - 0.5) * 0.16,
                 gravity: 0.08,
@@ -2610,7 +2578,6 @@ const V9_PACK_ENGINE = (() => {
         }
     }
 
-    // 計算雙向微縫區間 [slitStartX, slitEndX] 與各 x 座標的微掀高度（最靠近起撕邊緣最高 5.5px，往撕開尖端平滑收合為 0px）
     function getSlitRange(span, dir) {
         const len = Math.max(0, Math.min(1, span)) * LOGICAL_W;
         if (len <= 0.5) return { startX: 0, endX: 0, len: 0 };
@@ -2649,7 +2616,6 @@ const V9_PACK_ENGINE = (() => {
         const tiltNormX = rotY / 24;
         const tiltNormY = rotX / 16;
 
-        // A. 微縫撕開時顯示金屬鋁箔內袋與內部卡片頂緣
         if (len > 0.5) {
             ctx.save();
             ctx.beginPath();
@@ -2686,7 +2652,6 @@ const V9_PACK_ENGINE = (() => {
             ctx.restore();
         }
 
-        // B. 下層主卡包本體 + 3D 銀紫全息動態鏡面掃光
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, seamY, LOGICAL_W, LOGICAL_H - stripH);
@@ -2727,7 +2692,6 @@ const V9_PACK_ENGINE = (() => {
             ctx.restore();
         }
 
-        // C. 上封條：未撕到底前依撕開方向微掀；撕斷後飛向右上淡出
         ctx.save();
         if (slashFX.active) {
             ctx.globalAlpha = Math.max(0, slashFX.stripAlpha);
@@ -2764,7 +2728,6 @@ const V9_PACK_ENGINE = (() => {
         }
         ctx.restore();
 
-        // D. 未開包且未觸控時的「緩慢由左而右隱約微光提示」（約 3.8 秒週期，無箭頭）
         if (!isOpened && !isDragging && tearSpan < 0.01 && hasDrawableCards("pool4") && !isFullDexCompleted("pool4")) {
             const cycleMs = 3800;
             const phase = (nowMs % cycleMs) / cycleMs;
@@ -2799,7 +2762,6 @@ const V9_PACK_ENGINE = (() => {
             }
         }
 
-        // E. 撕到底瞬間的橫向能量光刃
         if (slashFX.active && slashFX.progress < 1) {
             const p = slashFX.progress;
             const alpha = Math.sin(p * Math.PI);
@@ -2856,11 +2818,11 @@ const V9_PACK_ENGINE = (() => {
             }
 
             if (slashFX.active) {
-                slashFX.progress = Math.min(1, slashFX.progress + 0.045);
-                slashFX.stripX += 5.2;
-                slashFX.stripY -= 4.4;
-                slashFX.stripRot += 0.022;
-                slashFX.stripAlpha -= 0.036;
+                slashFX.progress = Math.min(1, slashFX.progress + 0.06);
+                slashFX.stripX += 6.2;
+                slashFX.stripY -= 5.2;
+                slashFX.stripRot += 0.026;
+                slashFX.stripAlpha -= 0.045;
             }
 
             renderPackCanvas(nowMs);
@@ -2930,7 +2892,6 @@ const V9_PACK_ENGINE = (() => {
             const isLeftEdgeStart = lx <= LOGICAL_W * EDGE_START_ZONE;
             const isRightEdgeStart = lx >= LOGICAL_W * (1 - EDGE_START_ZONE);
 
-            // 點在頂部封口線且起點在「左側邊緣」或「右側邊緣」才進入雙向撕開模式
             if (packLocalY <= tearZoneLimitY && (isLeftEdgeStart || isRightEdgeStart)) {
                 if (isFullDexCompleted("pool4")) {
                     showToast("🔮 第四彈「花魂覺醒」全圖鑑已集滿！敬請期待新卡登場～");
@@ -2979,7 +2940,6 @@ const V9_PACK_ENGINE = (() => {
                         : '⬅️ 從右側起撕，沿頂部封口線一路向左劃到底拆封...';
                 }
             } else {
-                // 點在主包身或封口中間區域：僅 3D 轉動端詳卡包，避免誤觸開包
                 isDragging = true;
                 activePointerId = e.pointerId;
                 interactionMode = 'rotate';
@@ -3208,7 +3168,7 @@ const V9_PACK_ENGINE = (() => {
     function triggerStage2SinkAndAstralCharge() {
         const wrapper = document.getElementById('pack3DWrapper');
         if (wrapper) {
-            wrapper.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease';
+            wrapper.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
             wrapper.style.transform = 'translateY(88px) scale(0.92)';
             wrapper.style.opacity = '0';
         }
@@ -3224,18 +3184,18 @@ const V9_PACK_ENGINE = (() => {
             let petalsHtml = '';
             for (let i = 0; i < 16; i++) {
                 const ang = Math.round((360 / 16) * i + (Math.random() * 14 - 7));
-                const dur = (1.05 + Math.random() * 0.45).toFixed(2);
-                const delay = (-Math.random() * 1.1).toFixed(2);
+                const dur = (0.75 + Math.random() * 0.3).toFixed(2);
+                const delay = (-Math.random() * 0.8).toFixed(2);
                 petalsHtml += `<span class="vortex-petal" style="--ang:${ang}deg;--dur:${dur}s;--delay:${delay}s"></span>`;
             }
 
             arena.innerHTML = `
                 <div class="seal-glow summon-hot"></div>
                 <div class="summon-charge-stage" id="summonChargeStage">
-                    <div class="magic-ring-outer" style="opacity:1;animation:ringSpinCW 2.4s linear infinite"></div>
-                    <div class="magic-ring-inner" style="opacity:1;animation:ringSpinCCW 1.8s linear infinite"></div>
-                    <div class="charge-card-wrap" id="chargeCardWrap">
-                        <div class="charge-card-3d">
+                    <div class="magic-ring-outer" style="opacity:1;animation:ringSpinCW 1.5s linear infinite"></div>
+                    <div class="magic-ring-inner" style="opacity:1;animation:ringSpinCCW 1.1s linear infinite"></div>
+                    <div class="charge-card-wrap" id="chargeCardWrap" style="animation:none">
+                        <div class="charge-card-3d" style="animation:cardSpin3D 0.65s linear infinite">
                             <img src="${poolCfg.cardBack}" data-pool-id="pool4" alt="第四彈花魂覺醒卡背"
                                 onerror="fallbackCardBack(this)">
                         </div>
@@ -3243,7 +3203,7 @@ const V9_PACK_ENGINE = (() => {
                     <div class="summon-petal-vortex">${petalsHtml}</div>
                 </div>
             `;
-        }, 360);
+        }, 180);
     }
 
     function triggerStage3SupernovaReveal(isNewUnlock) {
@@ -3439,18 +3399,18 @@ function mountSummonChargeStage(poolId = activePoolId) {
     let petalsHtml = '';
     for (let i = 0; i < 16; i++) {
         const ang = Math.round((360 / 16) * i + (Math.random() * 14 - 7));
-        const dur = (1.05 + Math.random() * 0.45).toFixed(2);
-        const delay = (-Math.random() * 1.1).toFixed(2);
+        const dur = (0.75 + Math.random() * 0.3).toFixed(2);
+        const delay = (-Math.random() * 0.8).toFixed(2);
         petalsHtml += `<span class="vortex-petal" style="--ang:${ang}deg;--dur:${dur}s;--delay:${delay}s"></span>`;
     }
 
     arena.innerHTML = `
         <div class="seal-glow summon-hot"></div>
         <div class="summon-charge-stage" id="summonChargeStage">
-            <div class="magic-ring-outer"></div>
-            <div class="magic-ring-inner"></div>
-            <div class="charge-card-wrap" id="chargeCardWrap">
-                <div class="charge-card-3d">
+            <div class="magic-ring-outer" style="opacity:1;animation:ringSpinCW 1.5s linear infinite"></div>
+            <div class="magic-ring-inner" style="opacity:1;animation:ringSpinCCW 1.1s linear infinite"></div>
+            <div class="charge-card-wrap" id="chargeCardWrap" style="animation:none">
+                <div class="charge-card-3d" style="animation:cardSpin3D 0.65s linear infinite">
                     <img src="${poolCfg.cardBack}" data-pool-id="${poolCfg.id}" alt="${poolCfg.shortLabel}蓄力卡背"
                         onerror="fallbackCardBack(this)">
                 </div>
@@ -3491,7 +3451,6 @@ function buildRevealBurstHtml(isNewUnlock = false) {
     html += '</div>';
     return html;
 }
-
 
 async function completePackTearSummon(nick) {
     if (isSummoning) return;
@@ -3536,16 +3495,10 @@ async function completePackTearSummon(nick) {
     }
     if (hintEl) hintEl.textContent = '✨ 銀紫星芒共鳴中，卡片即將華麗登場...';
 
-    // 第一階段：上封條扯斷飛出 + 橫向光刃 + 微震
     V9_PACK_ENGINE.triggerStage1SnapSlash();
-    // 第二階段 (280ms)：卡包下沉淡出 + 3D 卡背升起並高速旋轉蓄力
     setTimeout(() => {
         if (isSummoning) V9_PACK_ENGINE.triggerStage2SinkAndAstralCharge();
-    }, 280);
-
-    if (Date.now() - lastCardsSyncAt > 90000) {
-        await loadGachaCardsFromGitHub(false);
-    }
+    }, 140);
 
     const chosen = pickWeightedCard(targetPoolId);
     if (!chosen) {
@@ -3568,7 +3521,7 @@ async function completePackTearSummon(nick) {
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
 
-    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
+    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 1100));
     const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra, targetPoolId).catch(() => null);
     const [resData] = await Promise.all([apiPromise, minAnimPromise]);
 
@@ -3664,7 +3617,6 @@ async function completePackTearSummon(nick) {
         saveDevicePullRecordToday(nick, chosen.name);
     }
 
-    // 第三階段高潮衝刺：3D 旋轉卡片加速發光衝刺（新卡觸發黃金星芒超載）-> 超新星閃光 -> 卡片正面華麗登場
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) {
         chargeWrap.classList.add('climax');
@@ -3679,8 +3631,8 @@ async function completePackTearSummon(nick) {
         hintEl.textContent = isNewUnlock ? '✨ NEW！全新圖鑑星芒共鳴爆發中！' : '🔮 銀紫星芒綻放！';
     }
 
-    const climaxDelay = isNewUnlock ? 420 : 240;
-    const flashDelay = isNewUnlock ? 270 : 230;
+    const climaxDelay = isNewUnlock ? 210 : 120;
+    const flashDelay = isNewUnlock ? 140 : 120;
 
     setTimeout(() => {
         V9_PACK_ENGINE.triggerStage3SupernovaReveal(isNewUnlock);
@@ -3719,14 +3671,14 @@ async function completePackTearSummon(nick) {
             if (dailyBonusGranted) {
                 setTimeout(() => {
                     showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
-                }, isNewUnlock ? 1600 : 0);
+                }, isNewUnlock ? 900 : 0);
             }
 
             if (flash) {
                 setTimeout(() => {
                     flash.classList.remove('active');
                     flash.classList.remove('is-new-flash');
-                }, isNewUnlock ? 340 : 260);
+                }, isNewUnlock ? 160 : 140);
             }
         }, flashDelay);
     }, climaxDelay);
@@ -3746,7 +3698,7 @@ async function completeSingleCardSummon(nick) {
     if (!hasDrawableCards(targetPoolId)) {
         mountGrandGate();
         refreshUI();
-        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡包準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
         return;
     }
     const slotInfo = getActiveSlotInfo();
@@ -3775,23 +3727,17 @@ async function completeSingleCardSummon(nick) {
     }
     if (hintEl) hintEl.textContent = '✨ 卡片旋舞共鳴中，即將揭曉...';
 
-    // 立即切入「花間夜櫻 3D 懸浮旋轉蓄力」演出，與雲端寫入並行執行，自然消化等待時間
     mountSummonChargeStage(targetPoolId);
-
-    if (Date.now() - lastCardsSyncAt > 90000) {
-        await loadGachaCardsFromGitHub(false);
-    }
 
     const chosen = pickWeightedCard(targetPoolId);
     if (!chosen) {
         isSummoning = false;
         mountGrandGate();
         refreshUI();
-        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡池準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡包準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
         return;
     }
     const today = getTodayKey();
-    // 趁 3D 旋轉蓄力期間預先載入抽中卡片，揭曉瞬間就能直接取得正確橫直比例不閃跳
     let preloadedOrientation = "";
     if (chosen && chosen.img && chosen.img.trim()) {
         const preImg = new Image();
@@ -3802,7 +3748,7 @@ async function completeSingleCardSummon(nick) {
         };
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
-    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 2250));
+    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 1100));
     const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra, targetPoolId).catch(() => null);
 
     const [resData] = await Promise.all([apiPromise, minAnimPromise]);
@@ -3846,7 +3792,6 @@ async function completeSingleCardSummon(nick) {
     if (resData && resData.ok && resData.state) {
         applyServerState(resData.state);
     } else {
-        // 若後端暫時未回傳 state，本機先同步狀態確保 UI 一致
         const activeAfter = getActiveSlotInfo();
         cloudState.slotKey = activeAfter.slotKey;
         cloudState.slotLabel = activeAfter.slotLabel;
@@ -3899,7 +3844,6 @@ async function completeSingleCardSummon(nick) {
         saveDevicePullRecordToday(nick, chosen.name);
     }
 
-    // 高潮衝刺：全新未解鎖觸發「黄金星芒超載＋聖光放射＋衝擊波」專屬特效；已解鎖維持櫻吹雪揭曉
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) {
         chargeWrap.classList.add('climax');
@@ -3914,8 +3858,8 @@ async function completeSingleCardSummon(nick) {
         hintEl.textContent = isNewUnlock ? '✨ NEW！全新圖鑑星芒共鳴爆發中！' : '🌸 櫻光綻放！';
     }
 
-    const climaxDelay = isNewUnlock ? 420 : 240;
-    const flashDelay = isNewUnlock ? 270 : 230;
+    const climaxDelay = isNewUnlock ? 210 : 120;
+    const flashDelay = isNewUnlock ? 140 : 120;
 
     setTimeout(() => {
         const flash = document.getElementById('flashOverlay');
@@ -3952,14 +3896,14 @@ async function completeSingleCardSummon(nick) {
             if (dailyBonusGranted) {
                 setTimeout(() => {
                     showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
-                }, isNewUnlock ? 1600 : 0);
+                }, isNewUnlock ? 900 : 0);
             }
 
             if (flash) {
                 setTimeout(() => {
                     flash.classList.remove('active');
                     flash.classList.remove('is-new-flash');
-                }, isNewUnlock ? 340 : 260);
+                }, isNewUnlock ? 160 : 140);
             }
         }, flashDelay);
     }, climaxDelay);
@@ -4040,7 +3984,7 @@ function refreshUI() {
         if (!isSummoning && !justRevealed) {
             titleEl.textContent = activeCfg.openingMode === "pack_tear_v9"
                 ? '✨ 先點選公會暱稱，再沿卡包頂部微光線向右劃到底拆封 ✨'
-                : '✨ 先點選公會暱稱，再按住大門往下拖曳滑動 ✨';
+                : '✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨';
             if (hintEl) hintEl.textContent = activeCfg.openingMode === "pack_tear_v9"
                 ? '👉 按住包身可 3D 轉動 · 從左邊劃到右邊，或從右邊劃到左邊即可拆封'
                 : '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）';
@@ -4091,7 +4035,6 @@ function refreshUI() {
         }
     }
 
-    // 更新各卡池分頁上的各自圖鑑進度徽章（未上傳卡圖時顯示「敬請期待」）
     ["pool1", "pool2", "pool3", "pool4"].forEach(pid => {
         const list = getVisibleDexCards(pid);
         const dexMap = getPoolDex(pid);
@@ -4116,7 +4059,6 @@ function refreshUI() {
     if (!cloudState.logs || !cloudState.logs.length) {
         logList.innerHTML = `<div class="log-empty">🌸 今天還沒有成員抽卡喔，快選暱稱來抽今天第一張花間小卡吧！</div>`;
     } else {
-        // 找出今日各卡池每張卡片最早一次由首位發現者解鎖的紀錄索引（logs 為新到舊排列，最後一筆符合者即最早解鎖）
         const firstUnlockLogIdx = new Set();
         const seenUnlockKeys = new Set();
         for (let idx = cloudState.logs.length - 1; idx >= 0; idx--) {
@@ -4171,7 +4113,6 @@ function adaptRevealCardOrientation(img) {
         cardEl.classList.add('is-square');
     }
 }
-
 
 const RECYCLE_THRESHOLD = 10;
 let pendingRecycleCtx = null;
@@ -4616,10 +4557,8 @@ window.addEventListener('DOMContentLoaded', async function() {
         }
     };
 
-    // 停留在頁面跨過重置時段（00:00 / 08:00 / 12:00 / 20:00）時自動解鎖大門
     setInterval(() => { syncIfNeeded(false); }, 30000);
 
-    // 手機 Safari 從背景切回或從快取恢復分頁時自動同步最新卡池與時段
     window.addEventListener('pageshow', (e) => {
         if (e.persisted) syncIfNeeded(true);
     });

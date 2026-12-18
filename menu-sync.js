@@ -2,13 +2,11 @@
 (function(){
     const GITHUB_OWNER = "qscxz19920516";
     const GITHUB_REPO = "Kakan";
-    const SITE_VER = "20261217_v1";
+    const SITE_VER = "20261217_v2";
     const TREE_CACHE_KEY = "huajian_kakan_raw_tree_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const CACHE_KEY = "huajian_kakan_series_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const EXCLUDED_FOLDERS = new Set([".github", "assets", "css", "js", "images", "img", "fonts", "職業", "職業介紹", "小卡", "小卡圖鑑", "角色圖鑑", "腳色圖鑑", "card", "cards", "御神籤", "遊戲攻略", "小說", "花間夜櫻抽卡", "花間夜櫻抽卡2", "花間夜櫻抽卡3", "花間夜櫻抽卡4"]);
 
-    // ★ 1.【手動置頂＋顯示 NEW 標籤】
-    // 寫在這裡的系列會「排在最上面」且旁邊自動顯示粉紅色 NEW 徽章（寫資料夾全名或簡稱皆可）
     const PINNED_NEW_SERIES = [
         "花間 × 水果精靈",
         "花間 × 女裝大佬",
@@ -23,7 +21,6 @@
         "花間 × 約會大作戰"
     ];
 
-    // ★ 2.【一般系列自訂排序】（接在置頂 NEW 系列之後，未列入的會照名稱排在後面）
     const SERIES_SORT_ORDER = [
         "花間 × 上弦",
         "花間 × 玩偶套裝",
@@ -184,7 +181,7 @@
 
     const MANIFEST_FILE = "repo-tree.json";
     const TREE_FALLBACK_KEY = "huajian_kakan_tree_fallback_v2_" + GITHUB_OWNER + "_" + GITHUB_REPO;
-    const TREE_TTL_MS = 60 * 1000; // 讀取靜態 repo-tree.json 零 API 限流，60 秒自動刷新分頁快取
+    const TREE_TTL_MS = 60 * 1000;
 
     async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -202,8 +199,6 @@
 
     async function fetchStaticManifest() {
         const ts = Date.now();
-        // 同時讀取 GitHub Pages 同源檔與 raw.githubusercontent.com，取 generatedAt 較新的版本
-        // 即使 GitHub Pages 尚未重新部署完成，也能即時拿到 GitHub Actions 剛更新好的清單，完全不打 api.github.com
         const candidates = [
             `${MANIFEST_FILE}?_=${ts}`,
             `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${MANIFEST_FILE}?_=${ts}`
@@ -244,7 +239,6 @@
             } catch (e) {}
         }
 
-        // 離線或休眠斷網時直接回傳本機備份，避免背景一直噴連線失敗紅字
         if (typeof navigator !== "undefined" && navigator.onLine === false) {
             return readLocalFallbackTree();
         }
@@ -254,7 +248,6 @@
         }
 
         inflightTreePromise = (async () => {
-            // 1. 優先讀取 GitHub Actions 自動產生的靜態 repo-tree.json（零 API 限流）
             const staticTree = await fetchStaticManifest();
             if (Array.isArray(staticTree) && staticTree.length > 0) {
                 try {
@@ -264,7 +257,6 @@
                 return staticTree;
             }
 
-            // 2. 僅在 repo-tree.json 尚未建立時才退回 GitHub API（直接查 main/master，不浪費額外請求）
             for (const br of ["main", "master"]) {
                 const data = await fetchJsonWithTimeout(
                     `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${encodeURIComponent(br)}?recursive=1`,
@@ -279,7 +271,6 @@
                 }
             }
 
-            // 3. 網路異常時退回最近一次成功取得的真實清單
             return readLocalFallbackTree();
         })();
 
