@@ -552,10 +552,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261218_v4">
+<link rel="stylesheet" href="site-menu.css?v=20261218_v5">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261218_v4";
+const SITE_VERSION = "20261218_v5";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -583,8 +583,8 @@ const SITE_VERSION = "20261218_v4";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261218_v4"></script>
-<script src="leaderboard-config.js?v=20261218_v4"></script>
+<script src="site-menu.js?v=20261218_v5"></script>
+<script src="leaderboard-config.js?v=20261218_v5"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -739,10 +739,10 @@ const SITE_VERSION = "20261218_v4";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261218_v4"></script>
+<script src="menu-sync.js?v=20261218_v5"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261218_v4";
+const GACHA_CARD_VER = "20261218_v5";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1721,6 +1721,7 @@ async function fetchCloudGachaState() {
 
 const PENDING_SUMMON_QUEUE_KEY = "huajian_gacha_pending_summons_v1";
 let isFlushingPendingSummons = false;
+const inflightPullKeys = new Set();
 
 function readPendingSummonsQueue() {
     try {
@@ -1757,6 +1758,12 @@ function sendSummonKeepalive(payload) {
     if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
         return Promise.resolve(null);
     }
+    const pKey = payload && payload.pullKey ? String(payload.pullKey) : "";
+    if (pKey && inflightPullKeys.has(pKey)) {
+        return Promise.resolve(null);
+    }
+    if (pKey) inflightPullKeys.add(pKey);
+
     const bodyStr = JSON.stringify(Object.assign({
         action: "gacha_summon",
         type: "gacha_summon"
@@ -1768,8 +1775,11 @@ function sendSummonKeepalive(payload) {
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: bodyStr,
             keepalive: true
-        }).then(r => r.json()).catch(() => null);
+        }).then(r => r.json()).catch(() => null).finally(() => {
+            if (pKey) inflightPullKeys.delete(pKey);
+        });
     } catch (e) {
+        if (pKey) inflightPullKeys.delete(pKey);
         return Promise.resolve(null);
     }
 }
@@ -1787,6 +1797,7 @@ async function flushPendingSummonsQueue(silent = true) {
     try {
         for (const item of queue) {
             if (!item || !item.pullKey) continue;
+            if (inflightPullKeys.has(item.pullKey)) continue;
             const res = await sendSummonKeepalive(item);
             if (res && res.ok) {
                 removePendingSummon(item.pullKey);
@@ -1897,16 +1908,7 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
             return;
         }
         if (resData.ok && resData.state) {
-            // 保留目前尚未同步完成的佇列項目，避免樂觀扣次被覆蓋
-            const remaining = readPendingSummonsQueue();
             applyServerState(resData.state);
-            remaining.forEach(pending => {
-                if (!pending || !pending.member) return;
-                if (pending.forceExtra) {
-                    cloudState.bonusByMember[pending.member] = Math.max(0, getMemberExtraDraws(pending.member) - 1);
-                }
-            });
-            saveLocalDailyLock(cloudState);
             if (!isSummoning && !dragState) refreshUI();
         }
         if (resData.dailyBonusGranted) {
