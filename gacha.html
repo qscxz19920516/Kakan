@@ -552,10 +552,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261217_v2">
+<link rel="stylesheet" href="site-menu.css?v=20261217_v3">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261217_v2";
+const SITE_VERSION = "20261217_v3";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -583,8 +583,8 @@ const SITE_VERSION = "20261217_v2";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261217_v2"></script>
-<script src="leaderboard-config.js?v=20261217_v2"></script>
+<script src="site-menu.js?v=20261217_v3"></script>
+<script src="leaderboard-config.js?v=20261217_v3"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -739,10 +739,10 @@ const SITE_VERSION = "20261217_v2";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261217_v2"></script>
+<script src="menu-sync.js?v=20261217_v3"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261217_v2";
+const GACHA_CARD_VER = "20261217_v3";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1716,6 +1716,203 @@ async function fetchCloudGachaState() {
     } finally {
         if (timer) clearTimeout(timer);
     }
+}
+
+
+const PENDING_SUMMON_QUEUE_KEY = "huajian_gacha_pending_summons_v1";
+let isFlushingPendingSummons = false;
+
+function readPendingSummonsQueue() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(PENDING_SUMMON_QUEUE_KEY) || "[]");
+        return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writePendingSummonsQueue(list) {
+    try {
+        localStorage.setItem(PENDING_SUMMON_QUEUE_KEY, JSON.stringify(Array.isArray(list) ? list.slice(-50) : []));
+    } catch (e) {}
+}
+
+function enqueuePendingSummon(payload) {
+    if (!payload || !payload.pullKey) return;
+    const list = readPendingSummonsQueue();
+    if (!list.some(item => item && item.pullKey === payload.pullKey)) {
+        list.push(Object.assign({ queuedAt: Date.now() }, payload));
+        writePendingSummonsQueue(list);
+    }
+}
+
+function removePendingSummon(pullKey) {
+    if (!pullKey) return;
+    const next = readPendingSummonsQueue().filter(item => item && item.pullKey !== pullKey);
+    writePendingSummonsQueue(next);
+}
+
+function sendSummonKeepalive(payload) {
+    const apiUrl = getGachaApiUrl();
+    if (!apiUrl || !apiUrl.startsWith("https://script.google.com/")) {
+        return Promise.resolve(null);
+    }
+    const bodyStr = JSON.stringify(Object.assign({
+        action: "gacha_summon",
+        type: "gacha_summon"
+    }, payload));
+
+    try {
+        return fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: bodyStr,
+            keepalive: true
+        }).then(r => r.json()).catch(() => null);
+    } catch (e) {
+        return Promise.resolve(null);
+    }
+}
+
+async function flushPendingSummonsQueue(silent = true) {
+    if (isFlushingPendingSummons) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    const queue = readPendingSummonsQueue();
+    if (!queue.length) return;
+
+    isFlushingPendingSummons = true;
+    let reconciledState = null;
+    let syncedCount = 0;
+
+    try {
+        for (const item of queue) {
+            if (!item || !item.pullKey) continue;
+            const res = await sendSummonKeepalive(item);
+            if (res && res.ok) {
+                removePendingSummon(item.pullKey);
+                syncedCount++;
+                if (res.state) reconciledState = res.state;
+            } else if (res && res.alreadyPulled) {
+                removePendingSummon(item.pullKey);
+                if (res.state) reconciledState = res.state;
+            }
+        }
+        if (reconciledState && !isSummoning && !dragState) {
+            applyServerState(reconciledState);
+            refreshUI();
+        }
+        if (!silent && syncedCount > 0) {
+            showToast(`☁️ 已補傳 ${syncedCount} 筆抽卡紀錄至雲端！`, 2800);
+        }
+    } finally {
+        isFlushingPendingSummons = false;
+    }
+}
+
+function applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts) {
+    const activeAfter = getActiveSlotInfo();
+    const usedExtra = (plannedMode === "extra");
+    if (!cloudState.byMember) cloudState.byMember = {};
+    if (!cloudState.bonusByMember) cloudState.bonusByMember = {};
+    if (!cloudState.logs) cloudState.logs = [];
+    if (!cloudState.dexByPool) cloudState.dexByPool = { pool1: {}, pool2: {}, pool3: {}, pool4: {} };
+    if (!cloudState.dexByPool[targetPoolId]) cloudState.dexByPool[targetPoolId] = {};
+
+    if (usedExtra) {
+        const prevExtra = getMemberExtraDraws(nick);
+        cloudState.bonusByMember[nick] = Math.max(0, prevExtra - 1);
+    } else {
+        cloudState.byMember[nick] = {
+            cardId: chosen.id,
+            cardName: chosen.name,
+            date: today,
+            time: nowParts.time,
+            slotKey: activeAfter.slotKey,
+            source: "時段免費",
+            poolId: targetPoolId
+        };
+        saveDevicePullRecordToday(nick, chosen.name);
+    }
+
+    cloudState.logs.unshift({
+        member: nick,
+        cardId: chosen.id,
+        cardName: chosen.name,
+        date: today,
+        time: nowParts.time,
+        slotKey: activeAfter.slotKey,
+        source: usedExtra ? "額外獲得" : "時段免費",
+        poolId: targetPoolId
+    });
+
+    const wasAlreadyUnlocked = Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
+    if (!wasAlreadyUnlocked) {
+        cloudState.dexByPool[targetPoolId][chosen.id] = {
+            cardName: chosen.name,
+            pulledBy: nick,
+            pulledDate: today
+        };
+    }
+
+    saveLocalDailyLock(cloudState);
+    return { usedExtra, wasAlreadyUnlocked, activeAfter };
+}
+
+function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts) {
+    const payload = {
+        member: nick,
+        cardId: chosen.id,
+        cardName: chosen.name,
+        poolId: normalizePoolId(targetPoolId),
+        forceExtra: Boolean(forceExtra),
+        pullKey: pullKey,
+        clientDate: today,
+        clientTime: nowParts.time,
+        ip: cachedClientIp || ""
+    };
+    enqueuePendingSummon(payload);
+
+    sendSummonKeepalive(payload).then(resData => {
+        if (!resData) return;
+        if (resData.ok || resData.alreadyPulled) {
+            removePendingSummon(pullKey);
+        }
+        if (resData.poolDisabled) {
+            if (resData.state) applyServerState(resData.state);
+            showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
+            if (!isSummoning && !dragState) {
+                activePoolId = "pool1";
+                dexModalPoolId = "pool1";
+                applyPoolTheme("pool1");
+                refreshUI();
+            }
+            return;
+        }
+        if (resData.alreadyPulled) {
+            if (resData.state) applyServerState(resData.state);
+            const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
+            const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
+            showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingName}】，${nextResetText} 重置`, 3600);
+            if (!isSummoning && !dragState) refreshUI();
+            return;
+        }
+        if (resData.ok && resData.state) {
+            // 保留目前尚未同步完成的佇列項目，避免樂觀扣次被覆蓋
+            const remaining = readPendingSummonsQueue();
+            applyServerState(resData.state);
+            remaining.forEach(pending => {
+                if (!pending || !pending.member) return;
+                if (pending.forceExtra) {
+                    cloudState.bonusByMember[pending.member] = Math.max(0, getMemberExtraDraws(pending.member) - 1);
+                }
+            });
+            saveLocalDailyLock(cloudState);
+            if (!isSummoning && !dragState) refreshUI();
+        }
+        if (resData.dailyBonusGranted) {
+            showToast("🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）", 3800);
+        }
+    }).catch(() => {});
 }
 
 async function postCloudGachaSummon(member, card, forceExtra = false, poolId = activePoolId) {
@@ -3498,7 +3695,7 @@ async function completePackTearSummon(nick) {
     V9_PACK_ENGINE.triggerStage1SnapSlash();
     setTimeout(() => {
         if (isSummoning) V9_PACK_ENGINE.triggerStage2SinkAndAstralCharge();
-    }, 140);
+    }, 120);
 
     const chosen = pickWeightedCard(targetPoolId);
     if (!chosen) {
@@ -3510,6 +3707,9 @@ async function completePackTearSummon(nick) {
     }
 
     const today = getTodayKey();
+    const nowParts = getTaipeiNowParts();
+    const pullKey = `${nick}_${targetPoolId}_${chosen.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
     let preloadedOrientation = "";
     if (chosen && chosen.img && chosen.img.trim()) {
         const preImg = new Image();
@@ -3521,88 +3721,11 @@ async function completePackTearSummon(nick) {
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
 
-    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 1100));
-    const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra, targetPoolId).catch(() => null);
-    const [resData] = await Promise.all([apiPromise, minAnimPromise]);
+    const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
+    syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
 
-    const nowParts = getTaipeiNowParts();
-    const curSlotNow = getActiveSlotInfo();
-    if (resData && resData.poolDisabled) {
-        if (resData.state) applyServerState(resData.state);
-        activePoolId = "pool1";
-        dexModalPoolId = "pool1";
-        isSummoning = false;
-        applyPoolTheme("pool1");
-        mountGrandGate();
-        refreshUI();
-        showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！");
-        return;
-    }
+    await new Promise(resolve => setTimeout(resolve, 680));
 
-    if (resData && resData.alreadyPulled) {
-        if (resData.state) applyServerState(resData.state);
-        const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
-        const nextResetText = (resData.nextResetLabel) || getActiveSlotInfo().nextResetLabel;
-        cloudState.byMember[nick] = {
-            cardId: (resData.existing && resData.existing.cardId) || "",
-            cardName: existingName,
-            date: today,
-            slotKey: curSlotNow.slotKey
-        };
-        saveLocalDailyLock(cloudState);
-        isSummoning = false;
-        mountGrandGate();
-        refreshUI();
-        showToast(`【${nick}】本時段已經抽過卡囉（已抽：${existingName}），${nextResetText} 重置再來吧！`);
-        return;
-    }
-
-    const usedExtra = (resData && resData.usedSource === "額外獲得") || (!resData && plannedMode === "extra");
-    const dailyBonusGranted = Boolean(resData && resData.dailyBonusGranted);
-    const wasAlreadyUnlocked = Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
-
-    if (resData && resData.ok && resData.state) {
-        applyServerState(resData.state);
-    } else {
-        const activeAfter = getActiveSlotInfo();
-        cloudState.slotKey = activeAfter.slotKey;
-        cloudState.slotLabel = activeAfter.slotLabel;
-        cloudState.nextResetLabel = activeAfter.nextResetLabel;
-        if (usedExtra) {
-            const prevExtra = getMemberExtraDraws(nick);
-            cloudState.bonusByMember[nick] = Math.max(0, prevExtra - 1);
-            cloudState.logs.unshift({
-                member: nick,
-                cardId: chosen.id,
-                cardName: chosen.name,
-                date: today,
-                time: nowParts.time,
-                slotKey: activeAfter.slotKey,
-                source: "額外獲得",
-                poolId: targetPoolId
-            });
-        } else {
-            cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey, source: "時段免費", poolId: targetPoolId };
-            cloudState.logs.unshift({
-                member: nick,
-                cardId: chosen.id,
-                cardName: chosen.name,
-                date: today,
-                time: nowParts.time,
-                slotKey: activeAfter.slotKey,
-                source: "時段免費",
-                poolId: targetPoolId
-            });
-        }
-    }
-
-    if (!cloudState.dexByPool[targetPoolId]) cloudState.dexByPool[targetPoolId] = {};
-    if (!cloudState.dexByPool[targetPoolId][chosen.id]) {
-        cloudState.dexByPool[targetPoolId][chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
-    }
-    saveLocalDailyLock(cloudState);
-
-    const postDexRecord = findDexRecord(getPoolDex(targetPoolId), chosen.id);
     const forceNewFxPreview = (() => {
         try {
             const p = new URLSearchParams(window.location.search).get("testNewFx");
@@ -3611,28 +3734,13 @@ async function completePackTearSummon(nick) {
             return false;
         }
     })();
-    const isNewUnlock = forceNewFxPreview || (!wasAlreadyUnlocked && (!postDexRecord || postDexRecord.pulledBy === nick));
-
-    if (!usedExtra) {
-        saveDevicePullRecordToday(nick, chosen.name);
-    }
+    const isNewUnlock = forceNewFxPreview || (!wasAlreadyUnlocked);
 
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) {
         chargeWrap.classList.add('climax');
         if (isNewUnlock) chargeWrap.classList.add('is-new-unlock');
     }
-    if (titleEl) {
-        titleEl.textContent = isNewUnlock
-            ? `🌟 感應到全新未解鎖羈絆・【${nick}】即將點亮第四彈圖鑑！`
-            : `✦ 花魂覺醒・【${nick}】的小卡即將顯現！`;
-    }
-    if (hintEl) {
-        hintEl.textContent = isNewUnlock ? '✨ NEW！全新圖鑑星芒共鳴爆發中！' : '🔮 銀紫星芒綻放！';
-    }
-
-    const climaxDelay = isNewUnlock ? 210 : 120;
-    const flashDelay = isNewUnlock ? 140 : 120;
 
     setTimeout(() => {
         V9_PACK_ENGINE.triggerStage3SupernovaReveal(isNewUnlock);
@@ -3668,20 +3776,15 @@ async function completePackTearSummon(nick) {
             if (isNewUnlock) {
                 showToast(`🌟 恭喜【${nick}】解鎖第四彈全新圖鑑【${chosen.name}】！`, 3400);
             }
-            if (dailyBonusGranted) {
-                setTimeout(() => {
-                    showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
-                }, isNewUnlock ? 900 : 0);
-            }
 
             if (flash) {
                 setTimeout(() => {
                     flash.classList.remove('active');
                     flash.classList.remove('is-new-flash');
-                }, isNewUnlock ? 160 : 140);
+                }, isNewUnlock ? 150 : 120);
             }
-        }, flashDelay);
-    }, climaxDelay);
+        }, 110);
+    }, isNewUnlock ? 170 : 100);
 }
 
 async function completeSingleCardSummon(nick) {
@@ -3738,6 +3841,9 @@ async function completeSingleCardSummon(nick) {
         return;
     }
     const today = getTodayKey();
+    const nowParts = getTaipeiNowParts();
+    const pullKey = `${nick}_${targetPoolId}_${chosen.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
     let preloadedOrientation = "";
     if (chosen && chosen.img && chosen.img.trim()) {
         const preImg = new Image();
@@ -3748,88 +3854,12 @@ async function completeSingleCardSummon(nick) {
         };
         preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
     }
-    const minAnimPromise = new Promise(resolve => setTimeout(resolve, 1100));
-    const apiPromise = postCloudGachaSummon(nick, chosen, forceExtra, targetPoolId).catch(() => null);
 
-    const [resData] = await Promise.all([apiPromise, minAnimPromise]);
+    const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
+    syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
 
-    const nowParts = getTaipeiNowParts();
-    const curSlotNow = getActiveSlotInfo();
-    if (resData && resData.poolDisabled) {
-        if (resData.state) applyServerState(resData.state);
-        activePoolId = "pool1";
-        dexModalPoolId = "pool1";
-        isSummoning = false;
-        applyPoolTheme("pool1");
-        mountGrandGate();
-        refreshUI();
-        showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！");
-        return;
-    }
+    await new Promise(resolve => setTimeout(resolve, 680));
 
-    if (resData && resData.alreadyPulled) {
-        if (resData.state) applyServerState(resData.state);
-        const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
-        const nextResetText = (resData.nextResetLabel) || getActiveSlotInfo().nextResetLabel;
-        cloudState.byMember[nick] = {
-            cardId: (resData.existing && resData.existing.cardId) || "",
-            cardName: existingName,
-            date: today,
-            slotKey: curSlotNow.slotKey
-        };
-        saveLocalDailyLock(cloudState);
-        isSummoning = false;
-        mountGrandGate();
-        refreshUI();
-        showToast(`【${nick}】本時段已經抽過卡囉（已抽：${existingName}），${nextResetText} 重置再來吧！`);
-        return;
-    }
-
-    const usedExtra = (resData && resData.usedSource === "額外獲得") || (!resData && plannedMode === "extra");
-    const dailyBonusGranted = Boolean(resData && resData.dailyBonusGranted);
-    const wasAlreadyUnlocked = Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
-
-    if (resData && resData.ok && resData.state) {
-        applyServerState(resData.state);
-    } else {
-        const activeAfter = getActiveSlotInfo();
-        cloudState.slotKey = activeAfter.slotKey;
-        cloudState.slotLabel = activeAfter.slotLabel;
-        cloudState.nextResetLabel = activeAfter.nextResetLabel;
-        if (usedExtra) {
-            const prevExtra = getMemberExtraDraws(nick);
-            cloudState.bonusByMember[nick] = Math.max(0, prevExtra - 1);
-            cloudState.logs.unshift({
-                member: nick,
-                cardId: chosen.id,
-                cardName: chosen.name,
-                date: today,
-                time: nowParts.time,
-                slotKey: activeAfter.slotKey,
-                source: "額外獲得",
-                poolId: targetPoolId
-            });
-        } else {
-            cloudState.byMember[nick] = { cardId: chosen.id, cardName: chosen.name, date: today, time: nowParts.time, slotKey: activeAfter.slotKey, source: "時段免費", poolId: targetPoolId };
-            cloudState.logs.unshift({
-                member: nick,
-                cardId: chosen.id,
-                cardName: chosen.name,
-                date: today,
-                time: nowParts.time,
-                slotKey: activeAfter.slotKey,
-                source: "時段免費",
-                poolId: targetPoolId
-            });
-        }
-        if (!cloudState.dexByPool[targetPoolId]) cloudState.dexByPool[targetPoolId] = {};
-        if (!cloudState.dexByPool[targetPoolId][chosen.id]) {
-            cloudState.dexByPool[targetPoolId][chosen.id] = { cardName: chosen.name, pulledBy: nick, pulledDate: today };
-        }
-        saveLocalDailyLock(cloudState);
-    }
-
-    const postDexRecord = findDexRecord(getPoolDex(targetPoolId), chosen.id);
     const forceNewFxPreview = (() => {
         try {
             const p = new URLSearchParams(window.location.search).get("testNewFx");
@@ -3838,28 +3868,13 @@ async function completeSingleCardSummon(nick) {
             return false;
         }
     })();
-    const isNewUnlock = forceNewFxPreview || (!wasAlreadyUnlocked && (!postDexRecord || postDexRecord.pulledBy === nick));
-
-    if (!usedExtra) {
-        saveDevicePullRecordToday(nick, chosen.name);
-    }
+    const isNewUnlock = forceNewFxPreview || (!wasAlreadyUnlocked);
 
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) {
         chargeWrap.classList.add('climax');
         if (isNewUnlock) chargeWrap.classList.add('is-new-unlock');
     }
-    if (titleEl) {
-        titleEl.textContent = isNewUnlock
-            ? `🌟 感應到全新未解鎖羈絆・【${nick}】即將點亮全圖鑑！`
-            : `✦ 花開揭曉・【${nick}】的小卡即將顯現！`;
-    }
-    if (hintEl) {
-        hintEl.textContent = isNewUnlock ? '✨ NEW！全新圖鑑星芒共鳴爆發中！' : '🌸 櫻光綻放！';
-    }
-
-    const climaxDelay = isNewUnlock ? 210 : 120;
-    const flashDelay = isNewUnlock ? 140 : 120;
 
     setTimeout(() => {
         const flash = document.getElementById('flashOverlay');
@@ -3893,20 +3908,15 @@ async function completeSingleCardSummon(nick) {
             if (isNewUnlock) {
                 showToast(`🌟 恭喜【${nick}】解鎖全新圖鑑【${chosen.name}】！`, 3400);
             }
-            if (dailyBonusGranted) {
-                setTimeout(() => {
-                    showToast(`🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）`, 3800);
-                }, isNewUnlock ? 900 : 0);
-            }
 
             if (flash) {
                 setTimeout(() => {
                     flash.classList.remove('active');
                     flash.classList.remove('is-new-flash');
-                }, isNewUnlock ? 160 : 140);
+                }, isNewUnlock ? 150 : 120);
             }
-        }, flashDelay);
-    }, climaxDelay);
+        }, 110);
+    }, isNewUnlock ? 170 : 100);
 }
 
 function refreshUI() {
@@ -4556,6 +4566,11 @@ window.addEventListener('DOMContentLoaded', async function() {
             if (btn) { btn.disabled = false; btn.textContent = '🔄 同步'; }
         }
     };
+
+
+    flushPendingSummonsQueue(false);
+    window.addEventListener('pagehide', () => { flushPendingSummonsQueue(true); });
+    window.addEventListener('online', () => { flushPendingSummonsQueue(false); });
 
     setInterval(() => { syncIfNeeded(false); }, 30000);
 
