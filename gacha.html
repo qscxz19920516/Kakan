@@ -552,10 +552,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261218_v5">
+<link rel="stylesheet" href="site-menu.css?v=20261219_v8">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261218_v5";
+const SITE_VERSION = "20261219_v8";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -583,8 +583,8 @@ const SITE_VERSION = "20261218_v5";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261218_v5"></script>
-<script src="leaderboard-config.js?v=20261218_v5"></script>
+<script src="site-menu.js?v=20261219_v8"></script>
+<script src="leaderboard-config.js?v=20261219_v8"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -739,10 +739,10 @@ const SITE_VERSION = "20261218_v5";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261218_v5"></script>
+<script src="menu-sync.js?v=20261219_v8"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261218_v5";
+const GACHA_CARD_VER = "20261219_v8";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1709,7 +1709,7 @@ async function fetchCloudGachaState() {
     }
     const sep = apiUrl.includes("?") ? "&" : "?";
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
     try {
         const res = await fetch(`${apiUrl}${sep}action=gacha_state&_=${Date.now()}`, controller ? { signal: controller.signal } : undefined);
         return await res.json();
@@ -1909,7 +1909,33 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
         }
         if (resData.ok && resData.state) {
             applyServerState(resData.state);
-            if (!isSummoning && !dragState) refreshUI();
+            if (!isSummoning && !dragState) {
+                refreshUI();
+                if (justRevealed) {
+                    const revealCardEl = document.querySelector('#sealArena .reveal-card');
+                    const selEl = document.getElementById('memberSelect');
+                    const curNick = selEl ? String(selEl.value || "").trim() : nick;
+                    if (revealCardEl && curNick) {
+                        const nextAvailAfterSync = getDrawAvailability(curNick);
+                        const existingExtraBtn = revealCardEl.querySelector('.reveal-extra-btn');
+                        if (nextAvailAfterSync.canDraw && nextAvailAfterSync.mode === "extra") {
+                            const btnText = `🎟️ 使用額外獲得次數再抽 1 次（剩 ${nextAvailAfterSync.extraCount} 次）`;
+                            if (existingExtraBtn) {
+                                existingExtraBtn.textContent = btnText;
+                            } else {
+                                const newBtn = document.createElement('button');
+                                newBtn.type = 'button';
+                                newBtn.className = 'reveal-extra-btn';
+                                newBtn.textContent = btnText;
+                                newBtn.onclick = continueWithExtraDraw;
+                                revealCardEl.appendChild(newBtn);
+                            }
+                        } else if (existingExtraBtn) {
+                            existingExtraBtn.remove();
+                        }
+                    }
+                }
+            }
         }
         if (resData.dailyBonusGranted) {
             showToast("🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）", 3800);
@@ -2046,8 +2072,14 @@ function applyPoolTheme(poolId = activePoolId) {
     if (subEl) subEl.textContent = hasMultiPools ? cfg.stageSub : "HUAJIAN LOUNGE・NOCTURNAL STAR REALM";
 }
 
+function isPoolEffectivelyExhausted(poolId) {
+    const pid = normalizePoolId(poolId);
+    if (isFullDexCompleted(pid)) return true;
+    return false;
+}
+
 function pickBestDefaultPoolId() {
-    const poolOrder = ["pool1", "pool2", "pool3", "pool4"];
+    const poolOrder = ["pool4", "pool3", "pool2", "pool1"];
     for (const pid of poolOrder) {
         if (isPoolAllowedNow(pid) && hasDrawableCards(pid) && !isFullDexCompleted(pid)) {
             return pid;
@@ -2058,13 +2090,13 @@ function pickBestDefaultPoolId() {
             return pid;
         }
     }
-    return isPoolAllowedNow(activePoolId) ? activePoolId : "pool1";
+    return isPoolAllowedNow("pool4") ? "pool4" : "pool1";
 }
 
 function autoSelectDefaultPool(isInitialLoad = false) {
     if (isSummoning || dragState) return;
     if (!isInitialLoad && userManuallySelectedPool) return;
-    if (isPoolAllowedNow(activePoolId) && hasDrawableCards(activePoolId) && !isFullDexCompleted(activePoolId)) {
+    if (isPoolAllowedNow(activePoolId) && hasDrawableCards(activePoolId) && !isPoolEffectivelyExhausted(activePoolId)) {
         return;
     }
     const bestPool = pickBestDefaultPoolId();
@@ -2193,9 +2225,15 @@ async function submitRedeemCode() {
 }
 
 async function loadAllMembersStateOnInit() {
+    if (inflightPullKeys.size > 0 || readPendingSummonsQueue().length > 0) {
+        return;
+    }
     isInitialLoading = true;
     try {
         const data = await fetchCloudGachaState();
+        if (inflightPullKeys.size > 0 || readPendingSummonsQueue().length > 0) {
+            return;
+        }
         applyServerState(data);
     } catch (e) {
     } finally {
@@ -3505,7 +3543,11 @@ function bindGateDragEvents() {
         if (e.button !== undefined && e.button !== 0) return;
 
         if (isFullDexCompleted()) {
-            showToast("🌸 花間全圖鑑已集滿！敬請期待新卡登場，不會消耗今日次數喔～");
+            showToast("🌸 此卡池全圖鑑已集滿！已為你切換至最新卡池～");
+            autoSelectDefaultPool(true);
+            applyPoolTheme(activePoolId);
+            mountGrandGate();
+            refreshUI();
             return;
         }
         if (!hasDrawableCards()) {
@@ -4487,11 +4529,15 @@ window.addEventListener('DOMContentLoaded', async function() {
         ? window.HuajianMenu.fetchAllSeries().then(cfg => window.HuajianMenu.renderSharedSubMenu(cfg))
         : Promise.resolve();
 
-    await Promise.all([
-        menuTask,
-        loadGachaCardsFromGitHub(),
-        loadAllMembersStateOnInit()
+    // 優先同步卡池與雲端狀態，選單不阻塞首屏互動；最多等 3.5 秒避免卡在 0/99
+    await Promise.race([
+        Promise.all([
+            loadGachaCardsFromGitHub(),
+            loadAllMembersStateOnInit()
+        ]),
+        new Promise(resolve => setTimeout(resolve, 3500))
     ]);
+    menuTask.catch(() => {});
     autoSelectDefaultPool(true);
     applyPoolTheme(activePoolId);
     if (!isSummoning && !dragState) {
@@ -4501,6 +4547,7 @@ window.addEventListener('DOMContentLoaded', async function() {
 
     async function syncIfNeeded(forceTree = false) {
         if (isSummoning || dragState) return;
+        if (inflightPullKeys.size > 0 || readPendingSummonsQueue().length > 0) return;
         if (typeof navigator !== "undefined" && navigator.onLine === false) return;
         const nowSlotKey = getCurrentSlotInfo().slotKey;
         const slotChanged = nowSlotKey !== lastObservedSlotKey;
