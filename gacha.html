@@ -564,7 +564,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v8") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v10") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -666,6 +666,19 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-bow-svg{width:100%;height:100%;overflow:visible}
 
 
+
+/* 方案C 進階：對角線互相拉扯連動（藍組：右上結圈 ↔ 左下尾端；紅組：左上結圈 ↔ 右下尾端） */
+.xmas-bow-diag-layer{position:absolute;left:50%;top:18%;width:66%;aspect-ratio:1/1;transform:translate(-50%,-18%);z-index:8;pointer-events:none;will-change:transform,opacity,filter;transition:opacity .22s ease}
+.xmas-bow-diag-layer.is-top-left{clip-path:polygon(0% 0%,50.2% 0%,50.2% 48%,0% 48%);transform-origin:48% 42%}
+.xmas-bow-diag-layer.is-top-right{clip-path:polygon(49.8% 0%,100% 0%,100% 48%,49.8% 48%);transform-origin:52% 42%}
+.xmas-bow-diag-layer.is-knot{z-index:9;clip-path:circle(14% at 50% 42%);transform-origin:50% 42%}
+.xmas-bow-diag-layer img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(3,8,24,.45))}
+.xmas-tail-diag-wrap{position:absolute;left:50%;top:42%;width:54%;aspect-ratio:1/1;transform:translate(-50%,0);z-index:7;pointer-events:none;will-change:transform,opacity}
+.xmas-tail-diag-wrap.is-left{clip-path:inset(0 50% 0 0);transform-origin:46% 8%}
+.xmas-tail-diag-wrap.is-right{clip-path:inset(0 0 0 50%);transform-origin:54% 8%}
+.xmas-tail-diag-wrap img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(3,8,24,.42))}
+.xmas-box-root.is-opening .xmas-bow-diag-layer,.xmas-box-root.is-opening .xmas-tail-diag-wrap{opacity:0}
+
 /* 方案C：獨立去背 PNG 蝴蝶結圖層（箱身與盒蓋全程固定不動，僅拉動蝴蝶結與緞帶） */
 .xmas-bow-layer-wrap{position:absolute;left:50%;top:18%;width:66%;aspect-ratio:1/1;transform:translate(-50%,-18%);transform-origin:50% 34%;z-index:8;pointer-events:none;transition:opacity .26s ease,transform .4s ease}
 .xmas-bow-layer-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(3,8,24,.45));transform-origin:50% 34%;will-change:transform,opacity,filter}
@@ -697,10 +710,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261221_v8">
+<link rel="stylesheet" href="site-menu.css?v=20261221_v10">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261221_v8";
+const SITE_VERSION = "20261221_v10";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -728,8 +741,8 @@ const SITE_VERSION = "20261221_v8";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261221_v8"></script>
-<script src="leaderboard-config.js?v=20261221_v8"></script>
+<script src="site-menu.js?v=20261221_v10"></script>
+<script src="leaderboard-config.js?v=20261221_v10"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -889,10 +902,10 @@ const SITE_VERSION = "20261221_v8";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261221_v8"></script>
+<script src="menu-sync.js?v=20261221_v10"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261221_v8";
+const GACHA_CARD_VER = "20261221_v10";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1059,7 +1072,8 @@ const GACHA_POOLS = {
             `聖誕箱子.jpg?v=${GACHA_CARD_VER}`,
             `聖誕箱子.JPG?v=${GACHA_CARD_VER}`
         ],
-        bowImg: `聖誕蝴蝶結.png?v=${GACHA_CARD_VER}`,
+        bowImg: `聖誕蝴蝶結_本體.png?v=${GACHA_CARD_VER}`,
+        tailImg: `聖誕緞帶_尾端.png?v=${GACHA_CARD_VER}`,
         cardBack: `聖誕卡背.jpg?v=${GACHA_CARD_VER}`,
         cardBackFallbacks: [
             `聖誕卡背.jpg?v=${GACHA_CARD_VER}`,
@@ -4108,53 +4122,86 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         ensureSnowLoop();
     }
 
-    function updateBowGeometry(progress, side = "right") {
+    function updateBowGeometry(progress, side = "left") {
         const p = Math.max(0, Math.min(1, progress));
         const p1 = Math.min(1, p / KNOT_POP_RATIO);
-        const p2 = p > KNOT_POP_RATIO ? Math.min(1, (p - KNOT_POP_RATIO) / (0.92 - KNOT_POP_RATIO)) : 0;
+        const p2 = p > KNOT_POP_RATIO ? Math.min(1, (p - KNOT_POP_RATIO) / (0.94 - KNOT_POP_RATIO)) : 0;
 
-        const bowWrap = document.getElementById("xmasBowLayerWrap");
-        const bowImg = document.getElementById("xmasBowLayerImg");
-        const gripL = document.getElementById("xmasBowGripLeft");
-        const gripR = document.getElementById("xmasBowGripRight");
-        const lidWrap = document.getElementById("xmasBoxLidWrap");
+        const blueTop  = document.getElementById("xmasBlueTop");    // 藍組：右上結圈
+        const blueBot  = document.getElementById("xmasBlueBot");    // 藍組：左下尾端
+        const redTop   = document.getElementById("xmasRedTop");     // 紅組：左上結圈
+        const redBot   = document.getElementById("xmasRedBot");     // 紅組：右下尾端
+        const knotEl   = document.getElementById("xmasKnotCenter"); // 中央支點（櫻花鈴鐺）
+        const gripL    = document.getElementById("xmasBowGripLeft");
+        const gripR    = document.getElementById("xmasBowGripRight");
+        const lidWrap  = document.getElementById("xmasBoxLidWrap");
         const bodyWrap = document.getElementById("xmasBoxBodyWrap");
         const guidePill = document.getElementById("xmasPullGuidePill");
-        const fill = document.getElementById("pullMeterFill");
-        const glow = document.getElementById("sealGlow");
+        const fill     = document.getElementById("pullMeterFill");
+        const glow     = document.getElementById("sealGlow");
 
         // 箱身與盒蓋全程固定不動，不縮放、不晃動
         if (lidWrap) lidWrap.style.transform = "";
         if (bodyWrap) bodyWrap.style.transform = "";
 
-        // 蝴蝶結留在原位「向結心收緊」，不要整顆被扯下來
-        const scaleX = Math.max(0.72, 1 - p1 * 0.22 - p2 * 0.06);
-        const scaleY = Math.max(0.84, 1 - p1 * 0.14);
-        const subtleDrop = p1 * 5; // 僅微幅下沉，絕不脫離盒蓋
-        const subtleTilt = (side === "left" ? -1 : 1) * (p1 * 2.5);
-        const fade = p > 0.88 ? Math.max(0, 1 - (p - 0.88) / 0.12) : 1;
+        const isBluePull = side === "left"; // 拉左下尾端 → 牽動藍組（左下尾端 ↔ 右上結圈）
+        const activeBotScaleY = 1 + p1 * 0.30 + p2 * 0.18;
+        const activeBotDrop   = p1 * 20 + p2 * 26;
+        const activeTopShrinkX = Math.max(0.68, 1 - p1 * 0.28 - p2 * 0.08);
+        const activeTopShrinkY = Math.max(0.74, 1 - p1 * 0.20 - p2 * 0.06);
 
-        if (bowWrap) {
-            bowWrap.style.opacity = String(fade);
-            bowWrap.style.transform = `translate(-50%, calc(-18% + ${subtleDrop.toFixed(1)}px)) rotate(${subtleTilt.toFixed(1)}deg)`;
+        const passiveBotDrop   = p1 * 6;
+        const passiveTopShrink = 1 - p1 * 0.10;
+
+        // 藍組：左下尾端 ↔ 右上結圈
+        if (blueBot && blueTop) {
+            const bRot = isBluePull ? (10 * p1 + 10 * p2) : (3 * p1);
+            const bDrop = isBluePull ? activeBotDrop : passiveBotDrop;
+            const bScaleY = isBluePull ? activeBotScaleY : (1 + p1 * 0.06);
+            blueBot.style.transform = `translate(calc(-50% + ${(-8 * p1).toFixed(1)}px), ${bDrop.toFixed(1)}px) rotate(${bRot.toFixed(1)}deg) scale(1, ${bScaleY.toFixed(3)})`;
+
+            const tSx = isBluePull ? activeTopShrinkX : passiveTopShrink;
+            const tSy = isBluePull ? activeTopShrinkY : passiveTopShrink;
+            const tRot = isBluePull ? (8 * p1 + 8 * p2) : (2 * p1);
+            blueTop.style.transform = `translate(calc(-50% + ${(-4 * p1).toFixed(1)}px), calc(-18% + ${(6 * p1).toFixed(1)}px)) rotate(${tRot.toFixed(1)}deg) scale(${tSx.toFixed(3)}, ${tSy.toFixed(3)})`;
+            blueTop.style.opacity = String(Math.max(0, 1 - p2 * 0.90));
+            blueBot.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
         }
-        if (bowImg) {
-            bowImg.style.transform = `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
-            bowImg.style.filter = `brightness(${(1 + p * 0.38).toFixed(2)}) drop-shadow(0 0 ${(8 + p * 18).toFixed(0)}px rgba(253,230,138,${(0.28 + p * 0.65).toFixed(2)}))`;
+
+        // 紅組：右下尾端 ↔ 左上結圈
+        if (redBot && redTop) {
+            const rRot = !isBluePull ? (-10 * p1 - 10 * p2) : (-3 * p1);
+            const rDrop = !isBluePull ? activeBotDrop : passiveBotDrop;
+            const rScaleY = !isBluePull ? activeBotScaleY : (1 + p1 * 0.06);
+            redBot.style.transform = `translate(calc(-50% + ${(8 * p1).toFixed(1)}px), ${rDrop.toFixed(1)}px) rotate(${rRot.toFixed(1)}deg) scale(1, ${rScaleY.toFixed(3)})`;
+
+            const tSx = !isBluePull ? activeTopShrinkX : passiveTopShrink;
+            const tSy = !isBluePull ? activeTopShrinkY : passiveTopShrink;
+            const tRot = !isBluePull ? (-8 * p1 - 8 * p2) : (-2 * p1);
+            redTop.style.transform = `translate(calc(-50% + ${(4 * p1).toFixed(1)}px), calc(-18% + ${(6 * p1).toFixed(1)}px)) rotate(${tRot.toFixed(1)}deg) scale(${tSx.toFixed(3)}, ${tSy.toFixed(3)})`;
+            redTop.style.opacity = String(Math.max(0, 1 - p2 * 0.90));
+            redBot.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
         }
-        if (glow) {
-            glow.classList.toggle("summon-hot", p > 0.48);
+
+        // 中央結心（金色櫻花＋鈴鐺）支點收緊發光
+        if (knotEl) {
+            const kScale = 1 + p1 * 0.08 - p2 * 0.22;
+            knotEl.style.transform = `translate(-50%, -18%) scale(${kScale.toFixed(3)})`;
+            knotEl.style.filter = `drop-shadow(0 0 ${(6 + p * 20).toFixed(0)}px rgba(253,230,138,0.95)) brightness(${(1 + p * 0.35).toFixed(2)})`;
+            knotEl.style.opacity = String(Math.max(0, 1 - p2 * 0.92));
         }
+
+        if (glow) glow.classList.toggle("summon-hot", p > 0.42);
 
         if (gripL) {
-            const lx = side === "left" ? (33.5 - p * 4.5) : 33.5;
-            const ly = side === "left" ? (54.5 + p * 6.5) : 54.5;
+            const lx = isBluePull ? (33.5 - p * 11) : 33.5;
+            const ly = isBluePull ? (58.5 + p * 16) : 58.5;
             gripL.style.left = `${lx.toFixed(1)}%`;
             gripL.style.top = `${ly.toFixed(1)}%`;
         }
         if (gripR) {
-            const rx = side === "right" ? (66.5 + p * 4.5) : 66.5;
-            const ry = side === "right" ? (54.5 + p * 6.5) : 54.5;
+            const rx = !isBluePull ? (66.5 + p * 11) : 66.5;
+            const ry = !isBluePull ? (58.5 + p * 16) : 58.5;
             gripR.style.left = `${rx.toFixed(1)}%`;
             gripR.style.top = `${ry.toFixed(1)}%`;
         }
@@ -4166,7 +4213,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             knotPoppedOnce = true;
             playKnotUntieChime();
             const c = getBoxCenterOnViewport();
-            spawnRibbonSparkles(c.x, c.y - 68, 24);
+            spawnRibbonSparkles(c.x, c.y - 68, 26);
         }
         if (p < 0.25) knotPoppedOnce = false;
     }
@@ -4392,7 +4439,8 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         }
 
         const showGrips = isDrawOpen && !completed && !poolEmpty;
-        const bowSrc = poolCfg.bowImg || `聖誕蝴蝶結.png?v=${GACHA_CARD_VER}`;
+        const bowSrc = poolCfg.bowImg || `聖誕蝴蝶結_本體.png?v=${GACHA_CARD_VER}`;
+        const tailSrc = poolCfg.tailImg || `聖誕緞帶_尾端.png?v=${GACHA_CARD_VER}`;
 
         arena.innerHTML = `
             <div class="seal-glow" id="sealGlow"></div>
@@ -4426,14 +4474,26 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                         <div class="xmas-box-lid-wrap" id="xmasBoxLidWrap">
                             <img class="xmas-layer-img xmas-static-lid-full" id="xmasStaticLidFull" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="聖誕禮物箱盒蓋" onerror="fallbackGateCover(this)">
                         </div>
-                        <div class="xmas-bow-layer-wrap" id="xmasBowLayerWrap">
-                            <img class="xmas-bow-layer-img" id="xmasBowLayerImg" src="${bowSrc}" alt="聖誕禮物箱蝴蝶結">
+                        <div class="xmas-tail-diag-wrap is-left" id="xmasBlueBot">
+                            <img src="${tailSrc}" alt="">
+                        </div>
+                        <div class="xmas-tail-diag-wrap is-right" id="xmasRedBot">
+                            <img src="${tailSrc}" alt="">
+                        </div>
+                        <div class="xmas-bow-diag-layer is-top-left" id="xmasRedTop">
+                            <img src="${bowSrc}" alt="">
+                        </div>
+                        <div class="xmas-bow-diag-layer is-top-right" id="xmasBlueTop">
+                            <img src="${bowSrc}" alt="">
+                        </div>
+                        <div class="xmas-bow-diag-layer is-knot" id="xmasKnotCenter">
+                            <img src="${bowSrc}" alt="">
                         </div>
                         ${showGrips ? `
-                            <div class="xmas-bow-drag-grip" id="xmasBowGripLeft" style="left:33.5%;top:54.5%" title="拉住左下緞帶尾端向外拉開蝴蝶結">
+                            <div class="xmas-bow-drag-grip" id="xmasBowGripLeft" style="left:33.5%;top:58.5%" title="拉住左下緞帶（連動右上蝴蝶結圈）">
                                 <span class="xmas-bow-drag-dot">↙</span>
                             </div>
-                            <div class="xmas-bow-drag-grip" id="xmasBowGripRight" style="left:66.5%;top:54.5%" title="拉住右下緞帶尾端向外拉開蝴蝶結">
+                            <div class="xmas-bow-drag-grip" id="xmasBowGripRight" style="left:66.5%;top:58.5%" title="拉住右下緞帶（連動左上蝴蝶結圈）">
                                 <span class="xmas-bow-drag-dot">↘</span>
                             </div>
                         ` : ""}
