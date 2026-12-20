@@ -5276,7 +5276,7 @@ function refreshUI() {
             if (hintEl) hintEl.textContent = activeCfg.openingMode === "xmas_giftbox_v4"
                 ? '🎀 按住禮物箱蝴蝶結左下或右下尾端向外拉開 175px 即可開箱（期間限定 12/21–12/27）'
                 : (activeCfg.openingMode === "pack_tear_v9"
-                    ? '👉 按住包身可 3D 轉動 · 從左邊劃到右邊，或從右邊劃到左邊即可拆封'
+                    ? '👉 從左邊劃到右邊，或從右邊劃到左邊即可拆封'
                     : '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）');
         }
     } else if (avail.canDraw && avail.mode === "slot") {
@@ -5289,7 +5289,7 @@ function refreshUI() {
                     ? `🔮 【${nick}】從左邊劃到右邊，或從右邊劃到左邊即可拆封！`
                     : `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`);
             if (hintEl) hintEl.textContent = activeCfg.openingMode === "xmas_giftbox_v4"
-                ? `🎀 左右尾端皆可拉開（175px）解開蝴蝶結・星霜童話夜（下次重置：${slotInfo.nextResetLabel}）`
+                ? `🎀 左右尾端皆可拉開解開蝴蝶結・星霜童話夜（下次重置：${slotInfo.nextResetLabel}）`
                 : (activeCfg.openingMode === "pack_tear_v9"
                     ? `👉 按住包身可 3D 轉動 · 封口左右兩邊皆可起撕並劃到底（下次重置：${slotInfo.nextResetLabel}）`
                     : `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`);
