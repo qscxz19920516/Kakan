@@ -550,12 +550,138 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-3 .dex-pool-tab{padding:6px 4px;font-size:.73rem}
     .dex-pool-tabs.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
+    .pool-switcher.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pool-switcher.cols-5 .pool-tab{grid-column:span 1;padding:7px 6px;font-size:.74rem;gap:4px}
+    .pool-switcher.cols-5 .pool-tab[data-pool="pool4"]{grid-column:span 1}
+    .pool-switcher.cols-5 .pool-tab[data-pool="pool5"]{grid-column:1/-1;font-size:.78rem}
+    .dex-pool-tabs.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dex-pool-tabs.cols-5 .dex-pool-tab{grid-column:span 1;padding:6px 6px;font-size:.73rem}
+    .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"]{grid-column:span 1}
+    .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"]{grid-column:1/-1;font-size:.77rem}
+    .xmas-box-root{width:272px;height:272px}
+    .xmas-card-riser{width:142px}
 }
+
+/* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
+body.pool-christmas{background:#0b1326;color:#f6f8ff}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261220_v4") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
+@keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
+body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
+body.pool-christmas .panel-title{color:#fef3d4;text-shadow:0 1px 10px rgba(186,230,253,.28)}
+body.pool-christmas .shared-badge{background:linear-gradient(135deg,#9f1239,#1d4ed8);border:1px solid rgba(253,230,138,.72);color:#fff;box-shadow:0 3px 12px rgba(159,18,57,.42)}
+body.pool-christmas .redeem-open-btn{border-color:rgba(253,230,138,.78);background:linear-gradient(135deg,rgba(190,18,60,.3),rgba(30,64,175,.28));color:#fef3c7}
+body.pool-christmas .redeem-open-btn:hover{background:linear-gradient(135deg,#be123c,#1d4ed8);border-color:#ffffff;color:#fff}
+body.pool-christmas .sync-pool-btn{border-color:rgba(186,230,253,.48);color:#e0f2fe}
+body.pool-christmas .sync-pool-btn:hover:not(:disabled){background:rgba(186,230,253,.2);border-color:#fde68a;color:#ffffff}
+body.pool-christmas .member-select{border-color:#e6c47a;background:#101a34;color:#fffaf0}
+body.pool-christmas .member-select:focus{border-color:#bae6fd;box-shadow:0 0 0 3px rgba(186,230,253,.26)}
+body.pool-christmas .quota-pill{border-color:rgba(243,216,156,.45);color:#fef3d4}
+body.pool-christmas .quota-pill.ready{border-color:#93c5fd;color:#e0f2fe;background:rgba(56,189,248,.18)}
+body.pool-christmas .quota-pill.completed{border-color:#fde68a;color:#fef9c3;background:rgba(180,83,9,.26)}
+body.pool-christmas .extra-draws-bar{border-color:rgba(186,230,253,.32);background:rgba(224,242,254,.07);color:#e0f2fe}
+body.pool-christmas .extra-draws-bar.has-bonus{border-color:rgba(253,230,138,.82);background:linear-gradient(135deg,rgba(159,18,57,.22),rgba(56,189,248,.16));box-shadow:0 4px 16px rgba(186,230,253,.16)}
+body.pool-christmas .extra-draws-main{color:#fef3c7}
+body.pool-christmas .extra-draws-num{background:rgba(253,230,138,.22);border-color:rgba(253,230,138,.74);color:#fef9c3}
+body.pool-christmas .extra-draws-sub{color:#bae6fd}
+body.pool-christmas .recycle-points-pill{background:rgba(253,230,138,.16);border-color:rgba(253,230,138,.62);color:#fef3c7}
+body.pool-christmas .gacha-stage{background:linear-gradient(180deg,rgba(13,22,44,.82) 0%,rgba(19,25,52,.86) 54%,rgba(15,18,38,.90) 100%);border-color:rgba(243,216,156,.62);box-shadow:0 18px 44px rgba(4,9,24,.66),inset 0 0 54px rgba(186,230,253,.14);backdrop-filter:blur(7px)}
+body.pool-christmas .stage-sub{font-family:"Cormorant Garamond","Noto Serif TC",serif;color:#bae6fd;letter-spacing:1.6px;font-weight:600}
+body.pool-christmas .stage-title{font-family:"Noto Serif TC","Cormorant Garamond",serif;color:#fffaf0;text-shadow:0 2px 16px rgba(186,230,253,.42)}
+body.pool-christmas .seal-glow{background:radial-gradient(circle,rgba(253,230,138,.36) 0%,rgba(186,230,253,.24) 48%,transparent 74%)}
+body.pool-christmas .pull-meter-track{border-color:rgba(243,216,156,.5)}
+body.pool-christmas .pull-meter-fill{background:linear-gradient(90deg,#9f1239,#e6c47a,#bae6fd,#ffffff)}
+body.pool-christmas .pull-meter-hint{color:#e0f2fe}
+body.pool-christmas .reveal-card{background:linear-gradient(155deg,#132142 0%,#1d294f 52%,#281c3a 100%);border-color:rgba(243,216,156,.88);box-shadow:0 16px 40px rgba(4,9,24,.72),0 0 34px rgba(186,230,253,.32)}
+body.pool-christmas .reveal-card.is-new-unlock{border-color:#fde68a;box-shadow:0 16px 42px rgba(4,9,24,.75),0 0 38px rgba(186,230,253,.55),0 0 60px rgba(253,230,138,.38)}
+body.pool-christmas .new-sunburst-rays{background:repeating-conic-gradient(from 0deg,rgba(224,242,254,.24) 0deg 12deg,rgba(253,230,138,.16) 12deg 24deg,transparent 24deg 36deg)}
+body.pool-christmas .new-unlock-banner{background:linear-gradient(135deg,#9f1239 0%,#be185d 45%,#d97706 100%);border-color:#fef3c7;color:#fffbeb}
+body.pool-christmas .reveal-img-wrap{background:radial-gradient(circle at 50% 42%,#1f3158 0%,#0b1326 86%);border-color:rgba(243,216,156,.48)}
+body.pool-christmas .reveal-name{font-family:"Noto Serif TC","Cormorant Garamond",serif;color:#fef3c7}
+body.pool-christmas .reveal-meta{color:#bae6fd}
+body.pool-christmas .reveal-extra-btn{border-color:#fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);box-shadow:0 6px 18px rgba(159,18,57,.42)}
+body.pool-christmas .log-card{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.4)}
+body.pool-christmas .log-title{color:#fef3d4}
+body.pool-christmas .log-sub{color:#bae6fd}
+body.pool-christmas .log-item{border-color:rgba(186,230,253,.22)}
+body.pool-christmas .log-what{color:#fde68a}
+body.pool-christmas .dex-fab{background:linear-gradient(135deg,#9f1239,#1d4ed8);border-color:#fde68a;color:#fff;box-shadow:0 8px 22px rgba(159,18,57,.46)}
+body.pool-christmas .dex-dialog,body.pool-christmas .redeem-dialog{background:#101a34;border-color:#e6c47a}
+body.pool-christmas .dex-hd{background:linear-gradient(135deg,#1d2d57,#101a34);border-bottom-color:rgba(243,216,156,.38)}
+body.pool-christmas .dex-hd h3{color:#fef3c7}
+body.pool-christmas .dex-summary{color:#e0f2fe;border-bottom-color:rgba(186,230,253,.24)}
+body.pool-christmas .dex-slot.unlocked{border-color:#fde68a;background:rgba(186,230,253,.12)}
+body.pool-christmas .dex-puller-tag{background:rgba(253,230,138,.2);color:#fef3c7;border-color:rgba(253,230,138,.52)}
+body.pool-christmas .redeem-input{border-color:#e6c47a;background:#0a1226}
+body.pool-christmas .redeem-submit-btn{background:linear-gradient(135deg,#9f1239,#1d4ed8);border:1px solid #fde68a;box-shadow:0 6px 18px rgba(159,18,57,.4)}
+body.pool-christmas .gacha-toast{background:rgba(13,22,44,.96);border-color:rgba(253,230,138,.88);color:#fef3c7}
+body.pool-christmas .pool-switcher{background:rgba(10,18,38,.72);border-color:rgba(243,216,156,.38)}
+body.pool-christmas .pool-tab{color:#dbeafe}
+
+.pool-switcher.cols-5{grid-template-columns:repeat(6,minmax(0,1fr));max-width:700px}
+.pool-switcher.cols-5 .pool-tab{grid-column:span 2}
+.pool-switcher.cols-5 .pool-tab[data-pool="pool4"],.pool-switcher.cols-5 .pool-tab[data-pool="pool5"]{grid-column:span 3}
+.pool-tab.active[data-pool="pool5"]{background:linear-gradient(135deg,#9f1239 0%,#6b1839 55%,#1e3a8a 100%);border-color:#fde68a;color:#fffbeb;box-shadow:0 4px 16px rgba(159,18,57,.52),0 0 14px rgba(186,230,253,.26)}
+.pool-tab[data-pool="pool5"] .pool-tab-badge{background:rgba(159,18,57,.45);border-color:rgba(253,230,138,.55);color:#fef3c7}
+.pool-tab.active[data-pool="pool5"] .pool-tab-badge{background:rgba(253,230,138,.24);border-color:#fde68a;color:#fffbeb}
+.dex-pool-tabs.cols-5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dex-pool-tabs.cols-5 .dex-pool-tab{grid-column:span 2}
+.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"]{grid-column:span 3}
+.dex-pool-tab.active[data-pool="pool5"]{background:linear-gradient(135deg,#9f1239,#1e3a8a);border-color:#fde68a;color:#fffbeb}
+.log-pool-tag.pool5{background:rgba(159,18,57,.32);border:1px solid rgba(253,230,138,.72);color:#fef3c7}
+
+/* 聖誕禮物箱・原生透明去背 3D 把玩＋實繪蝴蝶結對角解結與星霜童話夜舞台 */
+.xmas-stage-shell{position:relative;width:100%;max-width:368px;min-height:376px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.xmas-period-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border-radius:999px;font-size:.76rem;font-weight:900;letter-spacing:.4px;margin-bottom:6px;background:rgba(159,18,57,.36);border:1px solid rgba(253,230,138,.7);color:#fef3c7;box-shadow:0 4px 14px rgba(0,0,0,.32);z-index:8}
+.xmas-period-pill.is-closed{background:rgba(15,23,42,.78);border-color:rgba(186,230,253,.56);color:#bae6fd}
+.xmas-box-root{position:relative;width:308px;height:308px;display:flex;align-items:center;justify-content:center;perspective:960px;cursor:grab}
+.xmas-box-root:active{cursor:grabbing}
+.xmas-box-root.disabled{filter:saturate(.86) brightness(.94)}
+.xmas-box-3d-pivot{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .28s cubic-bezier(.22,1,.36,1);will-change:transform}
+.xmas-box-root.is-tilting .xmas-box-3d-pivot{transition:transform .06s linear}
+.xmas-interior-glow{position:absolute;left:50%;top:49%;width:214px;height:152px;transform:translate(-50%,-50%) scale(.55);border-radius:50%;background:radial-gradient(circle,rgba(255,250,235,.94) 0%,rgba(253,230,138,.6) 34%,rgba(186,230,253,.36) 64%,transparent 78%);opacity:0;pointer-events:none;z-index:2;transition:opacity .55s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.xmas-box-root.is-opening .xmas-interior-glow{opacity:1;transform:translate(-50%,-56%) scale(1.46)}
+.xmas-ice-mandala{position:absolute;left:50%;top:47%;width:320px;height:320px;transform:translate(-50%,-50%) scale(.35) rotate(0deg);opacity:0;pointer-events:none;z-index:1;transition:opacity .75s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.xmas-box-root.is-opening .xmas-ice-mandala{opacity:.94;transform:translate(-50%,-50%) scale(1.06) rotate(28deg);animation:xmasMandalaSpin 18s linear infinite}
+@keyframes xmasMandalaSpin{from{transform:translate(-50%,-50%) scale(1.06) rotate(28deg)}to{transform:translate(-50%,-50%) scale(1.06) rotate(388deg)}}
+.xmas-card-riser{position:absolute;left:50%;top:50%;width:154px;aspect-ratio:2/3;transform:translate(-50%,-22%) scale(.56);opacity:0;pointer-events:none;z-index:4;border-radius:14px;overflow:hidden;border:2px solid rgba(253,230,138,.92);box-shadow:0 16px 38px rgba(4,9,24,.72),0 0 28px rgba(186,230,253,.55),0 0 46px rgba(253,230,138,.36);transition:transform 1.05s cubic-bezier(.18,.9,.28,1),opacity .65s ease}
+.xmas-card-riser img{width:100%;height:100%;object-fit:cover;display:block}
+.xmas-card-riser::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.52) 50%,rgba(186,230,253,.28) 58%,transparent 72%);transform:translateX(-110%);pointer-events:none}
+.xmas-box-root.is-card-rising .xmas-card-riser{opacity:1;transform:translate(-50%,-62%) scale(1.04)}
+.xmas-box-root.is-card-rising .xmas-card-riser::after{animation:xmasFrostSheen 1.6s ease-in-out .35s infinite}
+@keyframes xmasFrostSheen{0%{transform:translateX(-110%)}65%,100%{transform:translateX(115%)}}
+.xmas-box-root.is-card-climax .xmas-card-riser{transform:translate(-50%,-62%) scale(1.1) rotateY(92deg);opacity:.15;transition:transform .42s cubic-bezier(.4,0,.2,1),opacity .36s ease}
+.xmas-layer-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:transparent}
+.xmas-box-body-wrap{position:absolute;inset:0;z-index:5;filter:drop-shadow(0 16px 26px rgba(3,8,24,.62));transition:transform .78s cubic-bezier(.22,1,.36,1),opacity .68s ease}
+.xmas-box-root.is-card-rising .xmas-box-body-wrap{transform:translateY(54px) scale(.88);opacity:.34}
+.xmas-box-lid-wrap{position:absolute;inset:0;z-index:6;transform-origin:50% 42%;filter:drop-shadow(0 8px 18px rgba(3,8,24,.45));transition:transform .88s cubic-bezier(.22,1,.36,1),opacity .72s ease}
+.xmas-box-root.is-opening .xmas-box-lid-wrap{transform:translate3d(10px,-112px,0) rotate(-13deg) scale(.94);opacity:0}
+.xmas-lid-base-img{clip-path:polygon(0% 21%,26.5% 21%,30% 34.5%,70% 34.5%,73.5% 21%,100% 21%,100% 50.2%,0% 50.2%)}
+.xmas-loop-left-img{clip-path:polygon(21% 4%,50.3% 4%,50.3% 35.5%,21% 35.5%);transform-origin:50% 24.5%;will-change:transform,opacity}
+.xmas-loop-right-img{clip-path:polygon(49.7% 4%,79% 4%,79% 35.5%,49.7% 35.5%);transform-origin:50% 24.5%;will-change:transform,opacity}
+.xmas-knot-img{clip-path:circle(9.8% at 50% 25.2%);transform-origin:50% 24.5%;will-change:transform,opacity}
+.xmas-static-lid-full{clip-path:inset(0 0 49.8% 0);transition:opacity .1s ease}
+.xmas-bow-svg-wrap{position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .26s ease,transform .42s ease}
+.xmas-box-root.is-opening .xmas-bow-svg-wrap{opacity:0;transform:translateY(-26px) scale(1.08)}
+.xmas-bow-svg{width:100%;height:100%;overflow:visible}
+/* 直接貼合左/右緞帶尾端的大範圍直覺拖曳熱區 */
+.xmas-tail-grip{position:absolute;width:88px;height:120px;border-radius:36px;transform:translate(-50%,-50%);z-index:9;cursor:grab;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;touch-action:none}
+.xmas-tail-grip:active{cursor:grabbing}
+.xmas-tail-dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fffbeb 0%,#fde68a 46%,rgba(190,18,60,.85) 100%);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(253,230,138,.22),0 0 14px rgba(253,230,138,.85);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#7f1d1d;font-weight:900;animation:xmasGripPulse 2.2s ease-in-out infinite;transition:transform .16s ease,opacity .2s ease}
+.xmas-tail-grip.is-active .xmas-tail-dot{transform:scale(1.22);animation:none;box-shadow:0 0 0 6px rgba(186,230,253,.42),0 0 22px rgba(253,230,138,1)}
+.xmas-tail-grip.is-hidden{opacity:0;pointer-events:none}
+@keyframes xmasGripPulse{0%,100%{transform:scale(1);opacity:.88;box-shadow:0 0 0 3px rgba(253,230,138,.22),0 0 12px rgba(253,230,138,.72)}50%{transform:scale(1.12);opacity:1;box-shadow:0 0 0 8px rgba(186,230,253,.24),0 0 20px rgba(253,230,138,.96)}}
+.xmas-pull-guide-pill{margin-top:4px;z-index:10;pointer-events:none;white-space:nowrap;padding:5px 14px;border-radius:999px;background:rgba(13,22,44,.82);border:1.5px solid rgba(253,230,138,.76);color:#fef3c7;font-size:.78rem;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.42);transition:opacity .22s ease}
+.xmas-closed-footer{margin-top:6px;z-index:11;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 16px;border-radius:18px;background:rgba(11,19,38,.86);border:1.5px solid rgba(243,216,156,.75);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 18px rgba(186,230,253,.18);text-align:center;backdrop-filter:blur(6px);max-width:316px}
+.xmas-closed-title{font-family:"Noto Serif TC","Cormorant Garamond",serif;font-size:.94rem;font-weight:900;color:#fef3c7;letter-spacing:.8px}
+.xmas-closed-sub{font-size:.74rem;font-weight:700;color:#dbeafe;line-height:1.45}
+.xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
+.xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261220_v2">
+<link rel="stylesheet" href="site-menu.css?v=20261220_v4">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261220_v2";
+const SITE_VERSION = "20261220_v4";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -583,8 +709,8 @@ const SITE_VERSION = "20261220_v2";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261220_v2"></script>
-<script src="leaderboard-config.js?v=20261220_v2"></script>
+<script src="site-menu.js?v=20261220_v4"></script>
+<script src="leaderboard-config.js?v=20261220_v4"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -632,6 +758,10 @@ const SITE_VERSION = "20261220_v2";
                 <span>🔮 第四彈・花魂覺醒</span>
                 <span class="pool-tab-badge" id="poolTabCount_pool4">敬請期待</span>
             </button>
+            <button type="button" class="pool-tab" id="poolTab_pool5" data-pool="pool5" role="tab" aria-selected="false" onclick="switchGachaPool('pool5')" style="display:none">
+                <span>🎄 聖誕限定・星霜夜櫻</span>
+                <span class="pool-tab-badge" id="poolTabCount_pool5">12/21–27</span>
+            </button>
         </div>
         <div class="stage-sub" id="stageSub">HUAJIAN LOUNGE・NOCTURNAL STAR REALM</div>
         <div class="stage-title" id="stageTitle">✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨</div>
@@ -670,6 +800,7 @@ const SITE_VERSION = "20261220_v2";
             <button type="button" class="dex-pool-tab" id="dexTab_pool2" data-pool="pool2" onclick="openFullDex('pool2')">🌸 第二彈・晨光花語</button>
             <button type="button" class="dex-pool-tab" id="dexTab_pool3" data-pool="pool3" onclick="openFullDex('pool3')" style="display:none">🌿 第三彈・秘境森語</button>
             <button type="button" class="dex-pool-tab" id="dexTab_pool4" data-pool="pool4" onclick="openFullDex('pool4')" style="display:none">🔮 第四彈・花魂覺醒</button>
+            <button type="button" class="dex-pool-tab" id="dexTab_pool5" data-pool="pool5" onclick="openFullDex('pool5')" style="display:none">🎄 聖誕限定・星霜夜櫻</button>
         </div>
         <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
         <div class="dex-grid" id="dexGrid"></div>
@@ -739,10 +870,10 @@ const SITE_VERSION = "20261220_v2";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261220_v2"></script>
+<script src="menu-sync.js?v=20261220_v4"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261220_v2";
+const GACHA_CARD_VER = "20261220_v4";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -885,12 +1016,43 @@ const GACHA_POOLS = {
             `角色圖鑑/抽卡卡背4.jpg?v=${GACHA_CARD_VER}`,
             `角色圖鑑/抽卡卡背4.png?v=${GACHA_CARD_VER}`
         ]
+    },
+    pool5: {
+        id: "pool5",
+        icon: "🎄",
+        pillBorder: "#fde68a",
+        pillColor: "#fef3c7",
+        tabLabel: "🎄 聖誕限定・星霜夜櫻",
+        shortLabel: "聖誕限定",
+        logBadge: "🎄 聖誕限定",
+        dexTitle: "📖 聖誕限定・星霜夜櫻 全圖鑑（永久珍藏）",
+        stageSub: "HUAJIAN LOUNGE・STARFROST FAIRYTALE NIGHT (12/21–12/27)",
+        folder: "花間夜櫻抽卡聖誕",
+        themeClass: "pool-christmas",
+        openingMode: "xmas_giftbox_v4",
+        startDate: "2026-12-21",
+        endDate: "2026-12-27",
+        gateCover: `聖誕箱子.png?v=${GACHA_CARD_VER}`,
+        gateCoverFallbacks: [
+            `聖誕箱子.png?v=${GACHA_CARD_VER}`,
+            `聖誕箱子.PNG?v=${GACHA_CARD_VER}`,
+            `聖誕箱子.jpg?v=${GACHA_CARD_VER}`,
+            `聖誕箱子.JPG?v=${GACHA_CARD_VER}`
+        ],
+        cardBack: `聖誕卡背.jpg?v=${GACHA_CARD_VER}`,
+        cardBackFallbacks: [
+            `聖誕卡背.jpg?v=${GACHA_CARD_VER}`,
+            `聖誕卡背.JPG?v=${GACHA_CARD_VER}`,
+            `聖誕卡背.jpeg?v=${GACHA_CARD_VER}`,
+            `聖誕卡背.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.jpg?v=${GACHA_CARD_VER}`
+        ]
     }
 };
 
 function normalizePoolId(rawPool) {
     const p = String(rawPool || "").trim().toLowerCase();
-    if (p === "pool2" || p === "pool3" || p === "pool4") return p;
+    if (p === "pool2" || p === "pool3" || p === "pool4" || p === "pool5") return p;
     return "pool1";
 }
 
@@ -969,7 +1131,8 @@ let GACHA_CARDS_BY_POOL = {
     pool1: FALLBACK_GACHA_CARDS.slice(),
     pool2: [],
     pool3: [],
-    pool4: []
+    pool4: [],
+    pool5: []
 };
 
 function encodeRepoPath(relPath) {
@@ -1046,6 +1209,9 @@ function hydrateCachedGachaCardsSync() {
             if (Array.isArray(cachedCards.pool4)) {
                 GACHA_CARDS_BY_POOL.pool4 = cachedCards.pool4;
             }
+            if (Array.isArray(cachedCards.pool5)) {
+                GACHA_CARDS_BY_POOL.pool5 = cachedCards.pool5;
+            }
         }
     } catch (e) {}
 }
@@ -1059,19 +1225,22 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
                 const scannedPool2 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool2.folder);
                 const scannedPool3 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool3.folder);
                 const scannedPool4 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool4.folder);
+                const scannedPool5 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool5.folder);
                 if (scannedPool1.length > 0) {
                     GACHA_CARDS_BY_POOL.pool1 = scannedPool1;
                 }
                 GACHA_CARDS_BY_POOL.pool2 = scannedPool2;
                 GACHA_CARDS_BY_POOL.pool3 = scannedPool3;
                 GACHA_CARDS_BY_POOL.pool4 = scannedPool4;
+                GACHA_CARDS_BY_POOL.pool5 = scannedPool5;
                 lastCardsSyncAt = Date.now();
                 try {
                     localStorage.setItem(GACHA_CARDS_FALLBACK_KEY, JSON.stringify({
                         pool1: GACHA_CARDS_BY_POOL.pool1,
                         pool2: GACHA_CARDS_BY_POOL.pool2,
                         pool3: GACHA_CARDS_BY_POOL.pool3,
-                        pool4: GACHA_CARDS_BY_POOL.pool4
+                        pool4: GACHA_CARDS_BY_POOL.pool4,
+                        pool5: GACHA_CARDS_BY_POOL.pool5
                     }));
                 } catch (e) {}
                 return;
@@ -1094,6 +1263,9 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
             if (Array.isArray(cachedCards.pool4)) {
                 GACHA_CARDS_BY_POOL.pool4 = cachedCards.pool4;
             }
+            if (Array.isArray(cachedCards.pool5)) {
+                GACHA_CARDS_BY_POOL.pool5 = cachedCards.pool5;
+            }
         }
     } catch (e) {}
 }
@@ -1106,6 +1278,9 @@ const DEFAULT_DAILY_MILESTONE_ENABLED = true;
 const DEFAULT_POOL2_ENABLED = false;
 const DEFAULT_POOL3_ENABLED = false;
 const DEFAULT_POOL4_ENABLED = true;
+const DEFAULT_POOL5_ENABLED = true;
+const XMAS_START_DATE = "2026-12-21";
+const XMAS_END_DATE = "2026-12-27";
 
 function getTaipeiNowParts(dateObj = new Date()) {
     try {
@@ -1279,9 +1454,13 @@ let cloudState = {
     pool2Enabled: DEFAULT_POOL2_ENABLED,
     pool3Enabled: DEFAULT_POOL3_ENABLED,
     pool4Enabled: DEFAULT_POOL4_ENABLED,
+    pool5Enabled: DEFAULT_POOL5_ENABLED,
+    xmasStartDate: XMAS_START_DATE,
+    xmasEndDate: XMAS_END_DATE,
+    xmasTestBypass: false,
     dailyProgress: {},
     logs: [],
-    dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {} }
+    dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} }
 };
 
 function getGachaApiUrl() {
@@ -1306,7 +1485,7 @@ function getTodayKey() {
 }
 
 function extractDexByPoolFromRaw(raw) {
-    const res = { pool1: {}, pool2: {}, pool3: {}, pool4: {} };
+    const res = { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} };
     if (!raw || typeof raw !== "object") return res;
     if (raw.dexByPool && typeof raw.dexByPool === "object") {
         if (raw.dexByPool.pool1 && typeof raw.dexByPool.pool1 === "object") {
@@ -1320,6 +1499,9 @@ function extractDexByPoolFromRaw(raw) {
         }
         if (raw.dexByPool.pool4 && typeof raw.dexByPool.pool4 === "object") {
             res.pool4 = Object.assign({}, raw.dexByPool.pool4);
+        }
+        if (raw.dexByPool.pool5 && typeof raw.dexByPool.pool5 === "object") {
+            res.pool5 = Object.assign({}, raw.dexByPool.pool5);
         }
     }
     if (raw.dex && typeof raw.dex === "object" && Object.keys(res.pool1).length === 0) {
@@ -1339,6 +1521,10 @@ function loadLocalDailyLock() {
             const savedPool2Enabled = (typeof raw.pool2Enabled === "boolean") ? raw.pool2Enabled : DEFAULT_POOL2_ENABLED;
             const savedPool3Enabled = (typeof raw.pool3Enabled === "boolean") ? raw.pool3Enabled : DEFAULT_POOL3_ENABLED;
             const savedPool4Enabled = (typeof raw.pool4Enabled === "boolean") ? raw.pool4Enabled : DEFAULT_POOL4_ENABLED;
+            const savedPool5Enabled = (typeof raw.pool5Enabled === "boolean") ? raw.pool5Enabled : DEFAULT_POOL5_ENABLED;
+            const savedXmasStart = raw.xmasStartDate || XMAS_START_DATE;
+            const savedXmasEnd = raw.xmasEndDate || XMAS_END_DATE;
+            const savedXmasBypass = Boolean(raw.xmasTestBypass);
             const savedDexByPool = extractDexByPoolFromRaw(raw);
             if (normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs)) {
                 const sameSlot = raw.slotKey === curSlot.slotKey;
@@ -1354,6 +1540,10 @@ function loadLocalDailyLock() {
                     pool2Enabled: savedPool2Enabled,
                     pool3Enabled: savedPool3Enabled,
                     pool4Enabled: savedPool4Enabled,
+                    pool5Enabled: savedPool5Enabled,
+                    xmasStartDate: savedXmasStart,
+                    xmasEndDate: savedXmasEnd,
+                    xmasTestBypass: savedXmasBypass,
                     dailyProgress: (raw.dailyProgress && typeof raw.dailyProgress === "object") ? raw.dailyProgress : {},
                     logs: raw.logs,
                     dexByPool: savedDexByPool
@@ -1371,6 +1561,10 @@ function loadLocalDailyLock() {
                 pool2Enabled: savedPool2Enabled,
                 pool3Enabled: savedPool3Enabled,
                 pool4Enabled: savedPool4Enabled,
+                pool5Enabled: savedPool5Enabled,
+                xmasStartDate: savedXmasStart,
+                xmasEndDate: savedXmasEnd,
+                xmasTestBypass: savedXmasBypass,
                 dailyProgress: {},
                 logs: [],
                 dexByPool: savedDexByPool
@@ -1389,9 +1583,13 @@ function loadLocalDailyLock() {
         pool2Enabled: DEFAULT_POOL2_ENABLED,
         pool3Enabled: DEFAULT_POOL3_ENABLED,
         pool4Enabled: DEFAULT_POOL4_ENABLED,
+        pool5Enabled: DEFAULT_POOL5_ENABLED,
+        xmasStartDate: XMAS_START_DATE,
+        xmasEndDate: XMAS_END_DATE,
+        xmasTestBypass: false,
         dailyProgress: {},
         logs: [],
-        dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {} }
+        dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} }
     };
 }
 
@@ -1400,8 +1598,8 @@ function saveLocalDailyLock(st) {
         const curSlot = getCurrentSlotInfo();
         const today = normalizeDateStr(st.date) || curSlot.date;
         const dexByPool = (st.dexByPool && typeof st.dexByPool === "object")
-            ? { pool1: st.dexByPool.pool1 || {}, pool2: st.dexByPool.pool2 || {}, pool3: st.dexByPool.pool3 || {}, pool4: st.dexByPool.pool4 || {} }
-            : { pool1: {}, pool2: {}, pool3: {}, pool4: {} };
+            ? { pool1: st.dexByPool.pool1 || {}, pool2: st.dexByPool.pool2 || {}, pool3: st.dexByPool.pool3 || {}, pool4: st.dexByPool.pool4 || {}, pool5: st.dexByPool.pool5 || {} }
+            : { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} };
         localStorage.setItem(LOCAL_DAILY_LOCK_KEY, JSON.stringify({
             date: today,
             slotKey: st.slotKey || curSlot.slotKey,
@@ -1414,6 +1612,10 @@ function saveLocalDailyLock(st) {
             pool2Enabled: (typeof st.pool2Enabled === "boolean") ? st.pool2Enabled : DEFAULT_POOL2_ENABLED,
             pool3Enabled: (typeof st.pool3Enabled === "boolean") ? st.pool3Enabled : DEFAULT_POOL3_ENABLED,
             pool4Enabled: (typeof st.pool4Enabled === "boolean") ? st.pool4Enabled : DEFAULT_POOL4_ENABLED,
+            pool5Enabled: (typeof st.pool5Enabled === "boolean") ? st.pool5Enabled : DEFAULT_POOL5_ENABLED,
+            xmasStartDate: st.xmasStartDate || XMAS_START_DATE,
+            xmasEndDate: st.xmasEndDate || XMAS_END_DATE,
+            xmasTestBypass: Boolean(st.xmasTestBypass),
             dailyProgress: st.dailyProgress || {},
             logs: Array.isArray(st.logs) ? st.logs : [],
             dex: dexByPool.pool1,
@@ -1661,8 +1863,17 @@ function applyServerState(data) {
     const pool4Enabled = (typeof data.pool4Enabled === "boolean")
         ? data.pool4Enabled
         : DEFAULT_POOL4_ENABLED;
+    const pool5Enabled = (typeof data.pool5Enabled === "boolean")
+        ? data.pool5Enabled
+        : DEFAULT_POOL5_ENABLED;
+    const xmasStartDate = normalizeDateStr(data.xmasStartDate) || XMAS_START_DATE;
+    const xmasEndDate = normalizeDateStr(data.xmasEndDate) || XMAS_END_DATE;
+    const xmasTestBypass = Boolean(data.xmasTestBypass);
     if (cloudState && cloudState.dexByPool && cloudState.dexByPool.pool4 && Object.keys(normDexByPool.pool4).length === 0) {
         normDexByPool.pool4 = Object.assign({}, cloudState.dexByPool.pool4);
+    }
+    if (cloudState && cloudState.dexByPool && cloudState.dexByPool.pool5 && Object.keys(normDexByPool.pool5).length === 0) {
+        normDexByPool.pool5 = Object.assign({}, cloudState.dexByPool.pool5);
     }
 
     if (!pool2Enabled && activePoolId === "pool2") {
@@ -1676,6 +1887,11 @@ function applyServerState(data) {
         try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool1"); } catch (e) {}
     }
     if (!pool4Enabled && !isPool4PreviewMode() && activePoolId === "pool4") {
+        activePoolId = "pool1";
+        dexModalPoolId = "pool1";
+        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool1"); } catch (e) {}
+    }
+    if (!pool5Enabled && !isPool5PreviewMode() && activePoolId === "pool5") {
         activePoolId = "pool1";
         dexModalPoolId = "pool1";
         try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool1"); } catch (e) {}
@@ -1694,6 +1910,10 @@ function applyServerState(data) {
         pool2Enabled: pool2Enabled,
         pool3Enabled: pool3Enabled,
         pool4Enabled: pool4Enabled,
+        pool5Enabled: pool5Enabled,
+        xmasStartDate: xmasStartDate,
+        xmasEndDate: xmasEndDate,
+        xmasTestBypass: xmasTestBypass,
         dailyProgress: normDailyProgress,
         logs: normLogs,
         dexByPool: normDexByPool
@@ -1826,7 +2046,7 @@ function applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, tod
     if (!cloudState.byMember) cloudState.byMember = {};
     if (!cloudState.bonusByMember) cloudState.bonusByMember = {};
     if (!cloudState.logs) cloudState.logs = [];
-    if (!cloudState.dexByPool) cloudState.dexByPool = { pool1: {}, pool2: {}, pool3: {}, pool4: {} };
+    if (!cloudState.dexByPool) cloudState.dexByPool = { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} };
     if (!cloudState.dexByPool[targetPoolId]) cloudState.dexByPool[targetPoolId] = {};
 
     if (usedExtra) {
@@ -1998,19 +2218,62 @@ function isPool4EnabledNow() {
     return Boolean((cloudState && cloudState.pool4Enabled) || isPool4PreviewMode());
 }
 
+function isPool5PreviewMode() {
+    try {
+        const sp = new URLSearchParams(window.location.search);
+        const p = sp.get("xmaspreview") || sp.get("previewPool5");
+        return p === "1" || p === "true";
+    } catch (e) {
+        return false;
+    }
+}
+
+function getXmasWindowState() {
+    const today = getTaipeiNowParts().date;
+    const start = (cloudState && cloudState.xmasStartDate) || XMAS_START_DATE;
+    const end = (cloudState && cloudState.xmasEndDate) || XMAS_END_DATE;
+    if (today < start) return "before";
+    if (today > end) return "ended";
+    return "open";
+}
+
+function isXmasDrawOpenNow() {
+    if (isPool5PreviewMode()) return true;
+    if (cloudState && cloudState.xmasTestBypass) return true;
+    return getXmasWindowState() === "open";
+}
+
+function isPool5EnabledNow() {
+    if (isPool5PreviewMode()) return true;
+    if (cloudState && typeof cloudState.pool5Enabled === "boolean") return cloudState.pool5Enabled;
+    return DEFAULT_POOL5_ENABLED;
+}
+
+function isPool5DexAllowed() {
+    return true;
+}
+
 function isPoolAllowedNow(poolId) {
     const pid = normalizePoolId(poolId);
     if (pid === "pool1") return true;
     if (pid === "pool2") return isPool2EnabledNow();
     if (pid === "pool3") return isPool3EnabledNow();
     if (pid === "pool4") return isPool4EnabledNow();
+    if (pid === "pool5") return isPool5EnabledNow();
     return false;
+}
+
+function isPoolDexTabAllowed(poolId) {
+    const pid = normalizePoolId(poolId);
+    if (pid === "pool5") return isPool5DexAllowed();
+    return isPoolAllowedNow(pid);
 }
 
 function applyPoolTheme(poolId = activePoolId) {
     const p2Open = isPool2EnabledNow();
     const p3Open = isPool3EnabledNow();
     const p4Open = isPool4EnabledNow();
+    const p5Open = isPool5EnabledNow();
     let pid = normalizePoolId(poolId);
     if (!isPoolAllowedNow(pid)) {
         pid = "pool1";
@@ -2023,20 +2286,30 @@ function applyPoolTheme(poolId = activePoolId) {
     if (p2Open) visiblePools.push("pool2");
     if (p3Open) visiblePools.push("pool3");
     if (p4Open) visiblePools.push("pool4");
+    if (p5Open) visiblePools.push("pool5");
     const hasMultiPools = visiblePools.length > 1;
     const isCols3 = visiblePools.length === 3;
-    const isCols4 = visiblePools.length >= 4;
+    const isCols4 = visiblePools.length === 4;
+    const isCols5 = visiblePools.length >= 5;
+
+    const visibleDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5"].filter(id => isPoolDexTabAllowed(id));
+    const hasMultiDexPools = visibleDexPools.length > 1;
 
     const cfg = getPoolConfig(pid);
     document.body.classList.toggle("pool-skyblue", pid === "pool2");
     document.body.classList.toggle("pool-forest", pid === "pool3");
     document.body.classList.toggle("pool-awakening", pid === "pool4");
+    document.body.classList.toggle("pool-christmas", pid === "pool5");
 
     const panelTitleEl = document.querySelector(".panel-title");
     if (panelTitleEl) {
-        panelTitleEl.textContent = pid === "pool4"
-            ? "🔮 第四彈・花魂覺醒（橫向撕開卡包）"
-            : "🌸 花間抽卡・往下拖曳滑動開門";
+        if (pid === "pool5") {
+            panelTitleEl.textContent = "🎄 聖誕限定・星霜夜櫻（拉蝴蝶結開禮物箱）";
+        } else if (pid === "pool4") {
+            panelTitleEl.textContent = "🔮 第四彈・花魂覺醒（橫向撕開卡包）";
+        } else {
+            panelTitleEl.textContent = "🌸 花間抽卡・往下拖曳滑動開門";
+        }
     }
 
     const switcherEl = document.getElementById("poolSwitcher");
@@ -2044,16 +2317,18 @@ function applyPoolTheme(poolId = activePoolId) {
         switcherEl.style.display = hasMultiPools ? "" : "none";
         switcherEl.classList.toggle("cols-3", isCols3);
         switcherEl.classList.toggle("cols-4", isCols4);
+        switcherEl.classList.toggle("cols-5", isCols5);
     }
 
     const dexTabsEl = document.getElementById("dexPoolTabs");
     if (dexTabsEl) {
-        dexTabsEl.style.display = hasMultiPools ? "" : "none";
-        dexTabsEl.classList.toggle("cols-3", isCols3);
-        dexTabsEl.classList.toggle("cols-4", isCols4);
+        dexTabsEl.style.display = hasMultiDexPools ? "" : "none";
+        dexTabsEl.classList.toggle("cols-3", visibleDexPools.length === 3);
+        dexTabsEl.classList.toggle("cols-4", visibleDexPools.length === 4);
+        dexTabsEl.classList.toggle("cols-5", visibleDexPools.length >= 5);
     }
 
-    ["pool1", "pool2", "pool3", "pool4"].forEach(id => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(id => {
         const allowed = isPoolAllowedNow(id);
         const tab = document.getElementById("poolTab_" + id);
         if (tab) {
@@ -2064,7 +2339,7 @@ function applyPoolTheme(poolId = activePoolId) {
         }
         const dTab = document.getElementById("dexTab_" + id);
         if (dTab) {
-            dTab.style.display = allowed ? "" : "none";
+            dTab.style.display = isPoolDexTabAllowed(id) ? "" : "none";
         }
     });
 
@@ -2074,11 +2349,15 @@ function applyPoolTheme(poolId = activePoolId) {
 
 function isPoolEffectivelyExhausted(poolId) {
     const pid = normalizePoolId(poolId);
+    if (pid === "pool5" && !isXmasDrawOpenNow()) return true;
     if (isFullDexCompleted(pid)) return true;
     return false;
 }
 
 function pickBestDefaultPoolId() {
+    if (isPoolAllowedNow("pool5") && isXmasDrawOpenNow() && hasDrawableCards("pool5") && !isFullDexCompleted("pool5")) {
+        return "pool5";
+    }
     const poolOrder = ["pool4", "pool3", "pool2", "pool1"];
     for (const pid of poolOrder) {
         if (isPoolAllowedNow(pid) && hasDrawableCards(pid) && !isFullDexCompleted(pid)) {
@@ -2120,6 +2399,10 @@ function switchGachaPool(poolId) {
     }
     if (nextPool === "pool4" && !isPool4EnabledNow()) {
         showToast("🔮 第四彈「花魂覺醒」卡池尚未開放喔，敬請期待！");
+        return;
+    }
+    if (nextPool === "pool5" && !isPool5EnabledNow()) {
+        showToast("🎄 聖誕限定「星霜夜櫻」卡池尚未開放喔，但可點右下角全圖鑑瀏覽！");
         return;
     }
     userManuallySelectedPool = true;
@@ -3460,9 +3743,826 @@ const V9_PACK_ENGINE = (() => {
     };
 })();
 
+
+const XMAS_GIFTBOX_ENGINE = (() => {
+    const PULL_THRESHOLD = 175;
+    const COMPLETE_RATIO = 0.90;
+    const RELEASE_RATIO = 0.88;
+    const KNOT_POP_RATIO = 0.72;
+
+    let audioCtx = null;
+    let snowParticles = [];
+    let snowRafId = 0;
+    let snowLoopActive = false;
+    let knotPoppedOnce = false;
+    let dragCtx = null;
+    let tiltCtx = null;
+
+    function getAudioCtx() {
+        try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+            return audioCtx;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function playMusicBoxNote(freq, delaySec = 0, duration = 0.9, gainVal = 0.08) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+            const now = ctx.currentTime + delaySec;
+            const osc = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc2.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 2, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            const subGain = ctx.createGain();
+            subGain.gain.setValueAtTime(0.18, now);
+            osc.connect(gain);
+            osc2.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc2.start(now);
+            osc.stop(now + duration + 0.04);
+            osc2.stop(now + duration + 0.04);
+        } catch (e) {}
+    }
+
+    function playKnotUntieChime() {
+        playMusicBoxNote(1046.5, 0, 0.45, 0.07);
+        playMusicBoxNote(1318.5, 0.06, 0.55, 0.065);
+    }
+
+    function playStarfrostWaltzChime() {
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
+        notes.forEach((f, idx) => {
+            playMusicBoxNote(f, idx * 0.09, 1.35, 0.065);
+        });
+    }
+
+    function playRevealSparkleChime(isNewUnlock) {
+        const notes = isNewUnlock
+            ? [783.99, 987.77, 1174.66, 1567.98, 2093.0]
+            : [659.25, 783.99, 1046.5, 1318.51];
+        notes.forEach((f, idx) => {
+            playMusicBoxNote(f, idx * 0.075, 1.2, 0.07);
+        });
+    }
+
+    function stopSnowFx() {
+        snowLoopActive = false;
+        if (snowRafId) {
+            cancelAnimationFrame(snowRafId);
+            snowRafId = 0;
+        }
+        snowParticles = [];
+        const cvs = document.getElementById("v9FxCanvas");
+        if (cvs) {
+            const ctx = cvs.getContext("2d");
+            if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
+        }
+    }
+
+    function drawFeatherSnowflake(ctx, radius, alpha, colorStr) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = colorStr;
+        ctx.lineCap = "round";
+        ctx.lineWidth = Math.max(1, radius * 0.12);
+        for (let i = 0; i < 6; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -radius);
+            ctx.stroke();
+
+            const b1 = radius * 0.48;
+            const l1 = radius * 0.34;
+            ctx.beginPath();
+            ctx.moveTo(0, -b1);
+            ctx.lineTo(-l1 * 0.72, -(b1 + l1 * 0.68));
+            ctx.moveTo(0, -b1);
+            ctx.lineTo(l1 * 0.72, -(b1 + l1 * 0.68));
+            ctx.stroke();
+
+            const b2 = radius * 0.76;
+            const l2 = radius * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(0, -b2);
+            ctx.lineTo(-l2 * 0.72, -(b2 + l2 * 0.68));
+            ctx.moveTo(0, -b2);
+            ctx.lineTo(l2 * 0.72, -(b2 + l2 * 0.68));
+            ctx.stroke();
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(1.2, radius * 0.16), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawSakuraPetal(ctx, radius, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        const grad = ctx.createLinearGradient(0, -radius, 0, radius);
+        grad.addColorStop(0, "#fff1f5");
+        grad.addColorStop(0.55, "#fbcfe8");
+        grad.addColorStop(1, "#f9a8d4");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -radius);
+        ctx.bezierCurveTo(radius * 0.85, -radius * 0.55, radius * 0.85, radius * 0.55, 0, radius);
+        ctx.bezierCurveTo(-radius * 0.85, radius * 0.55, -radius * 0.85, -radius * 0.55, 0, -radius);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function getBoxCenterOnViewport() {
+        const boxEl = document.getElementById("xmasBoxRoot") || document.getElementById("sealArena");
+        if (!boxEl) return { x: window.innerWidth * 0.5, y: window.innerHeight * 0.45 };
+        const r = boxEl.getBoundingClientRect();
+        return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.46 };
+    }
+
+    function ensureSnowLoop() {
+        const cvs = document.getElementById("v9FxCanvas");
+        if (!cvs) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
+            cvs.width = Math.round(w * dpr);
+            cvs.height = Math.round(h * dpr);
+        }
+        if (snowLoopActive) return;
+        snowLoopActive = true;
+
+        const tick = () => {
+            if (!snowLoopActive) return;
+            const ctx = cvs.getContext("2d");
+            if (!ctx) return;
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, w, h);
+
+            let alive = 0;
+            for (let i = 0; i < snowParticles.length; i++) {
+                const p = snowParticles[i];
+                p.age += 16.6;
+                if (p.age >= p.life) continue;
+                alive++;
+                const t = p.age / p.life;
+                const fadeIn = Math.min(1, t / 0.14);
+                const fadeOut = t > 0.68 ? Math.max(0, 1 - (t - 0.68) / 0.32) : 1;
+                const alpha = p.baseAlpha * fadeIn * fadeOut;
+
+                if (p.swirl) {
+                    p.angle += p.angularVel;
+                    p.radius += p.radialVel;
+                    p.y += p.vy;
+                    p.vy *= 0.992;
+                    p.x = p.cx + Math.cos(p.angle) * p.radius;
+                } else {
+                    p.vx *= 0.986;
+                    p.vy += p.gravity;
+                    p.x += p.vx + Math.sin(p.age * 0.004 + p.phase) * p.sway;
+                    p.y += p.vy;
+                }
+                p.rot += p.rotSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                if (p.kind === "snow") {
+                    drawFeatherSnowflake(ctx, p.size, alpha, p.color);
+                } else if (p.kind === "petal") {
+                    drawSakuraPetal(ctx, p.size, alpha);
+                } else {
+                    ctx.globalAlpha = alpha;
+                    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size);
+                    g.addColorStop(0, "#ffffff");
+                    g.addColorStop(0.45, p.color);
+                    g.addColorStop(1, "rgba(255,255,255,0)");
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+            ctx.restore();
+
+            if (alive === 0) {
+                snowLoopActive = false;
+                snowParticles = [];
+                ctx.clearRect(0, 0, cvs.width, cvs.height);
+                return;
+            }
+            snowRafId = requestAnimationFrame(tick);
+        };
+        snowRafId = requestAnimationFrame(tick);
+    }
+
+    function spawnRibbonSparkles(x, y, count = 12) {
+        const colors = ["#fef3c7", "#e0f2fe", "#fbcfe8", "#fde68a"];
+        for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 0.8 + Math.random() * 2.4;
+            snowParticles.push({
+                kind: i % 3 === 0 ? "snow" : "mote",
+                x, y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 0.8,
+                gravity: 0.015,
+                sway: 0.35,
+                phase: Math.random() * 6.28,
+                size: i % 3 === 0 ? (4.5 + Math.random() * 4) : (3 + Math.random() * 4),
+                rot: Math.random() * 6.28,
+                rotSpeed: (Math.random() - 0.5) * 0.05,
+                baseAlpha: 0.85,
+                color: colors[i % colors.length],
+                age: 0,
+                life: 850 + Math.random() * 650,
+                swirl: false
+            });
+        }
+        ensureSnowLoop();
+    }
+
+    function triggerStarfrostFairytaleNightFx(isNewUnlock = false) {
+        const c = getBoxCenterOnViewport();
+        const snowColors = ["#ffffff", "#e0f2fe", "#bae6fd", "#fef9c3"];
+        const snowCount = isNewUnlock ? 94 : 78;
+        const petalCount = isNewUnlock ? 44 : 34;
+        const moteCount = isNewUnlock ? 64 : 50;
+
+        for (let i = 0; i < snowCount; i++) {
+            const isSwirl = i < Math.floor(snowCount * 0.6);
+            const ang = Math.random() * Math.PI * 2;
+            snowParticles.push({
+                kind: "snow",
+                cx: c.x + (Math.random() - 0.5) * 34,
+                x: c.x + (Math.random() - 0.5) * 44,
+                y: c.y + (Math.random() - 0.5) * 26,
+                angle: ang,
+                radius: 12 + Math.random() * 36,
+                radialVel: 0.55 + Math.random() * 1.15,
+                angularVel: (i % 2 === 0 ? 1 : -1) * (0.014 + Math.random() * 0.022),
+                vx: (Math.random() - 0.5) * 4.2,
+                vy: isSwirl ? -(0.85 + Math.random() * 1.45) : -(1.6 + Math.random() * 2.8),
+                gravity: 0.022,
+                sway: 0.65 + Math.random() * 0.7,
+                phase: Math.random() * 6.28,
+                size: 5.5 + Math.random() * 9.5,
+                rot: Math.random() * 6.28,
+                rotSpeed: (Math.random() - 0.5) * 0.032,
+                baseAlpha: 0.72 + Math.random() * 0.25,
+                color: snowColors[i % snowColors.length],
+                age: 0,
+                life: 2400 + Math.random() * 1700,
+                swirl: isSwirl
+            });
+        }
+
+        for (let j = 0; j < petalCount; j++) {
+            const ang = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
+            const spd = 1.6 + Math.random() * 3.1;
+            snowParticles.push({
+                kind: "petal",
+                x: c.x + (Math.random() - 0.5) * 56,
+                y: c.y + (Math.random() - 0.5) * 22,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 0.9,
+                gravity: 0.024,
+                sway: 1.0 + Math.random() * 0.9,
+                phase: Math.random() * 6.28,
+                size: 5 + Math.random() * 5.5,
+                rot: Math.random() * 6.28,
+                rotSpeed: (Math.random() - 0.5) * 0.06,
+                baseAlpha: 0.78,
+                color: "#fbcfe8",
+                age: 0,
+                life: 2300 + Math.random() * 1500,
+                swirl: false
+            });
+        }
+
+        for (let k = 0; k < moteCount; k++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 0.7 + Math.random() * 2.8;
+            snowParticles.push({
+                kind: "mote",
+                x: c.x + (Math.random() - 0.5) * 32,
+                y: c.y + (Math.random() - 0.5) * 22,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 1.2,
+                gravity: -0.008,
+                sway: 0.4,
+                phase: Math.random() * 6.28,
+                size: 3 + Math.random() * 6.5,
+                rot: 0,
+                rotSpeed: 0,
+                baseAlpha: 0.88,
+                color: k % 2 === 0 ? "#fde68a" : "#bae6fd",
+                age: 0,
+                life: 1800 + Math.random() * 1600,
+                swirl: false
+            });
+        }
+        ensureSnowLoop();
+    }
+
+    function updateBowGeometry(progress, side = "right") {
+        const p = Math.max(0, Math.min(1, progress));
+        const p1 = Math.min(1, p / KNOT_POP_RATIO);
+        const p2 = p > KNOT_POP_RATIO ? Math.min(1, (p - KNOT_POP_RATIO) / (0.92 - KNOT_POP_RATIO)) : 0;
+
+        // 對角真實解結物理（直接驅動原生透明聖誕箱子.png 的實繪左右蝴蝶結圈）：
+        // 拉右下尾端(side="right") -> 先縮左上圈(leftLoop: 1 -> 0.08)，右上圈維持 1.0 直到 p > 0.72 結心鬆開才攤平
+        // 拉左下尾端(side="left")  -> 自動鏡像先縮右上圈
+        const shrinkingScale = Math.max(0.08, 1 - p1 * 0.92);
+        const steadyScale = p2 > 0 ? Math.max(0.18, 1 - p2 * 0.82) : 1;
+        const leftLoopScale = side === "right" ? shrinkingScale : steadyScale;
+        const rightLoopScale = side === "right" ? steadyScale : shrinkingScale;
+        const leftWobble = side === "left" ? Math.sin(p1 * Math.PI * 5) * 3.0 * p1 : 0;
+        const rightWobble = side === "right" ? Math.sin(p1 * Math.PI * 5) * 3.0 * p1 : 0;
+
+        const staticFull = document.getElementById("xmasStaticLidFull");
+        const loopLeftImg = document.getElementById("xmasLoopLeftImg");
+        const loopRightImg = document.getElementById("xmasLoopRightImg");
+        const knotImg = document.getElementById("xmasKnotImg");
+        const bowSvgWrap = document.getElementById("xmasBowSvgWrap");
+        const tailOuter = document.getElementById("xmasPullTailOuter");
+        const tailInner = document.getElementById("xmasPullTailInner");
+        const gripL = document.getElementById("xmasTailGripLeft");
+        const gripR = document.getElementById("xmasTailGripRight");
+        const lidWrap = document.getElementById("xmasBoxLidWrap");
+        const guidePill = document.getElementById("xmasPullGuidePill");
+        const fill = document.getElementById("pullMeterFill");
+
+        // p = 0 靜止時顯示 100% 完整零接縫盒蓋；開始拖拉即無縫交棒給實繪分層蝴蝶結圈與延伸緞帶
+        if (staticFull) {
+            staticFull.style.opacity = p <= 0.008 ? "1" : "0";
+        }
+
+        if (loopLeftImg) {
+            const sy = 0.28 + leftLoopScale * 0.72;
+            const rot = leftWobble - (1 - leftLoopScale) * 14 + (side === "left" ? p2 * 24 : 0);
+            const op = side === "right"
+                ? Math.max(0, 1 - Math.max(0, p1 - 0.72) / 0.28)
+                : Math.max(0, 1 - p2 * 0.92);
+            loopLeftImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${leftLoopScale.toFixed(3)}, ${sy.toFixed(3)})`;
+            loopLeftImg.style.opacity = String(op);
+        }
+        if (loopRightImg) {
+            const sy = 0.28 + rightLoopScale * 0.72;
+            const rot = rightWobble + (1 - rightLoopScale) * 14 - (side === "right" ? p2 * 24 : 0);
+            const op = side === "left"
+                ? Math.max(0, 1 - Math.max(0, p1 - 0.72) / 0.28)
+                : Math.max(0, 1 - p2 * 0.92);
+            loopRightImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${rightLoopScale.toFixed(3)}, ${sy.toFixed(3)})`;
+            loopRightImg.style.opacity = String(op);
+        }
+        if (knotImg) {
+            const kScale = 1 - p1 * 0.08 - p2 * 0.42;
+            const kRot = (side === "right" ? 1 : -1) * (p1 * 7 + p2 * 22);
+            knotImg.style.transform = `rotate(${kRot.toFixed(1)}deg) scale(${Math.max(0.25, kScale).toFixed(3)})`;
+            knotImg.style.opacity = String(Math.max(0, 1 - p2 * 0.95));
+        }
+
+        // 動態延伸酒紅金邊緞帶尾端（從原畫緞帶尾端跟隨手指順滑延伸出去）
+        const ext = p1 * 62 + p2 * 38;
+        const spread = p1 * 56 + p2 * 30;
+        if (bowSvgWrap) {
+            bowSvgWrap.style.opacity = p <= 0.01 ? "0" : String(Math.min(1, p / 0.08) * Math.max(0.15, 1 - p2 * 0.8));
+        }
+        if (tailOuter && tailInner) {
+            let dPath = "";
+            if (side === "right") {
+                const sx = 196, sy = 166;
+                const ex = 204 + spread;
+                const ey = 186 + ext;
+                const cx1 = 198 + spread * 0.32;
+                const cy1 = 176 + ext * 0.28;
+                const cx2 = 202 + spread * 0.72;
+                const cy2 = 182 + ext * 0.72;
+                dPath = `M${sx} ${sy} C${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+            } else {
+                const sx = 104, sy = 166;
+                const ex = 96 - spread;
+                const ey = 186 + ext;
+                const cx1 = 102 - spread * 0.32;
+                const cy1 = 176 + ext * 0.28;
+                const cx2 = 98 - spread * 0.72;
+                const cy2 = 182 + ext * 0.72;
+                dPath = `M${sx} ${sy} C${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+            }
+            tailOuter.setAttribute("d", dPath);
+            tailInner.setAttribute("d", dPath);
+        }
+
+        if (gripR && side === "right") {
+            gripR.style.left = `${(66.5 + (spread / 300) * 100).toFixed(1)}%`;
+            gripR.style.top = `${(50.5 + (ext / 300) * 100).toFixed(1)}%`;
+        } else if (gripR) {
+            gripR.style.left = "66.5%";
+            gripR.style.top = "50.5%";
+        }
+        if (gripL && side === "left") {
+            gripL.style.left = `${(33.5 - (spread / 300) * 100).toFixed(1)}%`;
+            gripL.style.top = `${(50.5 + (ext / 300) * 100).toFixed(1)}%`;
+        } else if (gripL) {
+            gripL.style.left = "33.5%";
+            gripL.style.top = "50.5%";
+        }
+
+        if (lidWrap && p > 0) {
+            const lift = p2 * 9;
+            lidWrap.style.transform = `translateY(${(-lift).toFixed(1)}px)`;
+        } else if (lidWrap) {
+            lidWrap.style.transform = "";
+        }
+
+        if (guidePill) {
+            guidePill.style.opacity = String(Math.max(0, 1 - p * 3.2));
+        }
+        if (fill) {
+            fill.style.width = `${Math.round(p * 100)}%`;
+        }
+
+        if (p >= KNOT_POP_RATIO && !knotPoppedOnce) {
+            knotPoppedOnce = true;
+            playKnotUntieChime();
+            const c = getBoxCenterOnViewport();
+            spawnRibbonSparkles(c.x, c.y - 68, 20);
+        }
+        if (p < 0.25) {
+            knotPoppedOnce = false;
+        }
+    }
+
+    function bind3DBoxTilt(rootEl, pivotEl) {
+        if (!rootEl || !pivotEl) return;
+        const setTilt = (rx, ry) => {
+            pivotEl.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+        };
+        const resetTilt = () => {
+            rootEl.classList.remove("is-tilting");
+            pivotEl.style.transform = "";
+            tiltCtx = null;
+        };
+
+        rootEl.addEventListener("pointerdown", (e) => {
+            if (isSummoning || justRevealed || dragCtx) return;
+            if (e.target && e.target.closest && e.target.closest(".xmas-tail-grip")) return;
+            const rect = rootEl.getBoundingClientRect();
+            tiltCtx = { pointerId: e.pointerId, rect };
+            rootEl.classList.add("is-tilting");
+            try { rootEl.setPointerCapture(e.pointerId); } catch (err) {}
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            setTilt(-ny * 12, nx * 15);
+        });
+
+        rootEl.addEventListener("pointermove", (e) => {
+            if (dragCtx || isSummoning || justRevealed) return;
+            if (tiltCtx && tiltCtx.pointerId === e.pointerId) {
+                const r = tiltCtx.rect;
+                const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+                const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+                setTilt(-ny * 14, nx * 18);
+            } else if (e.pointerType === "mouse") {
+                const r = rootEl.getBoundingClientRect();
+                const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+                const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+                setTilt(-ny * 7, nx * 9);
+            }
+        });
+
+        rootEl.addEventListener("pointerup", resetTilt);
+        rootEl.addEventListener("pointercancel", resetTilt);
+        rootEl.addEventListener("pointerleave", (e) => {
+            if (e.pointerType === "mouse" && !tiltCtx) resetTilt();
+        });
+    }
+
+    function bindTailDrag(gripEl, side, canInteract, nick) {
+        if (!gripEl) return;
+        gripEl.addEventListener("pointerdown", (e) => {
+            if (isSummoning || justRevealed) return;
+            e.stopPropagation();
+            if (!canInteract) {
+                const winState = getXmasWindowState();
+                if (!isXmasDrawOpenNow()) {
+                    showToast(winState === "before"
+                        ? "🎄 聖誕限定池僅限 12/21～12/27 開放抽取（圖鑑不限時間永久可看）！"
+                        : "🎄 聖誕限定抽取期間（12/21～12/27）已結束，點右下角全圖鑑仍可永久欣賞喔！");
+                } else if (isFullDexCompleted("pool5")) {
+                    showToast("🎄 聖誕限定全圖鑑已集滿！");
+                } else if (!hasDrawableCards("pool5")) {
+                    showToast("🎄 聖誕限定卡片準備中（資料夾「花間夜櫻抽卡聖誕」尚未上傳）！");
+                } else if (!nick) {
+                    showToast("請先在上方點選你的公會暱稱再拉蝴蝶結喔！");
+                } else {
+                    const slotInfo = getActiveSlotInfo();
+                    const avail = getDrawAvailability(nick);
+                    if (avail.reason === "SLOT_USED") {
+                        showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+                    } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
+                        showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+                    }
+                }
+                return;
+            }
+
+            e.preventDefault();
+            getAudioCtx();
+            const pivotEl = document.getElementById("xmasBox3dPivot");
+            if (pivotEl) pivotEl.style.transform = "";
+            try { gripEl.setPointerCapture(e.pointerId); } catch (err) {}
+            gripEl.classList.add("is-active");
+            const otherGrip = document.getElementById(side === "right" ? "xmasTailGripLeft" : "xmasTailGripRight");
+            if (otherGrip) otherGrip.classList.add("is-hidden");
+
+            dragCtx = {
+                pointerId: e.pointerId,
+                side,
+                startX: e.clientX,
+                startY: e.clientY,
+                progress: 0,
+                nick
+            };
+            dragState = dragCtx;
+        });
+
+        gripEl.addEventListener("pointermove", (e) => {
+            if (!dragCtx || dragCtx.pointerId !== e.pointerId) return;
+            e.preventDefault();
+            const dx = e.clientX - dragCtx.startX;
+            const dy = e.clientY - dragCtx.startY;
+            const dirX = dragCtx.side === "right" ? 1 : -1;
+            const proj = Math.max(0, dx * dirX * 0.82 + dy * 0.58);
+            const ratio = Math.max(0, Math.min(1, proj / PULL_THRESHOLD));
+            dragCtx.progress = ratio;
+            updateBowGeometry(ratio, dragCtx.side);
+
+            if (ratio >= COMPLETE_RATIO) {
+                const targetNick = dragCtx.nick;
+                const finalSide = dragCtx.side;
+                try { gripEl.releasePointerCapture(e.pointerId); } catch (err) {}
+                gripEl.classList.remove("is-active");
+                dragCtx = null;
+                dragState = null;
+                updateBowGeometry(1, finalSide);
+                completeXmasGiftSummon(targetNick);
+            }
+        });
+
+        const finishDrag = (e) => {
+            if (!dragCtx || dragCtx.pointerId !== e.pointerId) return;
+            const finalP = dragCtx.progress;
+            const targetNick = dragCtx.nick;
+            const finalSide = dragCtx.side;
+            gripEl.classList.remove("is-active");
+            dragCtx = null;
+            dragState = null;
+
+            if (finalP >= RELEASE_RATIO) {
+                updateBowGeometry(1, finalSide);
+                completeXmasGiftSummon(targetNick);
+            } else {
+                const startP = finalP;
+                const t0 = performance.now();
+                const dur = 280;
+                const bounce = (now) => {
+                    const k = Math.min(1, (now - t0) / dur);
+                    const eased = 1 - Math.pow(1 - k, 3);
+                    updateBowGeometry(startP * (1 - eased), finalSide);
+                    if (k < 1) {
+                        requestAnimationFrame(bounce);
+                    } else {
+                        updateBowGeometry(0, finalSide);
+                        const gL = document.getElementById("xmasTailGripLeft");
+                        const gR = document.getElementById("xmasTailGripRight");
+                        if (gL) gL.classList.remove("is-hidden");
+                        if (gR) gR.classList.remove("is-hidden");
+                    }
+                };
+                requestAnimationFrame(bounce);
+            }
+        };
+
+        gripEl.addEventListener("pointerup", finishDrag);
+        gripEl.addEventListener("pointercancel", finishDrag);
+    }
+
+    function mount() {
+        stopSnowFx();
+        dragCtx = null;
+        tiltCtx = null;
+        knotPoppedOnce = false;
+        const arena = document.getElementById("sealArena");
+        if (!arena) return;
+
+        const poolCfg = getPoolConfig("pool5");
+        const sel = document.getElementById("memberSelect");
+        const nick = sel ? String(sel.value || "").trim() : "";
+        const winState = getXmasWindowState();
+        const isDrawOpen = isXmasDrawOpenNow();
+        const isPreview = isPool5PreviewMode() || Boolean(cloudState && cloudState.xmasTestBypass);
+        const completed = isFullDexCompleted("pool5");
+        const poolEmpty = !hasDrawableCards("pool5");
+        const avail = getDrawAvailability(nick);
+        const canInteract = isDrawOpen && !completed && !poolEmpty && avail.canDraw;
+
+        const meterWrap = document.getElementById("pullMeterWrap");
+        if (meterWrap) meterWrap.style.display = isDrawOpen ? "" : "none";
+        const fill = document.getElementById("pullMeterFill");
+        if (fill) fill.style.width = "0%";
+
+        let periodBadgeText = "❄️ 期間限定 12/21–12/27 開放抽取・圖鑑永久珍藏";
+        let periodClosedCls = "";
+        if (isPreview && winState !== "open") {
+            periodBadgeText = "🧪 聖誕限定預覽測試模式（正式抽取 12/21–12/27）";
+        } else if (!isDrawOpen) {
+            periodClosedCls = " is-closed";
+            periodBadgeText = winState === "before"
+                ? "⏳ 12/21 00:00 準時開抽（限時 12/21–12/27・圖鑑永久開放）"
+                : "🎄 12/21–12/27 抽取已結束・圖鑑不限時間永久可看";
+        }
+
+        let footerHtml = "";
+        if (!isDrawOpen) {
+            const closedTitle = winState === "before" ? "❄️ 聖誕禮物箱準備中（12/21 00:00 開放）" : "🎄 聖誕限定抽取期間已結束（12/21–12/27）";
+            const closedSub = winState === "before"
+                ? "僅限 12/21～12/27 開放拉蝴蝶結抽卡，圖鑑不限時間永久可看"
+                : "抽取入口已關閉，但聖誕限定圖鑑永久開放給全公會檢視";
+            footerHtml = `
+                <div class="xmas-closed-footer">
+                    <div class="xmas-closed-title">${closedTitle}</div>
+                    <div class="xmas-closed-sub">${closedSub}</div>
+                    <button type="button" class="xmas-closed-dex-btn" onclick="openFullDex('pool5')">📖 查看聖誕限定圖鑑（不限時間）</button>
+                </div>`;
+        } else if (completed) {
+            footerHtml = `
+                <div class="xmas-closed-footer">
+                    <div class="xmas-closed-title">✨ 聖誕限定全圖鑑已集滿 ✨</div>
+                    <div class="xmas-closed-sub">恭喜公會全數收藏星霜夜櫻限定卡！</div>
+                    <button type="button" class="xmas-closed-dex-btn" onclick="openFullDex('pool5')">📖 欣賞聖誕全圖鑑</button>
+                </div>`;
+        } else if (poolEmpty) {
+            footerHtml = `
+                <div class="xmas-closed-footer">
+                    <div class="xmas-closed-title">❄️ 聖誕卡片上架準備中 ❄️</div>
+                    <div class="xmas-closed-sub">資料夾「${poolCfg.folder}」尚未偵測到卡片，上傳後即可拉蝴蝶結開箱</div>
+                </div>`;
+        } else {
+            const guideText = (avail.canDraw && avail.mode === "extra")
+                ? `🎀 拉住蝴蝶結緞帶尾端向外拉（使用額外次數，剩 ${avail.extraCount} 次）`
+                : (canInteract ? "🎀 直接拉住左／右蝴蝶結緞帶尾端向外拉開 · 按住盒身可 3D 轉動" : "🔒 先選可抽卡暱稱，再拉開蝴蝶結（可先 3D 轉動欣賞）");
+            footerHtml = `<div class="xmas-pull-guide-pill" id="xmasPullGuidePill">${guideText}</div>`;
+        }
+
+        const showGrips = isDrawOpen && !completed && !poolEmpty;
+
+        arena.innerHTML = `
+            <div class="seal-glow" id="sealGlow"></div>
+            <div class="xmas-stage-shell">
+                <div class="xmas-period-pill${periodClosedCls}">${periodBadgeText}</div>
+                <div class="xmas-box-root${canInteract ? "" : " disabled"}" id="xmasBoxRoot">
+                    <div class="xmas-box-3d-pivot" id="xmasBox3dPivot">
+                        <div class="xmas-interior-glow"></div>
+                        <svg class="xmas-ice-mandala" viewBox="0 0 240 240" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="xmasMandalaGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#fffbeb" stop-opacity=".85"/>
+                                    <stop offset="55%" stop-color="#bae6fd" stop-opacity=".6"/>
+                                    <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(253,230,138,.62)" stroke-width="1.3" stroke-dasharray="4 5"/>
+                            <circle cx="120" cy="120" r="76" fill="none" stroke="rgba(186,230,253,.72)" stroke-width="1.2"/>
+                            <circle cx="120" cy="120" r="56" fill="url(#xmasMandalaGrad)" opacity=".28"/>
+                            <g stroke="rgba(224,242,254,.84)" stroke-width="1.4" stroke-linecap="round" fill="none">
+                                <path d="M120 20 L120 220 M20 120 L220 120 M49 49 L191 191 M191 49 L49 191"/>
+                                <polygon points="120,28 144,96 212,120 144,144 120,212 96,144 28,120 96,96" stroke="rgba(253,230,138,.68)" stroke-width="1.2"/>
+                            </g>
+                        </svg>
+                        <div class="xmas-card-riser" id="xmasCardRiser">
+                            <img src="${poolCfg.cardBack}" data-pool-id="pool5" alt="聖誕限定卡背" onerror="fallbackCardBack(this)">
+                        </div>
+                        <div class="xmas-box-body-wrap" id="xmasBoxBodyWrap">
+                            <img class="xmas-layer-img" src="${poolCfg.gateCover}" data-pool-id="pool5" style="clip-path:inset(50% 0 0 0)" alt="聖誕禮物箱盒身" onerror="fallbackGateCover(this)">
+                        </div>
+                        <div class="xmas-box-lid-wrap" id="xmasBoxLidWrap">
+                            <img class="xmas-layer-img xmas-lid-base-img" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="聖誕禮物箱盒蓋" onerror="fallbackGateCover(this)">
+                            <img class="xmas-layer-img xmas-loop-left-img" id="xmasLoopLeftImg" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="">
+                            <img class="xmas-layer-img xmas-loop-right-img" id="xmasLoopRightImg" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="">
+                            <img class="xmas-layer-img xmas-knot-img" id="xmasKnotImg" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="">
+                            <img class="xmas-layer-img xmas-static-lid-full" id="xmasStaticLidFull" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="">
+                        </div>
+                        <div class="xmas-bow-svg-wrap" id="xmasBowSvgWrap" style="opacity:0">
+                            <svg class="xmas-bow-svg" viewBox="0 0 300 300" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="xmasRibbonRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#b91c3b"/>
+                                        <stop offset="50%" stop-color="#881337"/>
+                                        <stop offset="100%" stop-color="#580a22"/>
+                                    </linearGradient>
+                                    <linearGradient id="xmasGoldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fffbeb"/>
+                                        <stop offset="48%" stop-color="#e8c376"/>
+                                        <stop offset="100%" stop-color="#b8862d"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="xmasPullTailOuter" d="M196 166 C198 176, 202 182, 204 186" fill="none" stroke="url(#xmasGoldEdge)" stroke-width="24" stroke-linecap="round"/>
+                                <path id="xmasPullTailInner" d="M196 166 C198 176, 202 182, 204 186" fill="none" stroke="url(#xmasRibbonRed)" stroke-width="19" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        ${showGrips ? `
+                            <div class="xmas-tail-grip" id="xmasTailGripLeft" style="left:33.5%;top:50.5%" title="拉住左下緞帶尾端向外拉開蝴蝶結">
+                                <span class="xmas-tail-dot">↙</span>
+                            </div>
+                            <div class="xmas-tail-grip" id="xmasTailGripRight" style="left:66.5%;top:50.5%" title="拉住右下緞帶尾端向外拉開蝴蝶結">
+                                <span class="xmas-tail-dot">↘</span>
+                            </div>
+                        ` : ""}
+                    </div>
+                </div>
+                ${footerHtml}
+            </div>
+        `;
+
+        bind3DBoxTilt(document.getElementById("xmasBoxRoot"), document.getElementById("xmasBox3dPivot"));
+        if (showGrips) {
+            bindTailDrag(document.getElementById("xmasTailGripLeft"), "left", canInteract, nick);
+            bindTailDrag(document.getElementById("xmasTailGripRight"), "right", canInteract, nick);
+        }
+    }
+
+    function playOpenSequence(isNewUnlock = false) {
+        const root = document.getElementById("xmasBoxRoot");
+        const pivot = document.getElementById("xmasBox3dPivot");
+        if (pivot) pivot.style.transform = "";
+        const gL = document.getElementById("xmasTailGripLeft");
+        const gR = document.getElementById("xmasTailGripRight");
+        const guide = document.getElementById("xmasPullGuidePill");
+        if (gL) gL.classList.add("is-hidden");
+        if (gR) gR.classList.add("is-hidden");
+        if (guide) guide.style.opacity = "0";
+
+        playStarfrostWaltzChime();
+        triggerStarfrostFairytaleNightFx(isNewUnlock);
+
+        if (root) {
+            root.classList.add("is-opening");
+            setTimeout(() => {
+                if (root) root.classList.add("is-card-rising");
+            }, 340);
+        }
+    }
+
+    function playClimaxFlip(isNewUnlock = false) {
+        playRevealSparkleChime(isNewUnlock);
+        const c = getBoxCenterOnViewport();
+        spawnRibbonSparkles(c.x, c.y - 36, isNewUnlock ? 28 : 16);
+        const root = document.getElementById("xmasBoxRoot");
+        if (root) root.classList.add("is-card-climax");
+    }
+
+    function unmount() {
+        stopSnowFx();
+        dragCtx = null;
+        tiltCtx = null;
+    }
+
+    return {
+        mount,
+        unmount,
+        playOpenSequence,
+        playClimaxFlip
+    };
+})();
+
 function mountGrandGate() {
     const arena = document.getElementById('sealArena');
     if (!arena) return;
+
+    if (normalizePoolId(activePoolId) === "pool5") {
+        XMAS_GIFTBOX_ENGINE.mount();
+        return;
+    }
+    XMAS_GIFTBOX_ENGINE.unmount();
 
     if (normalizePoolId(activePoolId) === "pool4") {
         V9_PACK_ENGINE.mount();
@@ -3691,6 +4791,121 @@ function buildRevealBurstHtml(isNewUnlock = false) {
     }
     html += '</div>';
     return html;
+}
+
+
+async function completeXmasGiftSummon(nick) {
+    if (isSummoning) return;
+    const targetPoolId = "pool5";
+    const poolCfg = getPoolConfig(targetPoolId);
+
+    if (!isXmasDrawOpenNow()) {
+        mountGrandGate();
+        refreshUI();
+        const winState = getXmasWindowState();
+        showToast(winState === "before"
+            ? "🎄 聖誕限定池將於 12/21 00:00 準時開放抽取！"
+            : "🎄 聖誕限定活動已結束（12/21–12/27），圖鑑仍可永久檢視喔！");
+        return;
+    }
+    if (isFullDexCompleted(targetPoolId)) {
+        mountGrandGate();
+        refreshUI();
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}全圖鑑已集滿！`);
+        return;
+    }
+    if (!hasDrawableCards(targetPoolId)) {
+        mountGrandGate();
+        refreshUI();
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡片準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
+        return;
+    }
+    const slotInfo = getActiveSlotInfo();
+    const avail = getDrawAvailability(nick);
+    if (!avail.canDraw) {
+        mountGrandGate();
+        refreshUI();
+        if (avail.reason === "SLOT_USED") {
+            showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
+            showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
+        }
+        return;
+    }
+
+    const plannedMode = avail.mode;
+    const forceExtra = Boolean(avail.forceExtra);
+    isSummoning = true;
+
+    const titleEl = document.getElementById('stageTitle');
+    const hintEl = document.getElementById('pullMeterHint');
+    if (titleEl) {
+        titleEl.textContent = plannedMode === "extra"
+            ? `🎟️ 【${poolCfg.shortLabel}】蝴蝶結已解開・星霜夜櫻為【${nick}】降臨中...`
+            : `❄️ 【${poolCfg.shortLabel}】蝴蝶結已解開・星霜童話夜為【${nick}】綻放中...`;
+    }
+    if (hintEl) hintEl.textContent = '❄️ 晶雪與夜櫻緩緩旋舞，聖誕禮物即將揭曉...';
+
+    const chosen = pickWeightedCard(targetPoolId);
+    if (!chosen) {
+        isSummoning = false;
+        mountGrandGate();
+        refreshUI();
+        showToast(`${poolCfg.icon} ${poolCfg.shortLabel}卡片準備中，暫無可抽取卡片，不會消耗本時段次數喔～`);
+        return;
+    }
+
+    const today = getTodayKey();
+    const nowParts = getTaipeiNowParts();
+    const pullKey = `${nick}_${targetPoolId}_${chosen.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+    let preloadedOrientation = "";
+    if (chosen && chosen.img && chosen.img.trim()) {
+        const preImg = new Image();
+        preImg.onload = function() {
+            if (preImg.naturalWidth > preImg.naturalHeight * 1.05) preloadedOrientation = "is-landscape";
+            else if (preImg.naturalHeight > preImg.naturalWidth * 1.05) preloadedOrientation = "is-portrait";
+            else preloadedOrientation = "is-square";
+        };
+        preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
+    }
+
+    const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
+    syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
+
+    const _isNewPreview = (() => {
+        try {
+            const p = new URLSearchParams(window.location.search).get("testNewFx");
+            return p === "1" || p === "true";
+        } catch (e) {
+            return false;
+        }
+    })();
+    const isNewUnlock = _isNewPreview || (!wasAlreadyUnlocked);
+
+    XMAS_GIFTBOX_ENGINE.playOpenSequence(isNewUnlock);
+
+    await new Promise(resolve => setTimeout(resolve, isNewUnlock ? 2750 : 2450));
+
+    XMAS_GIFTBOX_ENGINE.playClimaxFlip(isNewUnlock);
+
+    setTimeout(() => {
+        const meterWrap = document.getElementById('pullMeterWrap');
+        if (meterWrap) meterWrap.style.display = 'none';
+
+        renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
+        isSummoning = false;
+        justRevealed = true;
+        refreshUI();
+        if (titleEl) {
+            titleEl.textContent = isNewUnlock
+                ? `❄️ NEW 解鎖！【${nick}】在星霜童話夜發現了【${chosen.name}】！`
+                : `🎄 【${nick}】拆開聖誕禮物箱獲得了【${chosen.name}】！`;
+        }
+        if (isNewUnlock) {
+            showToast(`❄️ 恭喜【${nick}】解鎖聖誕限定全新圖鑑【${chosen.name}】！`, 3400);
+        }
+    }, 420);
 }
 
 async function completePackTearSummon(nick) {
@@ -4024,7 +5239,18 @@ function refreshUI() {
 
     const activeCfg = getPoolConfig(activePoolId);
     const avail = getDrawAvailability(nick);
-    if (isFullDexCompleted()) {
+    const isXmasClosed = (activeCfg.id === "pool5" && !isXmasDrawOpenNow());
+    if (isXmasClosed) {
+        const winState = getXmasWindowState();
+        pill.className = 'quota-pill completed';
+        pill.textContent = winState === "before" ? '❄️ 12/21 00:00 開放' : '🎄 活動已結束（圖鑑永久開放）';
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = winState === "before"
+                ? '❄️ 聖誕限定・星霜夜櫻 將於 12/21 00:00 準時開放抽取 ❄️'
+                : '🎄 聖誕限定活動已圓滿結束（12/21–12/27）· 圖鑑永久保留 🎄';
+            if (hintEl) hintEl.textContent = '📖 聖誕限定圖鑑可隨時點擊右下角「全圖鑑」查閱';
+        }
+    } else if (isFullDexCompleted()) {
         pill.className = 'quota-pill completed';
         pill.textContent = '✨ 全圖鑑已集滿（敬請期待）';
         if (!isSummoning && !justRevealed) {
@@ -4042,23 +5268,31 @@ function refreshUI() {
         pill.className = 'quota-pill';
         pill.textContent = `請先選擇暱稱｜${slotInfo.slotLabel}`;
         if (!isSummoning && !justRevealed) {
-            titleEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? '✨ 先點選公會暱稱，再沿卡包頂部微光線向右劃到底拆封 ✨'
-                : '✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨';
-            if (hintEl) hintEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? '👉 按住包身可 3D 轉動 · 從左邊劃到右邊，或從右邊劃到左邊即可拆封'
-                : '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）';
+            titleEl.textContent = activeCfg.openingMode === "xmas_giftbox_v4"
+                ? '🎄 先點選公會暱稱，再拉住蝴蝶結尾端解開聖誕禮物箱 ✨'
+                : (activeCfg.openingMode === "pack_tear_v9"
+                    ? '✨ 先點選公會暱稱，再沿卡包頂部微光線向右劃到底拆封 ✨'
+                    : '✨ 先選擇公會暱稱，再按住大門往下拖曳滑動 ✨');
+            if (hintEl) hintEl.textContent = activeCfg.openingMode === "xmas_giftbox_v4"
+                ? '🎀 按住禮物箱蝴蝶結左下或右下尾端向外拉開 175px 即可開箱（期間限定 12/21–12/27）'
+                : (activeCfg.openingMode === "pack_tear_v9"
+                    ? '👉 按住包身可 3D 轉動 · 從左邊劃到右邊，或從右邊劃到左邊即可拆封'
+                    : '🔒 選擇暱稱即可抽卡（每日 00:00 / 08:00 / 12:00 / 20:00 重置）');
         }
     } else if (avail.canDraw && avail.mode === "slot") {
         pill.className = 'quota-pill ready';
         pill.textContent = `${nick} 本時段可抽（1/1）`;
         if (!isSummoning && !justRevealed) {
-            titleEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? `🔮 【${nick}】從左邊劃到右邊，或從右邊劃到左邊即可拆封！`
-                : `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`;
-            if (hintEl) hintEl.textContent = activeCfg.openingMode === "pack_tear_v9"
-                ? `👉 按住包身可 3D 轉動 · 封口左右兩邊皆可起撕並劃到底（下次重置：${slotInfo.nextResetLabel}）`
-                : `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`;
+            titleEl.textContent = activeCfg.openingMode === "xmas_giftbox_v4"
+                ? `🎄 【${nick}】拉住聖誕禮物箱的蝴蝶結尾端向外拉開！`
+                : (activeCfg.openingMode === "pack_tear_v9"
+                    ? `🔮 【${nick}】從左邊劃到右邊，或從右邊劃到左邊即可拆封！`
+                    : `🔮 【${nick}】請按住大門往下拖曳滑動抽出卡片！`);
+            if (hintEl) hintEl.textContent = activeCfg.openingMode === "xmas_giftbox_v4"
+                ? `🎀 左右尾端皆可拉開（175px）解開蝴蝶結・星霜童話夜（下次重置：${slotInfo.nextResetLabel}）`
+                : (activeCfg.openingMode === "pack_tear_v9"
+                    ? `👉 按住包身可 3D 轉動 · 封口左右兩邊皆可起撕並劃到底（下次重置：${slotInfo.nextResetLabel}）`
+                    : `👇 拉開大門即可抽卡（本時段 ${slotInfo.slotLabel}｜下次重置：${slotInfo.nextResetLabel}）`);
         }
     } else if (avail.canDraw && avail.mode === "extra") {
         pill.className = 'quota-pill completed';
@@ -4066,7 +5300,11 @@ function refreshUI() {
         if (!isSummoning && !justRevealed) {
             titleEl.textContent = `🎟️ 【${nick}】可使用「額外獲得次數」繼續抽卡！（剩 ${extraCount} 次）`;
             if (hintEl) {
-                if (activeCfg.openingMode === "pack_tear_v9") {
+                if (activeCfg.openingMode === "xmas_giftbox_v4") {
+                    hintEl.textContent = avail.deviceLockedByOther
+                        ? `🎀 本裝置免費次數已用，拉開蝴蝶結將直接使用【${nick}】的「額外獲得次數」`
+                        : `🎀 本時段免費已用完，拉開蝴蝶結將扣除 1 次「額外獲得次數」`;
+                } else if (activeCfg.openingMode === "pack_tear_v9") {
                     hintEl.textContent = avail.deviceLockedByOther
                         ? `👉 本裝置免費次數已用，從封口左邊劃到右邊（或右邊劃到左邊）將使用【${nick}】的「額外獲得次數」`
                         : `👉 本時段免費已用完，從封口左邊劃到右邊（或右邊劃到左邊）將扣除 1 次「額外獲得次數」`;
@@ -4095,13 +5333,21 @@ function refreshUI() {
         }
     }
 
-    ["pool1", "pool2", "pool3", "pool4"].forEach(pid => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(pid => {
         const list = getVisibleDexCards(pid);
         const dexMap = getPoolDex(pid);
         const uCnt = list.filter(c => Boolean(findDexRecord(dexMap, c.id))).length;
         const badgeEl = document.getElementById("poolTabCount_" + pid);
         if (badgeEl) {
-            badgeEl.textContent = (list.length === 0 && pid !== "pool1") ? "敬請期待" : `${uCnt}/${list.length}`;
+            if (pid === "pool5") {
+                if (list.length === 0) {
+                    badgeEl.textContent = isXmasDrawOpenNow() ? "準備中" : "12/21–27";
+                } else {
+                    badgeEl.textContent = isXmasDrawOpenNow() ? `${uCnt}/${list.length}` : `圖鑑 ${uCnt}/${list.length}`;
+                }
+            } else {
+                badgeEl.textContent = (list.length === 0 && pid !== "pool1") ? "敬請期待" : `${uCnt}/${list.length}`;
+            }
         }
     });
 
@@ -4111,7 +5357,7 @@ function refreshUI() {
     document.getElementById('dexUnlockedCount').textContent = unlockedCount;
     document.getElementById('dexTotalCount').textContent = visibleDexCards.length;
 
-    const showPoolTags = isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || (cloudState.logs || []).some(e => normalizePoolId(e && e.poolId) !== "pool1");
+    const showPoolTags = isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || isPool5EnabledNow() || (cloudState.logs || []).some(e => normalizePoolId(e && e.poolId) !== "pool1");
     document.getElementById('todayDateLabel').textContent = showPoolTags
         ? `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（全卡池合併紀錄）`
         : `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（重置 00/08/12/20 點）`;
@@ -4376,26 +5622,28 @@ function continueWithExtraDraw() {
 }
 
 function openFullDex(targetPoolId = activePoolId) {
-    const hasMultiPools = isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow();
+    const openDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5"].filter(id => isPoolDexTabAllowed(id));
+    const hasMultiPools = openDexPools.length > 1;
     let pid = normalizePoolId(targetPoolId);
-    if (!isPoolAllowedNow(pid)) pid = "pool1";
+    if (!isPoolDexTabAllowed(pid)) pid = "pool1";
     dexModalPoolId = pid;
     const poolCfg = getPoolConfig(pid);
     const titleEl = document.getElementById('dexModalTitle');
     if (titleEl) titleEl.textContent = hasMultiPools ? poolCfg.dexTitle : "📖 花間小卡全圖鑑";
 
-    const openPoolsCnt = ["pool1", "pool2", "pool3", "pool4"].filter(id => isPoolAllowedNow(id)).length;
+    const openPoolsCnt = openDexPools.length;
     const dexTabsEl = document.getElementById("dexPoolTabs");
     if (dexTabsEl) {
         dexTabsEl.style.display = hasMultiPools ? "" : "none";
         dexTabsEl.classList.toggle("cols-3", openPoolsCnt === 3);
-        dexTabsEl.classList.toggle("cols-4", openPoolsCnt >= 4);
+        dexTabsEl.classList.toggle("cols-4", openPoolsCnt === 4);
+        dexTabsEl.classList.toggle("cols-5", openPoolsCnt >= 5);
     }
 
-    ["pool1", "pool2", "pool3", "pool4"].forEach(id => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(id => {
         const t = document.getElementById("dexTab_" + id);
         if (t) {
-            t.style.display = isPoolAllowedNow(id) ? "" : "none";
+            t.style.display = isPoolDexTabAllowed(id) ? "" : "none";
             t.classList.toggle("active", id === pid);
         }
     });
@@ -4422,6 +5670,16 @@ function openFullDex(targetPoolId = activePoolId) {
         `;
         document.getElementById('dexModal').classList.add('open');
         return;
+    } else if (pid === "pool5") {
+        const winState = getXmasWindowState();
+        const xmasNote = winState === "ended"
+            ? "12/21–12/27 期間限定抽取已結束・圖鑑不限時間永久珍藏"
+            : (winState === "before"
+                ? "12/21–12/27 開放抽取・圖鑑不限時間永久保留"
+                : "12/21–12/27 期間限定抽取中・活動結束後圖鑑仍永久開放");
+        summary.textContent = isFullDexCompleted(pid)
+            ? `🎉 恭喜！聖誕限定全圖鑑已集滿（${unlockedCount} / ${visibleDexCards.length} 張）｜${xmasNote}`
+            : `🎄 聖誕限定圖鑑進度：已解鎖 ${unlockedCount} / ${visibleDexCards.length} 張（${xmasNote}）`;
     } else if (isFullDexCompleted(pid)) {
         summary.textContent = `🎉 恭喜！${poolCfg.shortLabel}全圖鑑已集滿（${unlockedCount} / ${visibleDexCards.length} 張），敬請期待下一批新卡登場～`;
     } else {
@@ -4612,7 +5870,7 @@ window.addEventListener('DOMContentLoaded', async function() {
             await syncIfNeeded(true);
             const _syncCfg = getPoolConfig(activePoolId);
             const _syncCnt = getVisibleDexCards(activePoolId).length;
-            showToast((isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow())
+            showToast((isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || isPool5EnabledNow())
                 ? (_syncCnt > 0
                     ? `✨ 已清快取並同步（${_syncCfg.shortLabel}共 ${_syncCnt} 張｜連點兩下強制重整）`
                     : `✨ 已清快取並同步（${_syncCfg.tabLabel} 敬請期待）`)
