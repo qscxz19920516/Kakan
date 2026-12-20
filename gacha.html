@@ -564,7 +564,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v4") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v5") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -664,13 +664,13 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-bow-svg-wrap{position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .26s ease,transform .42s ease}
 .xmas-box-root.is-opening .xmas-bow-svg-wrap{opacity:0;transform:translateY(-26px) scale(1.08)}
 .xmas-bow-svg{width:100%;height:100%;overflow:visible}
-/* 直接貼合左/右緞帶尾端的大範圍直覺拖曳熱區 */
-.xmas-tail-grip{position:absolute;width:76px;height:86px;border-radius:32px;transform:translate(-50%,-50%);z-index:9;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none}
+/* 貼合下方緞帶尾端的精緻拉動熱區（不遮擋盒面、不拉縮整顆盒子） */
+.xmas-tail-grip{position:absolute;width:62px;height:74px;border-radius:26px;transform:translate(-50%,-50%);z-index:9;cursor:grab;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;touch-action:none}
 .xmas-tail-grip:active{cursor:grabbing}
-.xmas-tail-dot{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fffbeb 0%,#fde68a 46%,rgba(190,18,60,.85) 100%);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(253,230,138,.22),0 0 14px rgba(253,230,138,.85);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#7f1d1d;font-weight:900;animation:xmasGripPulse 2.2s ease-in-out infinite;transition:transform .16s ease,opacity .2s ease}
-.xmas-tail-grip.is-active .xmas-tail-dot{transform:scale(1.22);animation:none;box-shadow:0 0 0 6px rgba(186,230,253,.42),0 0 22px rgba(253,230,138,1)}
+.xmas-tail-dot{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#fffbeb 0%,#fde68a 48%,rgba(190,18,60,.88) 100%);border:1.5px solid rgba(255,255,255,.92);box-shadow:0 0 0 3px rgba(253,230,138,.22),0 0 10px rgba(253,230,138,.75);display:flex;align-items:center;justify-content:center;font-size:.62rem;color:#7f1d1d;font-weight:900;opacity:.82;animation:xmasGripPulse 2.4s ease-in-out infinite;transition:transform .16s ease,opacity .2s ease}
+.xmas-tail-grip:hover .xmas-tail-dot,.xmas-tail-grip.is-active .xmas-tail-dot{opacity:1;transform:scale(1.18);animation:none;box-shadow:0 0 0 5px rgba(253,230,138,.36),0 0 18px rgba(253,230,138,1)}
 .xmas-tail-grip.is-hidden{opacity:0;pointer-events:none}
-@keyframes xmasGripPulse{0%,100%{transform:scale(1);opacity:.88;box-shadow:0 0 0 3px rgba(253,230,138,.22),0 0 12px rgba(253,230,138,.72)}50%{transform:scale(1.12);opacity:1;box-shadow:0 0 0 8px rgba(186,230,253,.24),0 0 20px rgba(253,230,138,.96)}}
+@keyframes xmasGripPulse{0%,100%{transform:scale(1);opacity:.78;box-shadow:0 0 0 2px rgba(253,230,138,.18),0 0 9px rgba(253,230,138,.62)}50%{transform:scale(1.08);opacity:.96;box-shadow:0 0 0 6px rgba(253,230,138,.24),0 0 16px rgba(253,230,138,.88)}}
 .xmas-pull-guide-pill{margin-top:4px;z-index:10;pointer-events:none;white-space:nowrap;padding:5px 14px;border-radius:999px;background:rgba(13,22,44,.82);border:1.5px solid rgba(253,230,138,.76);color:#fef3c7;font-size:.78rem;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.42);transition:opacity .22s ease}
 .xmas-closed-footer{margin-top:6px;z-index:11;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 16px;border-radius:18px;background:rgba(11,19,38,.86);border:1.5px solid rgba(243,216,156,.75);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 18px rgba(186,230,253,.18);text-align:center;backdrop-filter:blur(6px);max-width:316px}
 .xmas-closed-title{font-family:"Noto Serif TC","Cormorant Garamond",serif;font-size:.94rem;font-weight:900;color:#fef3c7;letter-spacing:.8px}
@@ -678,10 +678,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261221_v4">
+<link rel="stylesheet" href="site-menu.css?v=20261221_v5">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261221_v4";
+const SITE_VERSION = "20261221_v5";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -709,8 +709,8 @@ const SITE_VERSION = "20261221_v4";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261221_v4"></script>
-<script src="leaderboard-config.js?v=20261221_v4"></script>
+<script src="site-menu.js?v=20261221_v5"></script>
+<script src="leaderboard-config.js?v=20261221_v5"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -870,10 +870,10 @@ const SITE_VERSION = "20261221_v4";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261221_v4"></script>
+<script src="menu-sync.js?v=20261221_v5"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261221_v4";
+const GACHA_CARD_VER = "20261221_v5";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -4096,36 +4096,76 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         const loopLeftImg = document.getElementById("xmasLoopLeftImg");
         const loopRightImg = document.getElementById("xmasLoopRightImg");
         const knotImg = document.getElementById("xmasKnotImg");
+        const tailLeftImg = document.getElementById("xmasRibbonTailLeft");
+        const tailRightImg = document.getElementById("xmasRibbonTailRight");
         const bowSvgWrap = document.getElementById("xmasBowSvgWrap");
         const lidWrap = document.getElementById("xmasBoxLidWrap");
+        const bodyWrap = document.getElementById("xmasBoxBodyWrap");
+        const gripL = document.getElementById("xmasTailGripLeft");
+        const gripR = document.getElementById("xmasTailGripRight");
         const guidePill = document.getElementById("xmasPullGuidePill");
         const fill = document.getElementById("pullMeterFill");
 
-        // 停用假延伸緞帶線條，避免接縫穿幫；箱身與盒蓋固定不動
+        // 盒子本體與盒蓋全程固定不動，不縮放也不位移
         if (bowSvgWrap) bowSvgWrap.style.opacity = "0";
+        if (lidWrap) lidWrap.style.transform = "";
+        if (bodyWrap) bodyWrap.style.transform = "";
         if (staticFull) staticFull.style.opacity = p <= 0.01 ? "1" : "0";
 
-        const shrinkTarget = 1 - p1 * 0.22; // 僅微幅收緊，避免 clip-path 邊緣爆開
-        const leftScale  = side === "right" ? shrinkTarget : (1 - p2 * 0.14);
-        const rightScale = side === "right" ? (1 - p2 * 0.14) : shrinkTarget;
+        // 下方緞帶尾端：跟隨手指往下／往外拉動
+        const pullDropPx = p * 42 + p2 * 26;
+        const pullOutPx = p * 26;
+        if (tailLeftImg) {
+            const tx = side === "left" ? -pullOutPx : -pullOutPx * 0.25;
+            const rot = side === "left" ? -(p * 16 + p2 * 10) : (p * 4);
+            tailLeftImg.style.opacity = p > 0.01 ? String(Math.max(0, 1 - p2 * 0.7)) : "0";
+            tailLeftImg.style.transform = `translate3d(${tx.toFixed(1)}px, ${pullDropPx.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(1 + p * 0.05).toFixed(3)})`;
+            tailLeftImg.style.filter = `brightness(${(1 + p * 0.28).toFixed(2)}) drop-shadow(0 6px 12px rgba(0,0,0,.35))`;
+        }
+        if (tailRightImg) {
+            const tx = side === "right" ? pullOutPx : pullOutPx * 0.25;
+            const rot = side === "right" ? (p * 16 + p2 * 10) : -(p * 4);
+            tailRightImg.style.opacity = p > 0.01 ? String(Math.max(0, 1 - p2 * 0.7)) : "0";
+            tailRightImg.style.transform = `translate3d(${tx.toFixed(1)}px, ${pullDropPx.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(1 + p * 0.05).toFixed(3)})`;
+            tailRightImg.style.filter = `brightness(${(1 + p * 0.28).toFixed(2)}) drop-shadow(0 6px 12px rgba(0,0,0,.35))`;
+        }
 
+        // 上方紅色蝴蝶結：隨拉動往下縮、向結心收緊（不影響整個盒子）
+        const bowDropPx = p * 14 + p2 * 10;
+        const shrinkY = Math.max(0.58, 1 - p1 * 0.34 - p2 * 0.08);
+        const shrinkX = Math.max(0.76, 1 - p1 * 0.18);
         if (loopLeftImg) {
-            const rot = side === "right" ? p1 * 4 : -p1 * 3 - p2 * 8;
-            loopLeftImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${leftScale.toFixed(3)})`;
-            loopLeftImg.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
-            loopLeftImg.style.filter = `brightness(${(1 + p * 0.35).toFixed(2)})`;
+            const rot = side === "right" ? (p1 * 6) : -(p1 * 5 + p2 * 8);
+            loopLeftImg.style.opacity = p > 0.01 ? String(Math.max(0, 1 - p2 * 0.85)) : "0";
+            loopLeftImg.style.transform = `translate3d(0, ${bowDropPx.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${shrinkX.toFixed(3)}, ${shrinkY.toFixed(3)})`;
+            loopLeftImg.style.filter = `brightness(${(1 + p * 0.32).toFixed(2)})`;
         }
         if (loopRightImg) {
-            const rot = side === "right" ? -p1 * 4 + p2 * 8 : p1 * 3;
-            loopRightImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${rightScale.toFixed(3)})`;
-            loopRightImg.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
-            loopRightImg.style.filter = `brightness(${(1 + p * 0.35).toFixed(2)})`;
+            const rot = side === "right" ? -(p1 * 5 + p2 * 8) : (p1 * 6);
+            loopRightImg.style.opacity = p > 0.01 ? String(Math.max(0, 1 - p2 * 0.85)) : "0";
+            loopRightImg.style.transform = `translate3d(0, ${bowDropPx.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${shrinkX.toFixed(3)}, ${shrinkY.toFixed(3)})`;
+            loopRightImg.style.filter = `brightness(${(1 + p * 0.32).toFixed(2)})`;
         }
         if (knotImg) {
-            knotImg.style.transform = `scale(${(1 + p1 * 0.08 - p2 * 0.2).toFixed(3)})`;
-            knotImg.style.filter = `drop-shadow(0 0 ${(6 + p * 18).toFixed(0)}px rgba(253,230,138,0.9))`;
+            const kScale = Math.max(0.78, 1 + p1 * 0.06 - p2 * 0.18);
+            knotImg.style.opacity = p > 0.01 ? String(Math.max(0, 1 - p2 * 0.9)) : "0";
+            knotImg.style.transform = `translate3d(0, ${(bowDropPx * 0.75).toFixed(1)}px, 0) scale(${kScale.toFixed(3)})`;
+            knotImg.style.filter = `drop-shadow(0 0 ${(6 + p * 18).toFixed(0)}px rgba(253,230,138,0.92))`;
         }
-        if (lidWrap) lidWrap.style.transform = "";
+
+        if (gripL) {
+            const lx = side === "left" ? (34.5 - p * 8.5) : 34.5;
+            const ly = side === "left" ? (54.5 + p * 13.5) : 54.5;
+            gripL.style.left = `${lx.toFixed(1)}%`;
+            gripL.style.top = `${ly.toFixed(1)}%`;
+        }
+        if (gripR) {
+            const rx = side === "right" ? (65.5 + p * 8.5) : 65.5;
+            const ry = side === "right" ? (54.5 + p * 13.5) : 54.5;
+            gripR.style.left = `${rx.toFixed(1)}%`;
+            gripR.style.top = `${ry.toFixed(1)}%`;
+        }
+
         if (guidePill) guidePill.style.opacity = String(Math.max(0, 1 - p * 3));
         if (fill) fill.style.width = `${Math.round(p * 100)}%`;
 
@@ -4274,6 +4314,10 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                         requestAnimationFrame(bounce);
                     } else {
                         updateBowGeometry(0, finalSide);
+                        const tL = document.getElementById("xmasRibbonTailLeft");
+                        const tR = document.getElementById("xmasRibbonTailRight");
+                        if (tL) { tL.style.opacity = "0"; tL.style.transform = ""; }
+                        if (tR) { tR.style.opacity = "0"; tR.style.transform = ""; }
                         const gL = document.getElementById("xmasTailGripLeft");
                         const gR = document.getElementById("xmasTailGripRight");
                         if (gL) gL.classList.remove("is-hidden");
@@ -4411,11 +4455,13 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                                 <path id="xmasPullTailInner" d="M196 166 C198 176, 202 182, 204 186" fill="none" stroke="url(#xmasRibbonRed)" stroke-width="19" stroke-linecap="round"/>
                             </svg>
                         </div>
+                        <img class="xmas-layer-img" id="xmasRibbonTailLeft" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="" style="z-index:8;clip-path:polygon(27% 28%,48% 28%,45% 63%,26% 61%);transform-origin:45% 29%;opacity:0;transition:opacity .14s ease">
+                        <img class="xmas-layer-img" id="xmasRibbonTailRight" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="" style="z-index:8;clip-path:polygon(52% 28%,73% 28%,74% 61%,55% 63%);transform-origin:55% 29%;opacity:0;transition:opacity .14s ease">
                         ${showGrips ? `
-                            <div class="xmas-tail-grip" id="xmasTailGripLeft" style="left:37.5%;top:42.5%" title="拉住左下緞帶尾端向外拉開蝴蝶結">
+                            <div class="xmas-tail-grip" id="xmasTailGripLeft" style="left:34.5%;top:54.5%" title="拉住左下緞帶尾端向外拉開蝴蝶結">
                                 <span class="xmas-tail-dot">↙</span>
                             </div>
-                            <div class="xmas-tail-grip" id="xmasTailGripRight" style="left:62.5%;top:42.5%" title="拉住右下緞帶尾端向外拉開蝴蝶結">
+                            <div class="xmas-tail-grip" id="xmasTailGripRight" style="left:65.5%;top:54.5%" title="拉住右下緞帶尾端向外拉開蝴蝶結">
                                 <span class="xmas-tail-dot">↘</span>
                             </div>
                         ` : ""}
