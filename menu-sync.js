@@ -2,7 +2,7 @@
 (function(){
     const GITHUB_OWNER = "qscxz19920516";
     const GITHUB_REPO = "Kakan";
-    const SITE_VER = "20261219_v8";
+    const SITE_VER = "20261220_v1";
     const TREE_CACHE_KEY = "huajian_kakan_raw_tree_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const CACHE_KEY = "huajian_kakan_series_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const EXCLUDED_FOLDERS = new Set([".github", "assets", "css", "js", "images", "img", "fonts", "職業", "職業介紹", "小卡", "小卡圖鑑", "角色圖鑑", "腳色圖鑑", "card", "cards", "御神籤", "遊戲攻略", "小說", "花間夜櫻抽卡", "花間夜櫻抽卡2", "花間夜櫻抽卡3", "花間夜櫻抽卡4"]);
@@ -35,6 +35,7 @@
             icon: "📖",
             label: "遊戲攻略區",
             items: [
+                { icon: "✨", label: "S7攻略區", tab: "s7_guide" },
                 { icon: "⚔️", label: "裝備詞條", tab: "gear_stats" },
                 { icon: "🏰", label: "S6 副本門檻", tab: "s6_dungeon" },
                 { icon: "🔥", label: "九轉技能", tab: "tier9_skills" }
@@ -295,7 +296,7 @@
         const isHome = curFile === 'index.html';
         const isGuide = curFile === 'guide.html';
         const activeGuideTab = isGuide
-            ? (window.activeCatId || new URLSearchParams(window.location.search).get('tab') || 'gear_stats')
+            ? (window.activeCatId || new URLSearchParams(window.location.search).get('tab') || 's7_guide')
             : '';
         let html = '';
 

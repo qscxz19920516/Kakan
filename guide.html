@@ -73,12 +73,12 @@ body{background:linear-gradient(180deg,#fff6f5 0%,#fff9f8 50%,#fdf2f4 100%);colo
     .section-card{padding:14px 12px}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261219_v8">
+<link rel="stylesheet" href="site-menu.css?v=20261220_v1">
 </head>
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261219_v8"></script>
+<script src="site-menu.js?v=20261220_v1"></script>
 
 <div class="wrap">
     <div class="guide-hero">
@@ -98,9 +98,21 @@ body{background:linear-gradient(180deg,#fff6f5 0%,#fff9f8 50%,#fdf2f4 100%);colo
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261219_v8"></script>
+<script src="menu-sync.js?v=20261220_v1"></script>
 <script>
 const GUIDE_SECTIONS = [
+    {
+        id: "s7_guide",
+        type: "s7_switcher",
+        icon: "✨",
+        label: "S7攻略區",
+        baseFolder: "遊戲攻略",
+        items: [
+            { key: "heart", icon: "💖", label: "原初之心×命運星象", file: "S7_原初之心", note: "五維共鳴與跨季檔位對照" },
+            { key: "cap", icon: "📊", label: "養成上限與資源表", file: "S7_養成上限與資源表", note: "角色／技能／裝備／幻獸／遺物消耗" },
+            { key: "bundle", icon: "🌟", label: "新夥伴×採集收益", file: "S7_末世曙光懶人包", note: "露希爾、九轉標準與 S6-S7 採集增幅" }
+        ]
+    },
     {
         id: "gear_stats",
         type: "single_image",
@@ -138,6 +150,7 @@ const GUIDE_SECTIONS = [
 
 const initialTabParam = new URLSearchParams(window.location.search).get('tab');
 window.activeCatId = GUIDE_SECTIONS.some(s => s.id === initialTabParam) ? initialTabParam : GUIDE_SECTIONS[0].id;
+let activeS7Key = "all";
 let activeTier9Job = "騎士";
 let activeTier9Type = "全部";
 
@@ -184,6 +197,11 @@ function closeZoom() {
     document.getElementById('zoomModal').classList.remove('open');
 }
 
+function selectS7Item(key) {
+    activeS7Key = key;
+    renderGuideContent();
+}
+
 function selectTier9Job(jobKey) {
     activeTier9Job = jobKey;
     renderGuideContent();
@@ -195,9 +213,9 @@ function selectTier9Type(typeKey) {
 }
 
 function buildImgHtml(basePath, altText, titleText) {
-    return `<img class="guide-img" src="${basePath}.jpg?v=20261126_v4" alt="${altText}"
+    return `<img class="guide-img" src="${basePath}.jpg?v=20261220_v1" alt="${altText}"
         onclick="openZoom(this.src, '${titleText.replace(/'/g, "\'")}')"
-        onerror="if(!this.dataset.step){this.dataset.step=1;this.src='${basePath}.JPG?v=20261126_v4';}else if(this.dataset.step==1){this.dataset.step=2;this.src='${basePath}.png?v=20261126_v4';}else if(this.dataset.step==2){this.dataset.step=3;this.src='${basePath}.PNG?v=20261126_v4';}else{this.onerror=null;this.src='${basePath}.webp?v=20261126_v4';}">`;
+        onerror="if(!this.dataset.step){this.dataset.step=1;this.src='${basePath}.JPG?v=20261220_v1';}else if(this.dataset.step==1){this.dataset.step=2;this.src='${basePath}.png?v=20261220_v1';}else if(this.dataset.step==2){this.dataset.step=3;this.src='${basePath}.PNG?v=20261220_v1';}else{this.onerror=null;this.src='${basePath}.webp?v=20261220_v1';}">`;
 }
 
 function renderGuideContent() {
@@ -205,6 +223,43 @@ function renderGuideContent() {
     if (!container) return;
 
     const sec = GUIDE_SECTIONS.find(s => s.id === window.activeCatId) || GUIDE_SECTIONS[0];
+
+    if (sec.type === "s7_switcher") {
+        const btnsHtml = [
+            `<button type="button" class="type-pill${activeS7Key === 'all' ? ' active' : ''}" onclick="selectS7Item('all')">✨ 全部圖卡 (3)</button>`,
+            ...sec.items.map(it => {
+                const act = it.key === activeS7Key ? ' active' : '';
+                return `<button type="button" class="type-pill${act}" onclick="selectS7Item('${it.key}')">${it.icon} ${it.label}</button>`;
+            })
+        ].join('');
+
+        const targets = activeS7Key === "all"
+            ? sec.items
+            : sec.items.filter(it => it.key === activeS7Key);
+
+        const cardsHtml = targets.map(it => {
+            const basePath = `${sec.baseFolder}/${it.file}`;
+            const fullTitle = `${it.icon} ${it.label}`;
+            return `
+                <div class="section-card">
+                    <div class="section-hd">
+                        <div class="section-title">${fullTitle}</div>
+                        <span class="section-note">${it.note}</span>
+                    </div>
+                    <div class="guide-img-wrap">
+                        ${buildImgHtml(basePath, fullTitle, fullTitle)}
+                    </div>
+                    <div class="guide-img-hint">🔍 點擊圖片可全螢幕放大閱讀</div>
+                </div>
+            `;
+        }).join('');
+
+        container.innerHTML = `
+            <div class="type-filter-bar">${btnsHtml}</div>
+            ${cardsHtml}
+        `;
+        return;
+    }
 
     if (sec.type === "tier9_skills") {
         const jobObj = sec.jobs.find(j => j.key === activeTier9Job) || sec.jobs[0];

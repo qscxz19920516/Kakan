@@ -12,7 +12,7 @@
     const isGamePage = page === 'meowmilk.html' || page === 'hitmeow.html' || page === 'game1.html';
     const isMilkGame = isHome && window.location.hash === '#meow-milk';
     const isHitMeowGame = isHome && window.location.hash === '#hit-meow';
-    const curGuideTab = isGuide ? (new URLSearchParams(window.location.search).get('tab') || 'gear_stats') : '';
+    const curGuideTab = isGuide ? (new URLSearchParams(window.location.search).get('tab') || 's7_guide') : '';
 
     const homeLink = isHome
         ? '<a href="index.html" class="current" onclick="showHome(event)">'
@@ -64,6 +64,7 @@
                         <span>📖 遊戲攻略區</span><span class="arrow${isGuide ? ' rot' : ''}" id="guideSubArrow">&gt;</span>
                     </div>
                     <ul class="submenu${isGuide ? ' open' : ''}" id="guideSubMenu">
+                        ${guideItemLink('s7_guide', '✨', 'S7攻略區')}
                         ${guideItemLink('gear_stats', '⚔️', '裝備詞條')}
                         ${guideItemLink('s6_dungeon', '🏰', 'S6 副本門檻')}
                         ${guideItemLink('tier9_skills', '🔥', '九轉技能')}
