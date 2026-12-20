@@ -564,7 +564,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v10") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v12") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -668,22 +668,22 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 
 
 /* 方案C 進階：對角線互相拉扯連動（藍組：右上結圈 ↔ 左下尾端；紅組：左上結圈 ↔ 右下尾端） */
-.xmas-bow-diag-layer{position:absolute;left:50%;top:18%;width:66%;aspect-ratio:1/1;transform:translate(-50%,-18%);z-index:8;pointer-events:none;will-change:transform,opacity,filter;transition:opacity .22s ease}
-.xmas-bow-diag-layer.is-top-left{clip-path:polygon(0% 0%,50.2% 0%,50.2% 48%,0% 48%);transform-origin:48% 42%}
-.xmas-bow-diag-layer.is-top-right{clip-path:polygon(49.8% 0%,100% 0%,100% 48%,49.8% 48%);transform-origin:52% 42%}
-.xmas-bow-diag-layer.is-knot{z-index:9;clip-path:circle(14% at 50% 42%);transform-origin:50% 42%}
-.xmas-bow-diag-layer img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(3,8,24,.45))}
-.xmas-tail-diag-wrap{position:absolute;left:50%;top:42%;width:54%;aspect-ratio:1/1;transform:translate(-50%,0);z-index:7;pointer-events:none;will-change:transform,opacity}
-.xmas-tail-diag-wrap.is-left{clip-path:inset(0 50% 0 0);transform-origin:46% 8%}
-.xmas-tail-diag-wrap.is-right{clip-path:inset(0 0 0 50%);transform-origin:54% 8%}
-.xmas-tail-diag-wrap img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 12px rgba(3,8,24,.42))}
+.xmas-bow-diag-layer{position:absolute;left:50%;top:2%;width:68%;aspect-ratio:1/1;transform:translate(-50%,0);z-index:8;pointer-events:none;will-change:transform,opacity,filter;transition:opacity .22s ease}
+.xmas-bow-diag-layer.is-top-left{clip-path:polygon(0% 0%,50.2% 0%,50.2% 66%,0% 66%);transform-origin:48% 54%}
+.xmas-bow-diag-layer.is-top-right{clip-path:polygon(49.8% 0%,100% 0%,100% 66%,49.8% 66%);transform-origin:52% 54%}
+.xmas-bow-diag-layer.is-knot{z-index:9;clip-path:circle(16% at 50% 54%);transform-origin:50% 54%}
+.xmas-bow-diag-layer img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 16px rgba(3,8,24,.52))}
+.xmas-tail-diag-wrap{position:absolute;left:50%;top:31%;width:58%;aspect-ratio:1/1;transform:translate(-50%,0);z-index:7;pointer-events:none;will-change:transform,opacity}
+.xmas-tail-diag-wrap.is-left{clip-path:inset(0 50% 0 0);transform-origin:46% 12%}
+.xmas-tail-diag-wrap.is-right{clip-path:inset(0 0 0 50%);transform-origin:54% 12%}
+.xmas-tail-diag-wrap img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 14px rgba(3,8,24,.48))}
 .xmas-box-root.is-opening .xmas-bow-diag-layer,.xmas-box-root.is-opening .xmas-tail-diag-wrap{opacity:0}
 
 /* 方案C：獨立去背 PNG 蝴蝶結圖層（箱身與盒蓋全程固定不動，僅拉動蝴蝶結與緞帶） */
 .xmas-bow-layer-wrap{position:absolute;left:50%;top:18%;width:66%;aspect-ratio:1/1;transform:translate(-50%,-18%);transform-origin:50% 34%;z-index:8;pointer-events:none;transition:opacity .26s ease,transform .4s ease}
 .xmas-bow-layer-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(3,8,24,.45));transform-origin:50% 34%;will-change:transform,opacity,filter}
 .xmas-box-root.is-opening .xmas-bow-layer-wrap{opacity:0;transform:translate(-50%,-34%) scale(.88)}
-.xmas-bow-drag-grip{position:absolute;width:62px;height:78px;border-radius:26px;transform:translate(-50%,-50%);z-index:9;cursor:grab;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;touch-action:none}
+.xmas-bow-drag-grip{position:absolute;width:62px;height:78px;border-radius:26px;transform:translate(-50%,-50%);z-index:10;cursor:grab;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;touch-action:none}
 .xmas-bow-drag-grip:active{cursor:grabbing}
 .xmas-bow-drag-dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fffbeb 0%,#fde68a 48%,rgba(190,18,60,.9) 100%);border:1.5px solid rgba(255,255,255,.94);box-shadow:0 0 0 3px rgba(253,230,138,.22),0 0 12px rgba(253,230,138,.8);display:flex;align-items:center;justify-content:center;font-size:.66rem;color:#7f1d1d;font-weight:900;opacity:.86;animation:xmasGripPulse 2.3s ease-in-out infinite;transition:transform .16s ease,opacity .2s ease}
 .xmas-bow-drag-grip:hover .xmas-bow-drag-dot,.xmas-bow-drag-grip.is-active .xmas-bow-drag-dot{opacity:1;transform:scale(1.18);animation:none;box-shadow:0 0 0 5px rgba(253,230,138,.36),0 0 20px rgba(253,230,138,1)}
@@ -710,10 +710,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261221_v10">
+<link rel="stylesheet" href="site-menu.css?v=20261221_v12">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261221_v10";
+const SITE_VERSION = "20261221_v12";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -741,8 +741,8 @@ const SITE_VERSION = "20261221_v10";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261221_v10"></script>
-<script src="leaderboard-config.js?v=20261221_v10"></script>
+<script src="site-menu.js?v=20261221_v12"></script>
+<script src="leaderboard-config.js?v=20261221_v12"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -902,10 +902,10 @@ const SITE_VERSION = "20261221_v10";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261221_v10"></script>
+<script src="menu-sync.js?v=20261221_v12"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261221_v10";
+const GACHA_CARD_VER = "20261221_v12";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -4127,11 +4127,11 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         const p1 = Math.min(1, p / KNOT_POP_RATIO);
         const p2 = p > KNOT_POP_RATIO ? Math.min(1, (p - KNOT_POP_RATIO) / (0.94 - KNOT_POP_RATIO)) : 0;
 
-        const blueTop  = document.getElementById("xmasBlueTop");    // 藍組：右上結圈
-        const blueBot  = document.getElementById("xmasBlueBot");    // 藍組：左下尾端
-        const redTop   = document.getElementById("xmasRedTop");     // 紅組：左上結圈
-        const redBot   = document.getElementById("xmasRedBot");     // 紅組：右下尾端
-        const knotEl   = document.getElementById("xmasKnotCenter"); // 中央支點（櫻花鈴鐺）
+        const blueTop  = document.getElementById("xmasBlueTop");    // 右上結圈
+        const blueBot  = document.getElementById("xmasBlueBot");    // 左下尾端
+        const redTop   = document.getElementById("xmasRedTop");     // 左上結圈
+        const redBot   = document.getElementById("xmasRedBot");     // 右下尾端
+        const knotEl   = document.getElementById("xmasKnotCenter"); // 中央結心
         const gripL    = document.getElementById("xmasBowGripLeft");
         const gripR    = document.getElementById("xmasBowGripRight");
         const lidWrap  = document.getElementById("xmasBoxLidWrap");
@@ -4144,49 +4144,62 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         if (lidWrap) lidWrap.style.transform = "";
         if (bodyWrap) bodyWrap.style.transform = "";
 
-        const isBluePull = side === "left"; // 拉左下尾端 → 牽動藍組（左下尾端 ↔ 右上結圈）
-        const activeBotScaleY = 1 + p1 * 0.30 + p2 * 0.18;
-        const activeBotDrop   = p1 * 20 + p2 * 26;
-        const activeTopShrinkX = Math.max(0.68, 1 - p1 * 0.28 - p2 * 0.08);
-        const activeTopShrinkY = Math.max(0.74, 1 - p1 * 0.20 - p2 * 0.06);
+        const isLeftPull = side === "left"; // 拉左下 → 只動右上；拉右下 → 只動左上
 
-        const passiveBotDrop   = p1 * 6;
-        const passiveTopShrink = 1 - p1 * 0.10;
-
-        // 藍組：左下尾端 ↔ 右上結圈
-        if (blueBot && blueTop) {
-            const bRot = isBluePull ? (10 * p1 + 10 * p2) : (3 * p1);
-            const bDrop = isBluePull ? activeBotDrop : passiveBotDrop;
-            const bScaleY = isBluePull ? activeBotScaleY : (1 + p1 * 0.06);
-            blueBot.style.transform = `translate(calc(-50% + ${(-8 * p1).toFixed(1)}px), ${bDrop.toFixed(1)}px) rotate(${bRot.toFixed(1)}deg) scale(1, ${bScaleY.toFixed(3)})`;
-
-            const tSx = isBluePull ? activeTopShrinkX : passiveTopShrink;
-            const tSy = isBluePull ? activeTopShrinkY : passiveTopShrink;
-            const tRot = isBluePull ? (8 * p1 + 8 * p2) : (2 * p1);
-            blueTop.style.transform = `translate(calc(-50% + ${(-4 * p1).toFixed(1)}px), calc(-18% + ${(6 * p1).toFixed(1)}px)) rotate(${tRot.toFixed(1)}deg) scale(${tSx.toFixed(3)}, ${tSy.toFixed(3)})`;
-            blueTop.style.opacity = String(Math.max(0, 1 - p2 * 0.90));
-            blueBot.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
-        }
-
-        // 紅組：右下尾端 ↔ 左上結圈
-        if (redBot && redTop) {
-            const rRot = !isBluePull ? (-10 * p1 - 10 * p2) : (-3 * p1);
-            const rDrop = !isBluePull ? activeBotDrop : passiveBotDrop;
-            const rScaleY = !isBluePull ? activeBotScaleY : (1 + p1 * 0.06);
-            redBot.style.transform = `translate(calc(-50% + ${(8 * p1).toFixed(1)}px), ${rDrop.toFixed(1)}px) rotate(${rRot.toFixed(1)}deg) scale(1, ${rScaleY.toFixed(3)})`;
-
-            const tSx = !isBluePull ? activeTopShrinkX : passiveTopShrink;
-            const tSy = !isBluePull ? activeTopShrinkY : passiveTopShrink;
-            const tRot = !isBluePull ? (-8 * p1 - 8 * p2) : (-2 * p1);
-            redTop.style.transform = `translate(calc(-50% + ${(4 * p1).toFixed(1)}px), calc(-18% + ${(6 * p1).toFixed(1)}px)) rotate(${tRot.toFixed(1)}deg) scale(${tSx.toFixed(3)}, ${tSy.toFixed(3)})`;
-            redTop.style.opacity = String(Math.max(0, 1 - p2 * 0.90));
-            redBot.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
+        if (isLeftPull) {
+            // 拉左下尾端：只動左下尾端 + 右上結圈，左上與右下完全不動
+            if (blueBot) {
+                const bRot = 10 * p1 + 10 * p2;
+                const bDrop = p1 * 20 + p2 * 26;
+                const bScaleY = 1 + p1 * 0.30 + p2 * 0.18;
+                blueBot.style.transform = `translate(calc(-50% + ${(-8 * p1).toFixed(1)}px), ${bDrop.toFixed(1)}px) rotate(${bRot.toFixed(1)}deg) scale(1, ${bScaleY.toFixed(3)})`;
+                blueBot.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
+            }
+            if (blueTop) {
+                const tSx = Math.max(0.68, 1 - p1 * 0.28 - p2 * 0.08);
+                const tSy = Math.max(0.74, 1 - p1 * 0.20 - p2 * 0.06);
+                const tRot = 8 * p1 + 8 * p2;
+                blueTop.style.transform = `translate(calc(-50% + ${(-4 * p1).toFixed(1)}px), ${(6 * p1).toFixed(1)}px) rotate(${tRot.toFixed(1)}deg) scale(${tSx.toFixed(3)}, ${tSy.toFixed(3)})`;
+                blueTop.style.opacity = String(Math.max(0, 1 - p2 * 0.90));
+            }
+            if (redBot) {
+                redBot.style.transform = "translate(-50%, 0px)";
+                redBot.style.opacity = "1";
+            }
+            if (redTop) {
+                redTop.style.transform = "translate(-50%, 0px)";
+                redTop.style.opacity = "1";
+            }
+        } else {
+            // 拉右下尾端：只動右下尾端 + 左上結圈，右上與左下完全不動
+            if (redBot) {
+                const rRot = -(10 * p1 + 10 * p2);
+                const rDrop = p1 * 20 + p2 * 26;
+                const rScaleY = 1 + p1 * 0.30 + p2 * 0.18;
+                redBot.style.transform = `translate(calc(-50% + ${(8 * p1).toFixed(1)}px), ${rDrop.toFixed(1)}px) rotate(${rRot.toFixed(1)}deg) scale(1, ${rScaleY.toFixed(3)})`;
+                redBot.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
+            }
+            if (redTop) {
+                const tSx = Math.max(0.68, 1 - p1 * 0.28 - p2 * 0.08);
+                const tSy = Math.max(0.74, 1 - p1 * 0.20 - p2 * 0.06);
+                const tRot = -(8 * p1 + 8 * p2);
+                redTop.style.transform = `translate(calc(-50% + ${(4 * p1).toFixed(1)}px), ${(6 * p1).toFixed(1)}px) rotate(${tRot.toFixed(1)}deg) scale(${tSx.toFixed(3)}, ${tSy.toFixed(3)})`;
+                redTop.style.opacity = String(Math.max(0, 1 - p2 * 0.90));
+            }
+            if (blueBot) {
+                blueBot.style.transform = "translate(-50%, 0px)";
+                blueBot.style.opacity = "1";
+            }
+            if (blueTop) {
+                blueTop.style.transform = "translate(-50%, 0px)";
+                blueTop.style.opacity = "1";
+            }
         }
 
         // 中央結心（金色櫻花＋鈴鐺）支點收緊發光
         if (knotEl) {
             const kScale = 1 + p1 * 0.08 - p2 * 0.22;
-            knotEl.style.transform = `translate(-50%, -18%) scale(${kScale.toFixed(3)})`;
+            knotEl.style.transform = `translate(-50%, ${(p1 * 6).toFixed(1)}px) scale(${kScale.toFixed(3)})`;
             knotEl.style.filter = `drop-shadow(0 0 ${(6 + p * 20).toFixed(0)}px rgba(253,230,138,0.95)) brightness(${(1 + p * 0.35).toFixed(2)})`;
             knotEl.style.opacity = String(Math.max(0, 1 - p2 * 0.92));
         }
@@ -4194,14 +4207,14 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         if (glow) glow.classList.toggle("summon-hot", p > 0.42);
 
         if (gripL) {
-            const lx = isBluePull ? (33.5 - p * 11) : 33.5;
-            const ly = isBluePull ? (58.5 + p * 16) : 58.5;
+            const lx = isLeftPull ? (33.5 - p * 11) : 33.5;
+            const ly = isLeftPull ? (58.5 + p * 16) : 58.5;
             gripL.style.left = `${lx.toFixed(1)}%`;
             gripL.style.top = `${ly.toFixed(1)}%`;
         }
         if (gripR) {
-            const rx = !isBluePull ? (66.5 + p * 11) : 66.5;
-            const ry = !isBluePull ? (58.5 + p * 16) : 58.5;
+            const rx = !isLeftPull ? (66.5 + p * 11) : 66.5;
+            const ry = !isLeftPull ? (58.5 + p * 16) : 58.5;
             gripR.style.left = `${rx.toFixed(1)}%`;
             gripR.style.top = `${ry.toFixed(1)}%`;
         }
