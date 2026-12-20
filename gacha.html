@@ -564,7 +564,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v6") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v7") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -665,6 +665,17 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-box-root.is-opening .xmas-bow-svg-wrap{opacity:0;transform:translateY(-26px) scale(1.08)}
 .xmas-bow-svg{width:100%;height:100%;overflow:visible}
 
+
+/* 方案C：獨立去背 PNG 蝴蝶結圖層（箱身與盒蓋全程固定不動，僅拉動蝴蝶結與緞帶） */
+.xmas-bow-layer-wrap{position:absolute;left:50%;top:18%;width:66%;aspect-ratio:1/1;transform:translate(-50%,-18%);transform-origin:50% 34%;z-index:8;pointer-events:none;transition:opacity .26s ease,transform .4s ease}
+.xmas-bow-layer-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(3,8,24,.45));transform-origin:50% 34%;will-change:transform,opacity,filter}
+.xmas-box-root.is-opening .xmas-bow-layer-wrap{opacity:0;transform:translate(-50%,-34%) scale(.88)}
+.xmas-bow-drag-grip{position:absolute;width:62px;height:78px;border-radius:26px;transform:translate(-50%,-50%);z-index:9;cursor:grab;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;touch-action:none}
+.xmas-bow-drag-grip:active{cursor:grabbing}
+.xmas-bow-drag-dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fffbeb 0%,#fde68a 48%,rgba(190,18,60,.9) 100%);border:1.5px solid rgba(255,255,255,.94);box-shadow:0 0 0 3px rgba(253,230,138,.22),0 0 12px rgba(253,230,138,.8);display:flex;align-items:center;justify-content:center;font-size:.66rem;color:#7f1d1d;font-weight:900;opacity:.86;animation:xmasGripPulse 2.3s ease-in-out infinite;transition:transform .16s ease,opacity .2s ease}
+.xmas-bow-drag-grip:hover .xmas-bow-drag-dot,.xmas-bow-drag-grip.is-active .xmas-bow-drag-dot{opacity:1;transform:scale(1.18);animation:none;box-shadow:0 0 0 5px rgba(253,230,138,.36),0 0 20px rgba(253,230,138,1)}
+.xmas-bow-drag-grip.is-hidden{opacity:0;pointer-events:none}
+
 /* 方案B：半透明冰晶香檳金封條光帶（不裁切原箱、不拉歪緞帶） */
 .xmas-seal-band{position:absolute;left:50%;top:49%;width:82%;height:42px;transform:translate(-50%,-50%) rotate(-11deg);z-index:8;border-radius:999px;background:linear-gradient(90deg,rgba(186,230,253,.14) 0%,rgba(253,230,138,.42) 32%,rgba(255,251,235,.72) 50%,rgba(253,230,138,.42) 68%,rgba(186,230,253,.14) 100%);border:1.5px solid rgba(253,230,138,.86);box-shadow:0 0 22px rgba(253,230,138,.42),inset 0 0 14px rgba(255,255,255,.45);backdrop-filter:blur(2px);cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;gap:8px;color:#fffbeb;font-size:.76rem;font-weight:900;letter-spacing:1.2px;text-shadow:0 1px 8px rgba(15,23,42,.72);transition:opacity .22s ease,box-shadow .18s ease}
 .xmas-seal-band:active{cursor:grabbing}
@@ -686,10 +697,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261221_v6">
+<link rel="stylesheet" href="site-menu.css?v=20261221_v7">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261221_v6";
+const SITE_VERSION = "20261221_v7";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -717,8 +728,8 @@ const SITE_VERSION = "20261221_v6";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261221_v6"></script>
-<script src="leaderboard-config.js?v=20261221_v6"></script>
+<script src="site-menu.js?v=20261221_v7"></script>
+<script src="leaderboard-config.js?v=20261221_v7"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -878,10 +889,10 @@ const SITE_VERSION = "20261221_v6";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261221_v6"></script>
+<script src="menu-sync.js?v=20261221_v7"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261221_v6";
+const GACHA_CARD_VER = "20261221_v7";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1040,13 +1051,15 @@ const GACHA_POOLS = {
         openingMode: "xmas_giftbox_v4",
         startDate: "2026-12-21",
         endDate: "2026-12-27",
-        gateCover: `聖誕箱子.png?v=${GACHA_CARD_VER}`,
+        gateCover: `聖誕箱子_無結.png?v=${GACHA_CARD_VER}`,
         gateCoverFallbacks: [
+            `聖誕箱子_無結.png?v=${GACHA_CARD_VER}`,
             `聖誕箱子.png?v=${GACHA_CARD_VER}`,
             `聖誕箱子.PNG?v=${GACHA_CARD_VER}`,
             `聖誕箱子.jpg?v=${GACHA_CARD_VER}`,
             `聖誕箱子.JPG?v=${GACHA_CARD_VER}`
         ],
+        bowImg: `聖誕蝴蝶結.png?v=${GACHA_CARD_VER}`,
         cardBack: `聖誕卡背.jpg?v=${GACHA_CARD_VER}`,
         cardBackFallbacks: [
             `聖誕卡背.jpg?v=${GACHA_CARD_VER}`,
@@ -4097,23 +4110,52 @@ const XMAS_GIFTBOX_ENGINE = (() => {
 
     function updateBowGeometry(progress, side = "right") {
         const p = Math.max(0, Math.min(1, progress));
-        const band = document.getElementById("xmasSealBand");
+        const p1 = Math.min(1, p / KNOT_POP_RATIO);
+        const p2 = p > KNOT_POP_RATIO ? Math.min(1, (p - KNOT_POP_RATIO) / (0.92 - KNOT_POP_RATIO)) : 0;
+
+        const bowWrap = document.getElementById("xmasBowLayerWrap");
+        const bowImg = document.getElementById("xmasBowLayerImg");
+        const gripL = document.getElementById("xmasBowGripLeft");
+        const gripR = document.getElementById("xmasBowGripRight");
         const lidWrap = document.getElementById("xmasBoxLidWrap");
         const bodyWrap = document.getElementById("xmasBoxBodyWrap");
         const guidePill = document.getElementById("xmasPullGuidePill");
         const fill = document.getElementById("pullMeterFill");
 
-        // 原箱完全固定不動，不裁切、不縮放、不位移
+        // 箱身與盒蓋全程固定不動，僅上方獨立透明蝴蝶結與緞帶反應拉動
         if (lidWrap) lidWrap.style.transform = "";
         if (bodyWrap) bodyWrap.style.transform = "";
 
-        if (band) {
-            const dirSign = side === "left" ? -1 : 1;
-            const slideX = dirSign * p * 175;
-            const fade = p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : 1;
-            band.style.opacity = String(fade);
-            band.style.transform = `translate(calc(-50% + ${slideX.toFixed(1)}px), -50%) rotate(-11deg) scale(${(1 + p * 0.05).toFixed(3)})`;
+        const dirSign = side === "left" ? -1 : 1;
+        const pullDrop = p1 * 16 + p2 * 28;
+        const pullShift = dirSign * (p1 * 6 + p2 * 14);
+        const scaleX = Math.max(0.76, 1 - p1 * 0.16 - p2 * 0.10);
+        const scaleY = Math.max(0.68, 1 - p1 * 0.22 + p2 * 0.04);
+        const rot = dirSign * (p1 * 5 + p2 * 12);
+        const fade = p > 0.78 ? Math.max(0, 1 - (p - 0.78) / 0.22) : 1;
+
+        if (bowWrap) {
+            bowWrap.style.opacity = String(fade);
+            bowWrap.style.transform = `translate(calc(-50% + ${pullShift.toFixed(1)}px), calc(-18% + ${pullDrop.toFixed(1)}px)) rotate(${rot.toFixed(1)}deg)`;
         }
+        if (bowImg) {
+            bowImg.style.transform = `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+            bowImg.style.filter = `brightness(${(1 + p * 0.34).toFixed(2)}) drop-shadow(0 ${Math.round(6 + p * 6)}px ${Math.round(14 + p * 12)}px rgba(253,230,138,${(0.2 + p * 0.65).toFixed(2)}))`;
+        }
+
+        if (gripL) {
+            const lx = side === "left" ? (33.5 - p * 8.5) : 33.5;
+            const ly = side === "left" ? (54.5 + p * 14.5) : 54.5;
+            gripL.style.left = `${lx.toFixed(1)}%`;
+            gripL.style.top = `${ly.toFixed(1)}%`;
+        }
+        if (gripR) {
+            const rx = side === "right" ? (66.5 + p * 8.5) : 66.5;
+            const ry = side === "right" ? (54.5 + p * 14.5) : 54.5;
+            gripR.style.left = `${rx.toFixed(1)}%`;
+            gripR.style.top = `${ry.toFixed(1)}%`;
+        }
+
         if (guidePill) guidePill.style.opacity = String(Math.max(0, 1 - p * 3));
         if (fill) fill.style.width = `${Math.round(p * 100)}%`;
 
@@ -4121,7 +4163,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             knotPoppedOnce = true;
             playKnotUntieChime();
             const c = getBoxCenterOnViewport();
-            spawnRibbonSparkles(c.x, c.y - 48, 18);
+            spawnRibbonSparkles(c.x, c.y - 68, 22);
         }
         if (p < 0.25) knotPoppedOnce = false;
     }
@@ -4139,7 +4181,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
 
         rootEl.addEventListener("pointerdown", (e) => {
             if (isSummoning || justRevealed || dragCtx) return;
-            if (e.target && e.target.closest && e.target.closest(".xmas-seal-band")) return;
+            if (e.target && e.target.closest && e.target.closest(".xmas-bow-drag-grip")) return;
             const rect = rootEl.getBoundingClientRect();
             tiltCtx = { pointerId: e.pointerId, rect };
             rootEl.classList.add("is-tilting");
@@ -4166,9 +4208,9 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         });
     }
 
-    function bindSealBandDrag(bandEl, canInteract, nick) {
-        if (!bandEl) return;
-        bandEl.addEventListener("pointerdown", (e) => {
+    function bindBowTailDrag(gripEl, side, canInteract, nick) {
+        if (!gripEl) return;
+        gripEl.addEventListener("pointerdown", (e) => {
             if (isSummoning || justRevealed) return;
             e.stopPropagation();
             if (!canInteract) {
@@ -4182,7 +4224,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                 } else if (!hasDrawableCards("pool5")) {
                     showToast("🎄 聖誕限定卡片準備中（資料夾「花間夜櫻抽卡聖誕」尚未上傳）！");
                 } else if (!nick) {
-                    showToast("請先在上方點選你的公會暱稱再滑開光帶喔！");
+                    showToast("請先在上方點選你的公會暱稱再拉蝴蝶結喔！");
                 } else {
                     const slotInfo = getActiveSlotInfo();
                     const avail = getDrawAvailability(nick);
@@ -4199,34 +4241,38 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             getAudioCtx();
             const pivotEl = document.getElementById("xmasBox3dPivot");
             if (pivotEl) pivotEl.style.transform = "";
-            try { bandEl.setPointerCapture(e.pointerId); } catch (err) {}
-            bandEl.classList.add("is-active");
+            try { gripEl.setPointerCapture(e.pointerId); } catch (err) {}
+            gripEl.classList.add("is-active");
+            const otherGrip = document.getElementById(side === "right" ? "xmasBowGripLeft" : "xmasBowGripRight");
+            if (otherGrip) otherGrip.classList.add("is-hidden");
 
             dragCtx = {
                 pointerId: e.pointerId,
-                side: "right",
+                side,
                 startX: e.clientX,
+                startY: e.clientY,
                 progress: 0,
                 nick
             };
             dragState = dragCtx;
         });
 
-        bandEl.addEventListener("pointermove", (e) => {
+        gripEl.addEventListener("pointermove", (e) => {
             if (!dragCtx || dragCtx.pointerId !== e.pointerId) return;
             e.preventDefault();
             const dx = e.clientX - dragCtx.startX;
-            const side = dx < 0 ? "left" : "right";
-            const ratio = Math.max(0, Math.min(1, Math.abs(dx) / 145));
-            dragCtx.side = side;
+            const dy = e.clientY - dragCtx.startY;
+            const dirX = dragCtx.side === "right" ? 1 : -1;
+            const proj = Math.max(0, dx * dirX * 0.72 + dy * 0.72);
+            const ratio = Math.max(0, Math.min(1, proj / PULL_THRESHOLD));
             dragCtx.progress = ratio;
-            updateBowGeometry(ratio, side);
+            updateBowGeometry(ratio, dragCtx.side);
 
             if (ratio >= COMPLETE_RATIO) {
                 const targetNick = dragCtx.nick;
                 const finalSide = dragCtx.side;
-                try { bandEl.releasePointerCapture(e.pointerId); } catch (err) {}
-                bandEl.classList.remove("is-active");
+                try { gripEl.releasePointerCapture(e.pointerId); } catch (err) {}
+                gripEl.classList.remove("is-active");
                 dragCtx = null;
                 dragState = null;
                 updateBowGeometry(1, finalSide);
@@ -4239,7 +4285,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             const finalP = dragCtx.progress;
             const targetNick = dragCtx.nick;
             const finalSide = dragCtx.side;
-            bandEl.classList.remove("is-active");
+            gripEl.classList.remove("is-active");
             dragCtx = null;
             dragState = null;
 
@@ -4257,16 +4303,22 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                     if (k < 1) {
                         requestAnimationFrame(bounce);
                     } else {
-                        bandEl.style.opacity = "";
-                        bandEl.style.transform = "";
+                        const bowWrap = document.getElementById("xmasBowLayerWrap");
+                        const bowImg = document.getElementById("xmasBowLayerImg");
+                        if (bowWrap) { bowWrap.style.opacity = ""; bowWrap.style.transform = ""; }
+                        if (bowImg) { bowImg.style.transform = ""; bowImg.style.filter = ""; }
+                        const gL = document.getElementById("xmasBowGripLeft");
+                        const gR = document.getElementById("xmasBowGripRight");
+                        if (gL) { gL.classList.remove("is-hidden"); gL.style.left = "33.5%"; gL.style.top = "54.5%"; }
+                        if (gR) { gR.classList.remove("is-hidden"); gR.style.left = "66.5%"; gR.style.top = "54.5%"; }
                     }
                 };
                 requestAnimationFrame(bounce);
             }
         };
 
-        bandEl.addEventListener("pointerup", finishDrag);
-        bandEl.addEventListener("pointercancel", finishDrag);
+        gripEl.addEventListener("pointerup", finishDrag);
+        gripEl.addEventListener("pointercancel", finishDrag);
     }
 
     function mount() {
@@ -4308,7 +4360,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         if (!isDrawOpen) {
             const closedTitle = winState === "before" ? "❄️ 聖誕禮物箱準備中（12/21 00:00 開放）" : "🎄 聖誕限定抽取期間已結束（12/21–12/27）";
             const closedSub = winState === "before"
-                ? "僅限 12/21～12/27 開放滑開光帶抽卡，圖鑑不限時間永久可看"
+                ? "僅限 12/21～12/27 開放拉蝴蝶結抽卡，圖鑑不限時間永久可看"
                 : "抽取入口已關閉，但聖誕限定圖鑑永久開放給全公會檢視";
             footerHtml = `
                 <div class="xmas-closed-footer">
@@ -4327,16 +4379,17 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             footerHtml = `
                 <div class="xmas-closed-footer">
                     <div class="xmas-closed-title">❄️ 聖誕卡片上架準備中 ❄️</div>
-                    <div class="xmas-closed-sub">資料夾「${poolCfg.folder}」尚未偵測到卡片，上傳後即可滑開光帶開箱</div>
+                    <div class="xmas-closed-sub">資料夾「${poolCfg.folder}」尚未偵測到卡片，上傳後即可拉蝴蝶結開箱</div>
                 </div>`;
         } else {
             const guideText = (avail.canDraw && avail.mode === "extra")
-                ? `✦ 左右滑開香檳金封條光帶（使用額外次數，剩 ${avail.extraCount} 次）`
-                : (canInteract ? "✦ 左右拖曳滑開上方封條光帶 · 按住盒身可 3D 轉動" : "🔒 先選可抽卡暱稱，再滑開光帶（可先 3D 轉動欣賞）");
+                ? `🎀 拉住左／右緞帶尾端向外下拉（使用額外次數，剩 ${avail.extraCount} 次）`
+                : (canInteract ? "🎀 拉住左／右緞帶尾端向外下拉解開蝴蝶結 · 按住盒身可 3D 轉動" : "🔒 先選可抽卡暱稱，再拉開蝴蝶結（可先 3D 轉動欣賞）");
             footerHtml = `<div class="xmas-pull-guide-pill" id="xmasPullGuidePill">${guideText}</div>`;
         }
 
         const showGrips = isDrawOpen && !completed && !poolEmpty;
+        const bowSrc = poolCfg.bowImg || `聖誕蝴蝶結.png?v=${GACHA_CARD_VER}`;
 
         arena.innerHTML = `
             <div class="seal-glow" id="sealGlow"></div>
@@ -4370,11 +4423,15 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                         <div class="xmas-box-lid-wrap" id="xmasBoxLidWrap">
                             <img class="xmas-layer-img xmas-static-lid-full" id="xmasStaticLidFull" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="聖誕禮物箱盒蓋" onerror="fallbackGateCover(this)">
                         </div>
+                        <div class="xmas-bow-layer-wrap" id="xmasBowLayerWrap">
+                            <img class="xmas-bow-layer-img" id="xmasBowLayerImg" src="${bowSrc}" alt="聖誕禮物箱蝴蝶結">
+                        </div>
                         ${showGrips ? `
-                            <div class="xmas-seal-band" id="xmasSealBand" title="左右拖曳滑開香檳金封條光帶">
-                                <span>✦</span>
-                                <span>左右滑開光帶</span>
-                                <span>✦</span>
+                            <div class="xmas-bow-drag-grip" id="xmasBowGripLeft" style="left:33.5%;top:54.5%" title="拉住左下緞帶尾端向外拉開蝴蝶結">
+                                <span class="xmas-bow-drag-dot">↙</span>
+                            </div>
+                            <div class="xmas-bow-drag-grip" id="xmasBowGripRight" style="left:66.5%;top:54.5%" title="拉住右下緞帶尾端向外拉開蝴蝶結">
+                                <span class="xmas-bow-drag-dot">↘</span>
                             </div>
                         ` : ""}
                     </div>
@@ -4385,7 +4442,8 @@ const XMAS_GIFTBOX_ENGINE = (() => {
 
         bind3DBoxTilt(document.getElementById("xmasBoxRoot"), document.getElementById("xmasBox3dPivot"));
         if (showGrips) {
-            bindSealBandDrag(document.getElementById("xmasSealBand"), canInteract, nick);
+            bindBowTailDrag(document.getElementById("xmasBowGripLeft"), "left", canInteract, nick);
+            bindBowTailDrag(document.getElementById("xmasBowGripRight"), "right", canInteract, nick);
         }
     }
 
@@ -4393,9 +4451,11 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         const root = document.getElementById("xmasBoxRoot");
         const pivot = document.getElementById("xmasBox3dPivot");
         if (pivot) pivot.style.transform = "";
-        const band = document.getElementById("xmasSealBand");
+        const gL = document.getElementById("xmasBowGripLeft");
+        const gR = document.getElementById("xmasBowGripRight");
         const guide = document.getElementById("xmasPullGuidePill");
-        if (band) band.classList.add("is-hidden");
+        if (gL) gL.classList.add("is-hidden");
+        if (gR) gR.classList.add("is-hidden");
         if (guide) guide.style.opacity = "0";
 
         playStarfrostWaltzChime();
