@@ -564,7 +564,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v2") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v3") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -678,10 +678,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261221_v2">
+<link rel="stylesheet" href="site-menu.css?v=20261221_v3">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261221_v2";
+const SITE_VERSION = "20261221_v3";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -709,8 +709,8 @@ const SITE_VERSION = "20261221_v2";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261221_v2"></script>
-<script src="leaderboard-config.js?v=20261221_v2"></script>
+<script src="site-menu.js?v=20261221_v3"></script>
+<script src="leaderboard-config.js?v=20261221_v3"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -870,10 +870,10 @@ const SITE_VERSION = "20261221_v2";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261221_v2"></script>
+<script src="menu-sync.js?v=20261221_v3"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261221_v2";
+const GACHA_CARD_VER = "20261221_v3";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -4087,115 +4087,42 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         const p1 = Math.min(1, p / KNOT_POP_RATIO);
         const p2 = p > KNOT_POP_RATIO ? Math.min(1, (p - KNOT_POP_RATIO) / (0.92 - KNOT_POP_RATIO)) : 0;
 
-        // 對角真實解結物理（直接驅動原生透明聖誕箱子.png 的實繪左右蝴蝶結圈）：
-        // 拉右下尾端(side="right") -> 先縮左上圈(leftLoop: 1 -> 0.08)，右上圈維持 1.0 直到 p > 0.72 結心鬆開才攤平
-        // 拉左下尾端(side="left")  -> 自動鏡像先縮右上圈
-        const shrinkingScale = Math.max(0.08, 1 - p1 * 0.92);
-        const steadyScale = p2 > 0 ? Math.max(0.18, 1 - p2 * 0.82) : 1;
-        const leftLoopScale = side === "right" ? shrinkingScale : steadyScale;
-        const rightLoopScale = side === "right" ? steadyScale : shrinkingScale;
-        const leftWobble = side === "left" ? Math.sin(p1 * Math.PI * 5) * 3.0 * p1 : 0;
-        const rightWobble = side === "right" ? Math.sin(p1 * Math.PI * 5) * 3.0 * p1 : 0;
-
         const staticFull = document.getElementById("xmasStaticLidFull");
         const loopLeftImg = document.getElementById("xmasLoopLeftImg");
         const loopRightImg = document.getElementById("xmasLoopRightImg");
         const knotImg = document.getElementById("xmasKnotImg");
         const bowSvgWrap = document.getElementById("xmasBowSvgWrap");
-        const tailOuter = document.getElementById("xmasPullTailOuter");
-        const tailInner = document.getElementById("xmasPullTailInner");
-        const gripL = document.getElementById("xmasTailGripLeft");
-        const gripR = document.getElementById("xmasTailGripRight");
         const lidWrap = document.getElementById("xmasBoxLidWrap");
         const guidePill = document.getElementById("xmasPullGuidePill");
         const fill = document.getElementById("pullMeterFill");
 
-        // p = 0 靜止時顯示 100% 完整零接縫盒蓋；開始拖拉即無縫交棒給實繪分層蝴蝶結圈與延伸緞帶
-        if (staticFull) {
-            staticFull.style.opacity = p <= 0.008 ? "1" : "0";
-        }
+        // 停用假延伸緞帶線條，避免接縫穿幫；箱身與盒蓋固定不動
+        if (bowSvgWrap) bowSvgWrap.style.opacity = "0";
+        if (staticFull) staticFull.style.opacity = p <= 0.01 ? "1" : "0";
+
+        const shrinkTarget = 1 - p1 * 0.22; // 僅微幅收緊，避免 clip-path 邊緣爆開
+        const leftScale  = side === "right" ? shrinkTarget : (1 - p2 * 0.14);
+        const rightScale = side === "right" ? (1 - p2 * 0.14) : shrinkTarget;
 
         if (loopLeftImg) {
-            const sy = 0.28 + leftLoopScale * 0.72;
-            const rot = leftWobble - (1 - leftLoopScale) * 14 + (side === "left" ? p2 * 24 : 0);
-            const op = side === "right"
-                ? Math.max(0, 1 - Math.max(0, p1 - 0.72) / 0.28)
-                : Math.max(0, 1 - p2 * 0.92);
-            loopLeftImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${leftLoopScale.toFixed(3)}, ${sy.toFixed(3)})`;
-            loopLeftImg.style.opacity = String(op);
+            const rot = side === "right" ? p1 * 4 : -p1 * 3 - p2 * 8;
+            loopLeftImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${leftScale.toFixed(3)})`;
+            loopLeftImg.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
+            loopLeftImg.style.filter = `brightness(${(1 + p * 0.35).toFixed(2)})`;
         }
         if (loopRightImg) {
-            const sy = 0.28 + rightLoopScale * 0.72;
-            const rot = rightWobble + (1 - rightLoopScale) * 14 - (side === "right" ? p2 * 24 : 0);
-            const op = side === "left"
-                ? Math.max(0, 1 - Math.max(0, p1 - 0.72) / 0.28)
-                : Math.max(0, 1 - p2 * 0.92);
-            loopRightImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${rightLoopScale.toFixed(3)}, ${sy.toFixed(3)})`;
-            loopRightImg.style.opacity = String(op);
+            const rot = side === "right" ? -p1 * 4 + p2 * 8 : p1 * 3;
+            loopRightImg.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${rightScale.toFixed(3)})`;
+            loopRightImg.style.opacity = String(Math.max(0, 1 - p2 * 0.85));
+            loopRightImg.style.filter = `brightness(${(1 + p * 0.35).toFixed(2)})`;
         }
         if (knotImg) {
-            const kScale = 1 - p1 * 0.08 - p2 * 0.42;
-            const kRot = (side === "right" ? 1 : -1) * (p1 * 7 + p2 * 22);
-            knotImg.style.transform = `rotate(${kRot.toFixed(1)}deg) scale(${Math.max(0.25, kScale).toFixed(3)})`;
-            knotImg.style.opacity = String(Math.max(0, 1 - p2 * 0.95));
+            knotImg.style.transform = `scale(${(1 + p1 * 0.08 - p2 * 0.2).toFixed(3)})`;
+            knotImg.style.filter = `drop-shadow(0 0 ${(6 + p * 18).toFixed(0)}px rgba(253,230,138,0.9))`;
         }
-
-        // 動態延伸酒紅金邊緞帶尾端（從原畫緞帶尾端跟隨手指順滑延伸出去）
-        const ext = p1 * 62 + p2 * 38;
-        const spread = p1 * 56 + p2 * 30;
-        if (bowSvgWrap) {
-            bowSvgWrap.style.opacity = p <= 0.01 ? "0" : String(Math.min(1, p / 0.08) * Math.max(0.15, 1 - p2 * 0.8));
-        }
-        if (tailOuter && tailInner) {
-            let dPath = "";
-            if (side === "right") {
-                const sx = 196, sy = 166;
-                const ex = 204 + spread;
-                const ey = 186 + ext;
-                const cx1 = 198 + spread * 0.32;
-                const cy1 = 176 + ext * 0.28;
-                const cx2 = 202 + spread * 0.72;
-                const cy2 = 182 + ext * 0.72;
-                dPath = `M${sx} ${sy} C${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-            } else {
-                const sx = 104, sy = 166;
-                const ex = 96 - spread;
-                const ey = 186 + ext;
-                const cx1 = 102 - spread * 0.32;
-                const cy1 = 176 + ext * 0.28;
-                const cx2 = 98 - spread * 0.72;
-                const cy2 = 182 + ext * 0.72;
-                dPath = `M${sx} ${sy} C${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-            }
-            tailOuter.setAttribute("d", dPath);
-            tailInner.setAttribute("d", dPath);
-        }
-
-        if (gripR && side === "right") {
-            gripR.style.left = `${(62.5 + (spread / 300) * 100).toFixed(1)}%`;
-            gripR.style.top = `${(42.5 + (ext / 300) * 100).toFixed(1)}%`;
-        } else if (gripR) {
-            gripR.style.left = "62.5%";
-            gripR.style.top = "42.5%";
-        }
-        if (gripL && side === "left") {
-            gripL.style.left = `${(37.5 - (spread / 300) * 100).toFixed(1)}%`;
-            gripL.style.top = `${(42.5 + (ext / 300) * 100).toFixed(1)}%`;
-        } else if (gripL) {
-            gripL.style.left = "37.5%";
-            gripL.style.top = "42.5%";
-        }
-
-        if (lidWrap) {
-            lidWrap.style.transform = "";
-        }
-
-        if (guidePill) {
-            guidePill.style.opacity = String(Math.max(0, 1 - p * 3.2));
-        }
-        if (fill) {
-            fill.style.width = `${Math.round(p * 100)}%`;
-        }
+        if (lidWrap) lidWrap.style.transform = "";
+        if (guidePill) guidePill.style.opacity = String(Math.max(0, 1 - p * 3));
+        if (fill) fill.style.width = `${Math.round(p * 100)}%`;
 
         if (p >= KNOT_POP_RATIO && !knotPoppedOnce) {
             knotPoppedOnce = true;
@@ -4203,9 +4130,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             const c = getBoxCenterOnViewport();
             spawnRibbonSparkles(c.x, c.y - 68, 20);
         }
-        if (p < 0.25) {
-            knotPoppedOnce = false;
-        }
+        if (p < 0.25) knotPoppedOnce = false;
     }
 
     function bind3DBoxTilt(rootEl, pivotEl) {
@@ -4463,7 +4388,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                             <img class="xmas-layer-img xmas-knot-img" id="xmasKnotImg" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="">
                             <img class="xmas-layer-img xmas-static-lid-full" id="xmasStaticLidFull" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="">
                         </div>
-                        <div class="xmas-bow-svg-wrap" id="xmasBowSvgWrap" style="opacity:0">
+                        <div class="xmas-bow-svg-wrap" id="xmasBowSvgWrap" style="opacity:0;display:none">
                             <svg class="xmas-bow-svg" viewBox="0 0 300 300" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="xmasRibbonRed" x1="0%" y1="0%" x2="100%" y2="100%">
