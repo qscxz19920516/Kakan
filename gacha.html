@@ -564,7 +564,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v15") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261221_v16") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -710,10 +710,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261221_v15">
+<link rel="stylesheet" href="site-menu.css?v=20261221_v16">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261221_v15";
+const SITE_VERSION = "20261221_v16";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -741,8 +741,8 @@ const SITE_VERSION = "20261221_v15";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261221_v15"></script>
-<script src="leaderboard-config.js?v=20261221_v15"></script>
+<script src="site-menu.js?v=20261221_v16"></script>
+<script src="leaderboard-config.js?v=20261221_v16"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -902,10 +902,10 @@ const SITE_VERSION = "20261221_v15";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261221_v15"></script>
+<script src="menu-sync.js?v=20261221_v16"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261221_v15";
+const GACHA_CARD_VER = "20261221_v16";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1097,7 +1097,7 @@ function normalizePoolId(rawPool) {
 }
 
 let userManuallySelectedPool = sessionStorage.getItem(MANUAL_POOL_SESSION_KEY) === "1";
-let activePoolId = normalizePoolId(sessionStorage.getItem(ACTIVE_POOL_SESSION_KEY) || "pool1");
+let activePoolId = normalizePoolId(sessionStorage.getItem(ACTIVE_POOL_SESSION_KEY) || "pool5");
 let dexModalPoolId = activePoolId;
 
 function getPoolConfig(poolId = activePoolId) {
@@ -1462,6 +1462,8 @@ const DRAG_MAX_PX = 165;
 let isSummoning = false;
 let justRevealed = false;
 let isInitialLoading = true;
+let cloudSyncStatus = "syncing"; // "syncing" | "ready" | "failed"
+let hasCloudStateEverSynced = false;
 let dragState = null;
 let toastTimer = null;
 let lastToastAt = 0;
@@ -1739,6 +1741,8 @@ function getMemberDailyProgress(nick) {
 
 function getDrawAvailability(nick) {
     const cleanNick = String(nick || "").trim();
+    if (cloudSyncStatus === "syncing") return { canDraw: false, mode: "none", reason: "SYNCING", extraCount: 0 };
+    if (cloudSyncStatus === "failed") return { canDraw: false, mode: "none", reason: "SYNC_FAILED", extraCount: 0 };
     if (isFullDexCompleted()) return { canDraw: false, mode: "none", reason: "DEX_FULL", extraCount: 0 };
     if (!hasDrawableCards()) return { canDraw: false, mode: "none", reason: "POOL_EMPTY", extraCount: 0 };
     if (!cleanNick) return { canDraw: false, mode: "none", reason: "NO_NICK", extraCount: 0 };
@@ -2441,7 +2445,7 @@ function isPoolEffectivelyExhausted(poolId) {
 }
 
 function pickBestDefaultPoolId() {
-    if (isPoolAllowedNow("pool5") && isXmasDrawOpenNow() && hasDrawableCards("pool5") && !isFullDexCompleted("pool5")) {
+    if (isPoolAllowedNow("pool5") && isXmasDrawOpenNow() && !isFullDexCompleted("pool5")) {
         return "pool5";
     }
     const poolOrder = ["pool4", "pool3", "pool2", "pool1"];
@@ -2598,13 +2602,26 @@ async function loadAllMembersStateOnInit() {
         return;
     }
     isInitialLoading = true;
+    if (!hasCloudStateEverSynced) {
+        cloudSyncStatus = "syncing";
+    }
     try {
         const data = await fetchCloudGachaState();
         if (inflightPullKeys.size > 0 || readPendingSummonsQueue().length > 0) {
             return;
         }
-        applyServerState(data);
+        if (data && data.ok) {
+            applyServerState(data);
+            hasCloudStateEverSynced = true;
+            cloudSyncStatus = "ready";
+            autoSelectDefaultPool(true);
+        } else if (!hasCloudStateEverSynced) {
+            cloudSyncStatus = "failed";
+        }
     } catch (e) {
+        if (!hasCloudStateEverSynced) {
+            cloudSyncStatus = "failed";
+        }
     } finally {
         isInitialLoading = false;
         applyPoolTheme(activePoolId);
@@ -3516,7 +3533,11 @@ const V9_PACK_ENGINE = (() => {
                 const slotInfo = getActiveSlotInfo();
                 const avail = getDrawAvailability(nick);
                 if (!avail.canDraw) {
-                    if (avail.reason === "SLOT_USED") {
+                    if (avail.reason === "SYNCING") {
+                        showToast("⏳ 正在同步公會雲端圖鑑與狀態，請稍候幾秒再抽卡喔！");
+                    } else if (avail.reason === "SYNC_FAILED") {
+                        showToast("⚠️ 雲端同步逾時，請先點右上角「🔄 同步」重新連線後再抽卡！");
+                    } else if (avail.reason === "SLOT_USED") {
                         showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
                     } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
                         showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
@@ -4337,7 +4358,11 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                 } else {
                     const slotInfo = getActiveSlotInfo();
                     const avail = getDrawAvailability(nick);
-                    if (avail.reason === "SLOT_USED") {
+                    if (avail.reason === "SYNCING") {
+                        showToast("⏳ 正在同步公會雲端圖鑑與狀態，請稍候幾秒再拆禮物箱喔！");
+                    } else if (avail.reason === "SYNC_FAILED") {
+                        showToast("⚠️ 雲端同步逾時，請先點右上角「🔄 同步」重新連線後再抽卡！");
+                    } else if (avail.reason === "SLOT_USED") {
                         showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
                     } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
                         showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
@@ -4491,9 +4516,13 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                     <div class="xmas-closed-sub">資料夾「${poolCfg.folder}」尚未偵測到卡片，上傳後即可拉蝴蝶結開箱</div>
                 </div>`;
         } else {
-            const guideText = (avail.canDraw && avail.mode === "extra")
-                ? `🎀 拉住左／右緞帶尾端向外下拉（使用額外次數，剩 ${avail.extraCount} 次）`
-                : (canInteract ? "🎀 拉住左／右緞帶尾端向外下拉解開蝴蝶結 · 按住盒身可 3D 轉動" : "🔒 先選可抽卡暱稱，再拉開蝴蝶結（可先 3D 轉動欣賞）");
+            const guideText = cloudSyncStatus === "syncing"
+                ? "⏳ 雲端同步中，完成後自動解鎖（可先 3D 轉動欣賞禮物箱）"
+                : (cloudSyncStatus === "failed"
+                    ? "⚠️ 雲端同步逾時，請點右上角「🔄 同步」重新連線"
+                    : ((avail.canDraw && avail.mode === "extra")
+                        ? `🎀 拉住左／右緞帶尾端向外下拉（使用額外次數，剩 ${avail.extraCount} 次）`
+                        : (canInteract ? "🎀 拉住左／右緞帶尾端向外下拉解開蝴蝶結 · 按住盒身可 3D 轉動" : "🔒 先選可抽卡暱稱，再拉開蝴蝶結（可先 3D 轉動欣賞）")));
             footerHtml = `<div class="xmas-pull-guide-pill" id="xmasPullGuidePill">${guideText}</div>`;
         }
 
@@ -4730,7 +4759,11 @@ function bindGateDragEvents() {
         const slotInfo = getActiveSlotInfo();
         const avail = getDrawAvailability(nick);
         if (!avail.canDraw) {
-            if (avail.reason === "SLOT_USED") {
+            if (avail.reason === "SYNCING") {
+                showToast("⏳ 正在同步公會雲端圖鑑與狀態，請稍候幾秒再抽卡喔！");
+            } else if (avail.reason === "SYNC_FAILED") {
+                showToast("⚠️ 雲端同步逾時，請先點右上角「🔄 同步」重新連線後再抽卡！");
+            } else if (avail.reason === "SLOT_USED") {
                 showToast(`${nick} 本時段（${slotInfo.slotLabel}）已抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
             } else if (avail.reason === "DEVICE_LOCKED" && avail.devRec) {
                 showToast(`此裝置本時段已由【${avail.devRec.member}】抽過卡囉！${slotInfo.nextResetLabel} 重置再來吧～`);
@@ -5307,7 +5340,21 @@ function refreshUI() {
     const activeCfg = getPoolConfig(activePoolId);
     const avail = getDrawAvailability(nick);
     const isXmasClosed = (activeCfg.id === "pool5" && !isXmasDrawOpenNow());
-    if (isXmasClosed) {
+    if (cloudSyncStatus === "syncing") {
+        pill.className = 'quota-pill';
+        pill.textContent = '⏳ 雲端同步中...';
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = '⏳ 正在同步公會雲端圖鑑與抽卡狀態，請稍候...';
+            if (hintEl) hintEl.textContent = '🔒 同步完成後會自動解鎖抽卡（避免誤抽已集滿卡池）';
+        }
+    } else if (cloudSyncStatus === "failed") {
+        pill.className = 'quota-pill used';
+        pill.textContent = '⚠️ 雲端同步逾時';
+        if (!isSummoning && !justRevealed) {
+            titleEl.textContent = '⚠️ 雲端連線逾時，為避免資料異常已暫時鎖定抽卡';
+            if (hintEl) hintEl.textContent = '🔄 請點擊右上方「同步」按鈕重新連線，同步成功後即可抽卡';
+        }
+    } else if (isXmasClosed) {
         const winState = getXmasWindowState();
         pill.className = 'quota-pill completed';
         pill.textContent = winState === "before" ? '❄️ 12/21 00:00 開放' : '🎄 活動已結束（圖鑑永久開放）';
