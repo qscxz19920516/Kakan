@@ -710,17 +710,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<<<<<<< Updated upstream
 <link rel="stylesheet" href="site-menu.css?v=20261221_v16">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
 const SITE_VERSION = "20261221_v16";
-=======
-<link rel="stylesheet" href="site-menu.css?v=20261218_v6">
-<style>.topbar{margin-bottom:14px}</style>
-<script>
-const SITE_VERSION = "20261218_v6";
->>>>>>> Stashed changes
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -748,13 +741,8 @@ const SITE_VERSION = "20261218_v6";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<<<<<<< Updated upstream
 <script src="site-menu.js?v=20261221_v16"></script>
 <script src="leaderboard-config.js?v=20261221_v16"></script>
-=======
-<script src="site-menu.js?v=20261218_v6"></script>
-<script src="leaderboard-config.js?v=20261218_v6"></script>
->>>>>>> Stashed changes
 
 <div class="wrap">
     <div class="top-panel">
@@ -914,17 +902,10 @@ const SITE_VERSION = "20261218_v6";
     </div>
 </div>
 
-<<<<<<< Updated upstream
 <script src="menu-sync.js?v=20261221_v16"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
 const GACHA_CARD_VER = "20261221_v16";
-=======
-<script src="menu-sync.js?v=20261218_v6"></script>
-<script>
-const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261218_v6";
->>>>>>> Stashed changes
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -2629,7 +2610,6 @@ async function loadAllMembersStateOnInit() {
         if (inflightPullKeys.size > 0 || readPendingSummonsQueue().length > 0) {
             return;
         }
-<<<<<<< Updated upstream
         if (data && data.ok) {
             applyServerState(data);
             hasCloudStateEverSynced = true;
@@ -2638,9 +2618,6 @@ async function loadAllMembersStateOnInit() {
         } else if (!hasCloudStateEverSynced) {
             cloudSyncStatus = "failed";
         }
-=======
-        applyServerState(data);
->>>>>>> Stashed changes
     } catch (e) {
         if (!hasCloudStateEverSynced) {
             cloudSyncStatus = "failed";
