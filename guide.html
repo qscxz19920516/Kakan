@@ -1,677 +1,601 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>花間小憩・KaKan｜9轉技能搭配</title>
-  <link rel="icon" href="./favicon.ico?v=20261225_v01" />
-  <link rel="stylesheet" href="./site-menu.css?v=20261225_v01" />
-  <style>
-    :root {
-      --k9-bg: #fffaf7;
-      --k9-card: #ffffff;
-      --k9-border: #ead8cf;
-      --k9-text: #2f2421;
-      --k9-muted: #76625b;
-      --k9-accent: #c96f53;
-      --k9-accent-soft: #fdf0ea;
-      --k9-tag-pve: #1f6f5c;
-      --k9-tag-pvp: #8b3a52;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>花間小憩 - 《杖劍傳說》遊戲攻略查詢表</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei","Rounded Mplus 1c",sans-serif}
+body{background:linear-gradient(180deg,#fff6f5 0%,#fff9f8 50%,#fdf2f4 100%);color:#5a4649;line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;padding-bottom:65px}
+body.modal-open{overflow:hidden;touch-action:none}
+.fx-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-30px;background:linear-gradient(135deg,#ffe4ea 0%,#ffb3c6 50%,#ff8fa3 100%);border-radius:18px 0 18px 0;box-shadow:0 2px 6px rgba(255,158,181,.3);opacity:.85;animation:fall ease-in-out infinite}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(135,206,250,.32));border:1.5px solid rgba(173,216,230,.65);box-shadow:0 2px 8px rgba(135,206,250,.2);animation:rise ease-in-out infinite}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:0}10%{opacity:.9}35%{transform:translateY(35vh) rotate(120deg) translateX(35px)}65%{transform:translateY(70vh) rotate(240deg) translateX(-25px)}90%{opacity:.85}100%{transform:translateY(108vh) rotate(380deg) translateX(30px);opacity:0}}
+@keyframes rise{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:.6}80%{opacity:.5}100%{transform:translateY(-110vh) scale(1.15);opacity:0}}
 
-    * { box-sizing: border-box; }
+.wrap{position:relative;z-index:1;max-width:1040px;margin:20px auto;padding:0 16px}
 
-    body {
-      margin: 0;
-      background: #f8f2ee;
-      color: var(--k9-text);
-      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", sans-serif;
-    }
+.guide-hero{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:26px;padding:22px 20px;box-shadow:0 8px 25px rgba(226,158,168,.15);border:2px solid #f9dfe3;margin-bottom:18px;text-align:center}
+.guide-badge{display:inline-flex;align-items:center;gap:6px;background:#fff0f3;border:1.5px solid #f2bec7;color:#c76272;font-size:.78rem;font-weight:900;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.guide-hero h1{font-size:1.65rem;font-weight:900;color:#c76272;margin-bottom:0}
 
-    body.k9-modal-open {
-      overflow: hidden;
-      touch-action: none;
-    }
+.cat-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.cat-tab{padding:10px 20px;border-radius:20px;border:2px solid #f0a8b4;background:#fff;color:#7a5c61;font-size:.94rem;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(226,158,168,.1)}
+.cat-tab:hover{transform:translateY(-2px);border-color:#c76272;color:#c76272}
+.cat-tab.active{background:linear-gradient(135deg,#ff8fa3,#e26d82);border-color:#e26d82;color:#fff;box-shadow:0 4px 12px rgba(226,109,130,.3)}
 
-    #kakan-9th-section {
-      max-width: 1200px;
-      margin: 24px auto;
-      padding: 20px;
-      background: var(--k9-bg);
-      border: 1px solid var(--k9-border);
-      border-radius: 16px;
-    }
+.section-card{background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-radius:24px;padding:18px;box-shadow:0 6px 20px rgba(226,158,168,.13);border:2px solid #f9dfe3;margin-bottom:18px;text-align:center}
+.section-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px dashed #f2bec7}
+.section-title{font-size:1.08rem;font-weight:900;color:#c76272;display:flex;align-items:center;gap:6px}
+.section-note{font-size:.78rem;font-weight:700;color:#947479;background:#fff8f9;padding:3px 10px;border-radius:12px;border:1px solid #f2bec7}
 
-    .k9-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+.guide-img-wrap{max-width:920px;margin:0 auto;border-radius:18px;overflow:hidden;border:2px dashed #f2bec7;background:#fff9fa;padding:8px}
+.guide-img{width:100%;height:auto;display:block;object-fit:contain;border-radius:12px;cursor:zoom-in;transition:transform .2s}
+.guide-img:hover{transform:scale(1.005)}
+.guide-img-hint{font-size:.82rem;color:#947479;margin-top:10px;font-weight:700}
 
-    .k9-title {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 700;
-    }
+/* 放大燈箱（支援九轉技能搭配左右箭頭與觸控滑動） */
+.zoom-modal{display:none;position:fixed;inset:0;background:rgba(40,28,30,.86);z-index:200;align-items:center;justify-content:center;padding:14px}
+.zoom-modal.open{display:flex}
+.zoom-card{position:relative;background:#fff;padding:12px;border-radius:22px;border:3px solid #f9dfe3;max-width:96vw;max-height:92vh;box-shadow:0 15px 35px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center}
+.zoom-stage{position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y;max-width:92vw}
+.zoom-card img{max-width:92vw;max-height:78vh;object-fit:contain;border-radius:14px;display:block;user-select:none;-webkit-user-drag:none}
+.zoom-title{margin-top:8px;font-size:.98rem;font-weight:900;color:#c76272;text-align:center;word-break:break-word}
+.zoom-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:2px solid #f9dfe3;border-radius:50%;background:rgba(40,28,30,.72);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;transition:background .15s ease,transform .15s ease;z-index:5}
+.zoom-nav.show{display:flex}
+.zoom-nav:hover{background:#e26d82;transform:translateY(-50%) scale(1.06)}
+.zoom-nav.prev{left:8px}
+.zoom-nav.next{right:8px}
+.zoom-close-btn{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:2px solid #f9dfe3;background:#e26d82;color:#fff;font-size:1.1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:10}
+.zoom-close-btn:hover{background:#c76272}
 
-    .k9-meta {
-      font-size: 0.92rem;
-      color: var(--k9-muted);
-    }
+.job-filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.job-pill{padding:8px 16px;border-radius:18px;border:2px solid #e6c5ca;background:#fff;color:#5a4649;font-size:.88rem;font-weight:900;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 5px rgba(0,0,0,.04)}
+.job-pill:hover{transform:translateY(-1px)}
+.job-pill.job-騎士{border-color:#f39c12;color:#d68910}
+.job-pill.job-騎士.active{background:#f39c12;color:#fff}
+.job-pill.job-術士{border-color:#38bdf8;color:#0284c7}
+.job-pill.job-術士.active{background:#38bdf8;color:#fff}
+.job-pill.job-鬥士{border-color:#b91c1c;color:#991b1b}
+.job-pill.job-鬥士.active{background:#b91c1c;color:#fff}
+.job-pill.job-賢者{border-color:#10b981;color:#047857}
+.job-pill.job-賢者.active{background:#10b981;color:#fff}
 
-    .k9-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+.type-filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:14px}
+.type-pill{padding:6px 15px;border-radius:14px;border:1.5px solid #f0a8b4;background:#fff8f9;color:#c76272;font-size:.84rem;font-weight:900;cursor:pointer;transition:.15s}
+.type-pill:hover{border-color:#c76272}
+.type-pill.active{background:#c76272;border-color:#c76272;color:#fff}
 
-    .k9-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 4px;
-      background: var(--k9-card);
-      border: 1px solid var(--k9-border);
-      border-radius: 12px;
-    }
+.k9-search-wrap{max-width:420px;margin:0 auto 16px}
+.k9-search{width:100%;padding:9px 14px;border-radius:16px;border:2px solid #f0a8b4;background:#fff;color:#5a4649;font-size:.9rem;font-weight:700;outline:none;transition:border-color .15s}
+.k9-search:focus{border-color:#c76272}
 
-    .k9-btn {
-      border: 0;
-      background: transparent;
-      color: var(--k9-text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.skill-card{background:#fff9fa;border:2px solid #f7d7dc;border-radius:18px;overflow:hidden;text-align:left;transition:.2s;cursor:pointer;display:flex;flex-direction:column}
+.skill-card:hover{transform:translateY(-2px);border-color:#f0a8b4;background:#fff;box-shadow:0 6px 16px rgba(226,158,168,.18)}
+.skill-thumb{position:relative;aspect-ratio:16/10;background:#f7ecee;overflow:hidden}
+.skill-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.skill-card-body{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.skill-card-hd{font-size:.9rem;font-weight:900;color:#5a4649;line-height:1.3;word-break:break-word}
+.mode-badge{flex:0 0 auto;font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:999px;color:#fff}
+.mode-badge.PVE{background:#1f6f5c}
+.mode-badge.PVP{background:#8b3a52}
+.k9-empty{grid-column:1/-1;padding:26px;text-align:center;color:#947479;font-weight:700;background:#fff9fa;border:2px dashed #f2bec7;border-radius:16px}
 
-    .k9-btn:hover {
-      background: var(--k9-accent-soft);
-    }
-
-    .k9-btn[aria-pressed="true"] {
-      background: var(--k9-accent);
-      color: #fff;
-    }
-
-    .k9-search {
-      flex: 1 1 220px;
-      min-width: 180px;
-      padding: 9px 12px;
-      border: 1px solid var(--k9-border);
-      border-radius: 10px;
-      background: var(--k9-card);
-      color: var(--k9-text);
-      font-size: 0.92rem;
-    }
-
-    .k9-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
-    }
-
-    .k9-card {
-      background: var(--k9-card);
-      border: 1px solid var(--k9-border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .k9-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(47, 36, 33, 0.08);
-    }
-
-    .k9-thumb-wrap {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #f3eae5;
-      overflow: hidden;
-    }
-
-    .k9-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .k9-body {
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .k9-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
-    .k9-badge {
-      flex: 0 0 auto;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      color: #fff;
-    }
-
-    .k9-badge.PVE { background: var(--k9-tag-pve); }
-    .k9-badge.PVP { background: var(--k9-tag-pvp); }
-
-    .k9-empty {
-      grid-column: 1 / -1;
-      padding: 28px;
-      text-align: center;
-      color: var(--k9-muted);
-      background: var(--k9-card);
-      border: 1px dashed var(--k9-border);
-      border-radius: 12px;
-    }
-
-    /* 燈箱 */
-    .k9-modal {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(20, 15, 14, 0.82);
-      z-index: 9999;
-      padding: 16px;
-    }
-
-    .k9-modal.is-open { display: flex; }
-
-    .k9-modal-box {
-      position: relative;
-      width: min(1120px, 96vw);
-      max-height: 92vh;
-      background: #1c1615;
-      border-radius: 14px;
-      padding: 14px;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .k9-modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .k9-modal-close {
-      flex: 0 0 auto;
-      min-width: 38px;
-      height: 38px;
-      border: 0;
-      background: #3a2f2d;
-      color: #fff;
-      padding: 0 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.1rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
-    }
-
-    .k9-modal-close:hover {
-      background: var(--k9-accent);
-    }
-
-    .k9-modal-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 280px;
-      touch-action: pan-y;
-    }
-
-    .k9-modal img {
-      max-width: 100%;
-      max-height: 78vh;
-      object-fit: contain;
-      border-radius: 8px;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .k9-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 46px;
-      height: 46px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(28, 22, 21, 0.75);
-      color: #fff;
-      font-size: 1.9rem;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .k9-nav:hover {
-      background: var(--k9-accent);
-      transform: translateY(-50%) scale(1.05);
-    }
-
-    .k9-nav.prev { left: 10px; }
-    .k9-nav.next { right: 10px; }
-
-    @media (max-width: 640px) {
-      #kakan-9th-section {
-        margin: 12px;
-        padding: 14px;
-      }
-      .k9-modal-close {
-        min-width: 42px;
-        height: 42px;
-        font-size: 1.2rem;
-      }
-      .k9-nav {
-        width: 38px;
-        height: 38px;
-        font-size: 1.5rem;
-      }
-    }
-  </style>
-  <script>
-    const SITE_VERSION = "20261225_v01";
-  </script>
+@media(max-width:600px){
+    .guide-hero{padding:18px 14px}
+    .guide-hero h1{font-size:1.38rem}
+    .section-card{padding:14px 12px}
+    .zoom-nav{width:38px;height:38px;font-size:1.5rem}
+    .zoom-close-btn{width:40px;height:40px;top:-12px;right:-10px}
+}
+</style>
+<link rel="stylesheet" href="site-menu.css?v=20261225_v01">
+<script>
+const SITE_VERSION = "20261225_v01";
+</script>
 </head>
 <body>
-  <div id="siteMenu"></div>
+<div class="fx-bg" id="fxBg"></div>
+<div id="siteMenu"></div>
+<script src="site-menu.js?v=20261225_v01"></script>
 
-  <section id="kakan-9th-section" aria-label="9轉技能搭配">
-    <div class="k9-header">
-      <h1 class="k9-title">9轉技能搭配（PVE / PVP）</h1>
-      <div id="k9-count" class="k9-meta">載入中...</div>
+<div class="wrap">
+    <div class="guide-hero">
+        <div class="guide-badge">🌸 花間小憩公會資料庫・《杖劍傳說》攻略查詢表</div>
+        <h1>📖 公會遊戲攻略與資訊查詢區</h1>
     </div>
 
-    <div class="k9-controls">
-      <div id="k9-job-tabs" class="k9-group" role="tablist" aria-label="職業切換">
-        <button type="button" class="k9-btn" data-job="鬥士" aria-pressed="true">鬥士</button>
-        <button type="button" class="k9-btn" data-job="騎士" aria-pressed="false">騎士</button>
-        <button type="button" class="k9-btn" data-job="術士" aria-pressed="false">術士</button>
-        <button type="button" class="k9-btn" data-job="賢者" aria-pressed="false">賢者</button>
-      </div>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div id="guideContainer"></div>
+</div>
 
-      <div id="k9-mode-tabs" class="k9-group" role="tablist" aria-label="模式切換">
-        <button type="button" class="k9-btn" data-mode="ALL" aria-pressed="true">全部</button>
-        <button type="button" class="k9-btn" data-mode="PVE" aria-pressed="false">PVE</button>
-        <button type="button" class="k9-btn" data-mode="PVP" aria-pressed="false">PVP</button>
-      </div>
-
-      <input id="k9-search" class="k9-search" type="search" placeholder="搜尋流派關鍵字（例：火鬥、光術、反擊、1v1）" />
-    </div>
-
-    <div id="k9-grid" class="k9-grid"></div>
-
-    <div id="k9-modal" class="k9-modal" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="k9-modal-box">
-        <div class="k9-modal-top">
-          <span id="k9-modal-title"></span>
-          <button type="button" id="k9-modal-close" class="k9-modal-close" aria-label="關閉燈箱">✕</button>
+<div class="zoom-modal" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="zoom-card">
+        <button type="button" class="zoom-close-btn" onclick="closeZoom()" aria-label="關閉預覽">✕</button>
+        <div class="zoom-stage" id="zoomStage">
+            <button type="button" class="zoom-nav prev" id="zoomPrev" onclick="stepZoom(-1)" aria-label="上一張">‹</button>
+            <img id="zoomModalImg" src="" alt="放大預覽">
+            <button type="button" class="zoom-nav next" id="zoomNext" onclick="stepZoom(1)" aria-label="下一張">›</button>
         </div>
-        <div id="k9-modal-stage" class="k9-modal-stage">
-          <button type="button" id="k9-prev" class="k9-nav prev" aria-label="上一張">‹</button>
-          <img id="k9-modal-img" alt="" />
-          <button type="button" id="k9-next" class="k9-nav next" aria-label="下一張">›</button>
-        </div>
-      </div>
+        <div class="zoom-title" id="zoomModalTitle"></div>
     </div>
-  </section>
+</div>
 
-  <script src="./site-menu.js?v=20261225_v01"></script>
-  <script src="./menu-sync.js?v=20261225_v01"></script>
-  <script>
-  (() => {
-    const BASE_PATH = "./遊戲攻略";
-    const ASSET_VER = SITE_VERSION;
-
-    // 依 Kakan_2.zip 內的 *_9th 實際檔案建立（共 92 張）
-    const NINTH_DATA = {
-      "鬥士": {
+<script src="menu-sync.js?v=20261225_v01"></script>
+<script>
+const NINTH_BUILDS = {
+    "鬥士": {
         PVE: [
-          "鬥士_副本火鬥.png",
-          "鬥士_劍士流_羈絆冒險.png",
-          "鬥士_暗鬥_推圖副本.png",
-          "鬥士_火鬥對單_聖獸討伐.png",
-          "鬥士_物理鬥_推圖副本.png",
-          "鬥士_物理鬥_聖獸討伐.png",
-          "鬥士_純風球鬥_副本聖獸.png",
-          "鬥士_速刷_幻境裂隙.png",
-          "鬥士_速刷_幻境裂隙2.jpg",
-          "鬥士_風球火鬥_副本聖獸.png",
-          "鬥士_風球火鬥_副本聖獸2.png"
+            "鬥士_副本火鬥.png",
+            "鬥士_劍士流_羈絆冒險.png",
+            "鬥士_暗鬥_推圖副本.png",
+            "鬥士_火鬥對單_聖獸討伐.png",
+            "鬥士_物理鬥_推圖副本.png",
+            "鬥士_物理鬥_聖獸討伐.png",
+            "鬥士_純風球鬥_副本聖獸.png",
+            "鬥士_速刷_幻境裂隙.png",
+            "鬥士_速刷_幻境裂隙2.jpg",
+            "鬥士_風球火鬥_副本聖獸.png",
+            "鬥士_風球火鬥_副本聖獸2.png"
         ],
         PVP: [
-          "鬥士_2v2火鬥爆發.png",
-          "鬥士_火鬥對單_競技公會挑戰.png",
-          "鬥士_競技場內戰.png",
-          "鬥士_競技場打騎士.png",
-          "鬥士_雙減速風球鬥_挑戰賽.png",
-          "鬥士_雙減速風球鬥_挑戰賽2.png",
-          "鬥士_風球鬥_競技公會挑戰.png"
+            "鬥士_2v2火鬥爆發.png",
+            "鬥士_火鬥對單_競技公會挑戰.png",
+            "鬥士_競技場內戰.png",
+            "鬥士_競技場打騎士.png",
+            "鬥士_雙減速風球鬥_挑戰賽.png",
+            "鬥士_雙減速風球鬥_挑戰賽2.png",
+            "鬥士_風球鬥_競技公會挑戰.png"
         ]
-      },
-      "騎士": {
+    },
+    "騎士": {
         PVE: [
-          "騎士_傳統光武騎.png",
-          "騎士_光暴吸血轉盾騎.png",
-          "騎士_光起護盾流.png",
-          "騎士_光騎士.png",
-          "騎士_全能扛傷輔助旗.png",
-          "騎士_副本配置.png",
-          "騎士_推圖1光爆水盾.png",
-          "騎士_推圖2水反.png",
-          "騎士_水光騎.png",
-          "騎士_水反伤PVE.png",
-          "騎士_水转PVE_秘法.png",
-          "騎士_純水系.png",
-          "騎士_純輔助配置.png",
-          "騎士_聖獸混沌.png",
-          "騎士_速刷配置.png",
-          "騎士_雙朝風水旗.png"
+            "騎士_傳統光武騎.png",
+            "騎士_光暴吸血轉盾騎.png",
+            "騎士_光起護盾流.png",
+            "騎士_光騎士.png",
+            "騎士_全能扛傷輔助旗.png",
+            "騎士_副本配置.png",
+            "騎士_推圖1光爆水盾.png",
+            "騎士_推圖2水反.png",
+            "騎士_水光騎.png",
+            "騎士_水反伤PVE.png",
+            "騎士_水转PVE_秘法.png",
+            "騎士_純水系.png",
+            "騎士_純輔助配置.png",
+            "騎士_聖獸混沌.png",
+            "騎士_速刷配置.png",
+            "騎士_雙朝風水旗.png"
         ],
         PVP: [
-          "騎士_1V1光.png",
-          "騎士_1v1競技場光系.png",
-          "騎士_2v2庇護保人.png",
-          "騎士_光棋.png",
-          "騎士_反擊流.png",
-          "騎士_后手狗.png",
-          "騎士_扛傷輔助棋.png",
-          "騎士_挑戰賽雙嘲諷.jpg",
-          "騎士_斷腿流.png",
-          "騎士_物理旗.png",
-          "騎士_雙棋副旗輔助.png"
+            "騎士_1V1光.png",
+            "騎士_1v1競技場光系.png",
+            "騎士_2v2庇護保人.png",
+            "騎士_光棋.png",
+            "騎士_反擊流.png",
+            "騎士_后手狗.png",
+            "騎士_扛傷輔助棋.png",
+            "騎士_挑戰賽雙嘲諷.jpg",
+            "騎士_斷腿流.png",
+            "騎士_物理旗.png",
+            "騎士_雙棋副旗輔助.png"
         ]
-      },
-      "術士": {
+    },
+    "術士": {
         PVE: [
-          "術士_光快伤.png",
-          "術士_光術_副本聖獸.png",
-          "術士_光術_幻境裂隙速刷.png",
-          "術士_光術_推圖冒險.png",
-          "術士_副本2CD_fixC_126s.jpg",
-          "術士_推圖.jpg",
-          "術士_水光術_聖獸討伐.png",
-          "術士_混沌兽.png",
-          "術士_混沌靈貓.png",
-          "術士_火羁绊.png",
-          "術士_火術_副本聖獸速刷.png",
-          "術士_火術_推圖冒險.png",
-          "術士_聖獸.jpg"
+            "術士_光快伤.png",
+            "術士_光術_副本聖獸.png",
+            "術士_光術_幻境裂隙速刷.png",
+            "術士_光術_推圖冒險.png",
+            "術士_副本2CD_fixC_126s.jpg",
+            "術士_推圖.jpg",
+            "術士_水光術_聖獸討伐.png",
+            "術士_混沌兽.png",
+            "術士_混沌靈貓.png",
+            "術士_火羁绊.png",
+            "術士_火術_副本聖獸速刷.png",
+            "術士_火術_推圖冒險.png",
+            "術士_聖獸.jpg"
         ],
         PVP: [
-          "術士_2v2浮光保命_fixB_40s.jpg",
-          "術士_4V4.png",
-          "術士_打騎士拉扯.png",
-          "術士_水光PVP.png",
-          "術士_水光術_競技公會挑戰.png",
-          "術士_火之竞技.png",
-          "術士_火術_競技公會挑戰.png",
-          "術士_競技場對策.png",
-          "術士_純風撕裂碰撞.png",
-          "術士_風術_競技公會挑戰.png"
+            "術士_2v2浮光保命_fixB_40s.jpg",
+            "術士_4V4.png",
+            "術士_打騎士拉扯.png",
+            "術士_水光PVP.png",
+            "術士_水光術_競技公會挑戰.png",
+            "術士_火之竞技.png",
+            "術士_火術_競技公會挑戰.png",
+            "術士_競技場對策.png",
+            "術士_純風撕裂碰撞.png",
+            "術士_風術_競技公會挑戰.png"
         ]
-      },
-      "賢者": {
+    },
+    "賢者": {
         PVE: [
-          "賢者_副本配置.png",
-          "賢者_推圖靈鎧.png",
-          "賢者_會傷震顫流_推圖.png",
-          "賢者_會傷震顫連攜_推圖.png",
-          "賢者_格擋永夜流_推圖.png",
-          "賢者_混沌.png",
-          "賢者_聖獸虛空暗涌.jpg",
-          "賢者_輔助賢_日常攻坚.png",
-          "賢者_輔助賢_聖獸混沌討伐.png",
-          "賢者_震顫全能輸出賢_攻坚.png",
-          "賢者_震顫永夜連攜_混沌討伐.png",
-          "賢者_震顫連攜_聖獸混沌.png",
-          "賢者_震顫連攜輸出賢_副本.png"
+            "賢者_副本配置.png",
+            "賢者_推圖靈鎧.png",
+            "賢者_會傷震顫流_推圖.png",
+            "賢者_會傷震顫連攜_推圖.png",
+            "賢者_格擋永夜流_推圖.png",
+            "賢者_混沌.png",
+            "賢者_聖獸虛空暗涌.jpg",
+            "賢者_輔助賢_日常攻坚.png",
+            "賢者_輔助賢_聖獸混沌討伐.png",
+            "賢者_震顫全能輸出賢_攻坚.png",
+            "賢者_震顫永夜連攜_混沌討伐.png",
+            "賢者_震顫連攜_聖獸混沌.png",
+            "賢者_震顫連攜輸出賢_副本.png"
         ],
         PVP: [
-          "賢者_1v1競技場.png",
-          "賢者_4v4輔助草人.png",
-          "賢者_打騎士夜穹永夜.png",
-          "賢者_挑戰賽暗牧_fixA_6s.jpg",
-          "賢者_輔助賢_挑戰賽.png",
-          "賢者_震顫流_競技公會挑戰.png"
+            "賢者_1v1競技場.png",
+            "賢者_4v4輔助草人.png",
+            "賢者_打騎士夜穹永夜.png",
+            "賢者_挑戰賽暗牧_fixA_6s.jpg",
+            "賢者_輔助賢_挑戰賽.png",
+            "賢者_震顫流_競技公會挑戰.png"
         ]
-      }
-    };
+    }
+};
 
-    const state = { job: "鬥士", mode: "ALL", keyword: "" };
-    let currentItems = [];
-    let currentIndex = -1;
+const GUIDE_SECTIONS = [
+    {
+        id: "s7_guide",
+        type: "s7_switcher",
+        icon: "✨",
+        label: "S7攻略區",
+        baseFolder: "遊戲攻略",
+        items: [
+            { key: "core", icon: "🌟", label: "S7核心更動", file: "S7_核心更動", note: "露希爾、九轉標準、新系統與 S6-S7 採集增幅" },
+            { key: "heart", icon: "💖", label: "原初之心×命運星象", file: "S7_原初之心", note: "五維共鳴與跨季檔位對照" },
+            { key: "cap", icon: "📊", label: "養成上限與資源表", file: "S7_養成上限與資源表", note: "角色／技能／裝備／幻獸／遺物消耗" }
+        ]
+    },
+    {
+        id: "gear_stats",
+        type: "single_image",
+        icon: "⚔️",
+        label: "裝備詞條",
+        folder: "遊戲攻略",
+        imageName: "裝備詞條",
+        note: "《杖劍傳說》裝備詞條推薦對照圖"
+    },
+    {
+        id: "s6_dungeon",
+        type: "single_image",
+        icon: "🏰",
+        label: "S6 副本門檻",
+        folder: "遊戲攻略",
+        imageName: "S6副本門檻",
+        note: "《杖劍傳說》S6 賽季副本門檻一覽圖"
+    },
+    {
+        id: "tier9_skills",
+        type: "tier9_skills",
+        icon: "🔥",
+        label: "九轉技能搭配",
+        baseFolder: "遊戲攻略",
+        jobs: [
+            { key: "騎士", icon: "🛡️" },
+            { key: "術士", icon: "📖" },
+            { key: "鬥士", icon: "⚔️" },
+            { key: "賢者", icon: "🔮" }
+        ]
+    }
+];
 
-    const gridEl = document.getElementById("k9-grid");
-    const countEl = document.getElementById("k9-count");
-    const searchEl = document.getElementById("k9-search");
-    const modalEl = document.getElementById("k9-modal");
-    const stageEl = document.getElementById("k9-modal-stage");
-    const modalImgEl = document.getElementById("k9-modal-img");
-    const modalTitleEl = document.getElementById("k9-modal-title");
-    const modalCloseEl = document.getElementById("k9-modal-close");
-    const prevBtn = document.getElementById("k9-prev");
-    const nextBtn = document.getElementById("k9-next");
+const initialTabParam = new URLSearchParams(window.location.search).get('tab');
+window.activeCatId = GUIDE_SECTIONS.some(s => s.id === initialTabParam) ? initialTabParam : GUIDE_SECTIONS[0].id;
+let activeS7Key = "core";
+let activeTier9Job = "騎士";
+let activeTier9Mode = "ALL";
+let activeTier9Keyword = "";
 
-    function formatLabel(job, file) {
-      return file
+let zoomGallery = [];
+let zoomIndex = -1;
+
+function syncGuideMenuActive() {
+    document.querySelectorAll('#guideSubMenu a').forEach(a => {
+        a.classList.toggle('current', a.dataset.guideTab === window.activeCatId);
+    });
+}
+
+function goGuide(e, catId) {
+    if (e) e.preventDefault();
+    selectCategory(catId);
+    if (typeof toggleMenu === 'function') toggleMenu();
+}
+
+function selectCategory(catId) {
+    window.activeCatId = GUIDE_SECTIONS.some(s => s.id === catId) ? catId : GUIDE_SECTIONS[0].id;
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', window.activeCatId);
+    window.history.replaceState(null, '', url.pathname + '?' + url.searchParams.toString());
+    syncGuideMenuActive();
+    renderTabs();
+    renderGuideContent();
+}
+
+function renderTabs() {
+    const tabsEl = document.getElementById('catTabs');
+    if (!tabsEl) return;
+    tabsEl.innerHTML = GUIDE_SECTIONS.map(sec => {
+        const activeCls = sec.id === window.activeCatId ? ' active' : '';
+        return `<button type="button" class="cat-tab${activeCls}" onclick="selectCategory('${sec.id}')">${sec.icon} ${sec.label}</button>`;
+    }).join('');
+}
+
+function syncZoomSlide() {
+    const zImg = document.getElementById('zoomModalImg');
+    const zTitle = document.getElementById('zoomModalTitle');
+    const prevBtn = document.getElementById('zoomPrev');
+    const nextBtn = document.getElementById('zoomNext');
+    if (zoomIndex < 0 || zoomIndex >= zoomGallery.length) return;
+    const item = zoomGallery[zoomIndex];
+    if (zImg) zImg.src = item.src;
+    if (zTitle) {
+        zTitle.textContent = zoomGallery.length > 1
+            ? `${item.title} (${zoomIndex + 1} / ${zoomGallery.length})`
+            : item.title;
+    }
+    const showNav = zoomGallery.length > 1;
+    if (prevBtn) prevBtn.classList.toggle('show', showNav);
+    if (nextBtn) nextBtn.classList.toggle('show', showNav);
+}
+
+function openZoom(src, title) {
+    zoomGallery = [{ src, title: title || '' }];
+    zoomIndex = 0;
+    syncZoomSlide();
+    document.getElementById('zoomModal').classList.add('open');
+    document.body.classList.add('modal-open');
+}
+
+function openGalleryZoom(list, idx) {
+    if (!list || !list.length) return;
+    zoomGallery = list;
+    zoomIndex = (idx + list.length) % list.length;
+    syncZoomSlide();
+    document.getElementById('zoomModal').classList.add('open');
+    document.body.classList.add('modal-open');
+}
+
+function stepZoom(delta) {
+    if (zoomGallery.length <= 1) return;
+    zoomIndex = (zoomIndex + delta + zoomGallery.length) % zoomGallery.length;
+    syncZoomSlide();
+}
+
+function closeZoom() {
+    document.getElementById('zoomModal').classList.remove('open');
+    document.body.classList.remove('modal-open');
+    const zImg = document.getElementById('zoomModalImg');
+    if (zImg) zImg.src = '';
+    zoomGallery = [];
+    zoomIndex = -1;
+}
+
+function selectS7Item(key) {
+    activeS7Key = key;
+    renderGuideContent();
+}
+
+function selectTier9Job(jobKey) {
+    activeTier9Job = jobKey;
+    renderGuideContent();
+}
+
+function selectTier9Mode(modeKey) {
+    activeTier9Mode = modeKey;
+    renderGuideContent();
+}
+
+function onTier9Search(val) {
+    activeTier9Keyword = val;
+    renderTier9GridOnly();
+}
+
+function formatBuildLabel(job, file) {
+    return file
         .replace(/\.(png|jpe?g|webp)$/i, "")
         .replace(new RegExp(`^${job}_`), "")
         .replace(/_/g, " · ");
-    }
+}
 
-    function buildItems() {
-      const jobPack = NINTH_DATA[state.job] || { PVE: [], PVP: [] };
-      const modes = state.mode === "ALL" ? ["PVE", "PVP"] : [state.mode];
-      const kw = state.keyword.trim().toLowerCase();
-      const list = [];
-
-      for (const mode of modes) {
-        for (const file of (jobPack[mode] || [])) {
-          const title = formatLabel(state.job, file);
-          const hay = `${state.job} ${mode} ${file} ${title}`.toLowerCase();
-          if (!kw || hay.includes(kw)) {
-            list.push({
-              job: state.job,
-              mode,
-              file,
-              title,
-              src: `${BASE_PATH}/${state.job}_9th/${mode}/${encodeURIComponent(file)}?v=${ASSET_VER}`
-            });
-          }
+function getFilteredTier9Items() {
+    const pack = NINTH_BUILDS[activeTier9Job] || { PVE: [], PVP: [] };
+    const modes = activeTier9Mode === "ALL" ? ["PVE", "PVP"] : [activeTier9Mode];
+    const kw = activeTier9Keyword.trim().toLowerCase();
+    const list = [];
+    for (const mode of modes) {
+        for (const file of (pack[mode] || [])) {
+            const label = formatBuildLabel(activeTier9Job, file);
+            const hay = `${activeTier9Job} ${mode} ${file} ${label}`.toLowerCase();
+            if (!kw || hay.includes(kw)) {
+                list.push({
+                    job: activeTier9Job,
+                    mode,
+                    file,
+                    label,
+                    title: `${activeTier9Job} [${mode}] — ${label}`,
+                    src: `遊戲攻略/${activeTier9Job}_9th/${mode}/${encodeURIComponent(file)}?v=${SITE_VERSION}`
+                });
+            }
         }
-      }
-      return list;
     }
+    return list;
+}
 
-    function syncModalSlide() {
-      if (currentIndex < 0 || currentIndex >= currentItems.length) return;
-      const item = currentItems[currentIndex];
-      modalTitleEl.textContent = `${item.job} [${item.mode}] — ${item.title} (${currentIndex + 1} / ${currentItems.length})`;
-      modalImgEl.src = item.src;
-      modalImgEl.alt = `${item.job} ${item.mode} ${item.title}`;
-      const showNav = currentItems.length > 1;
-      prevBtn.style.display = showNav ? "flex" : "none";
-      nextBtn.style.display = showNav ? "flex" : "none";
+let currentTier9List = [];
+
+function openTier9ZoomByIndex(idx) {
+    openGalleryZoom(currentTier9List, idx);
+}
+
+function renderTier9GridOnly() {
+    const grid = document.getElementById('tier9Grid');
+    const countNote = document.getElementById('tier9CountNote');
+    if (!grid) return;
+    currentTier9List = getFilteredTier9Items();
+    if (countNote) {
+        const modeText = activeTier9Mode === "ALL" ? "全部" : activeTier9Mode;
+        countNote.textContent = `${activeTier9Job}｜${modeText}｜共 ${currentTier9List.length} 張搭配圖（點圖放大可左右滑動切換）`;
     }
-
-    function openModalAt(index) {
-      if (!currentItems.length) return;
-      currentIndex = (index + currentItems.length) % currentItems.length;
-      syncModalSlide();
-      modalEl.classList.add("is-open");
-      modalEl.setAttribute("aria-hidden", "false");
-      document.body.classList.add("k9-modal-open");
-    }
-
-    function stepModal(delta) {
-      if (!currentItems.length) return;
-      currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
-      syncModalSlide();
-    }
-
-    function closeModal() {
-      modalEl.classList.remove("is-open");
-      modalEl.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("k9-modal-open");
-      modalImgEl.src = "";
-      currentIndex = -1;
-    }
-
-    function render() {
-      currentItems = buildItems();
-      countEl.textContent = `${state.job}｜${state.mode}｜共 ${currentItems.length} 張搭配圖`;
-
-      if (!currentItems.length) {
-        gridEl.innerHTML = `<div class="k9-empty">找不到符合「${state.keyword}」的 9 轉搭配圖。</div>`;
+    if (!currentTier9List.length) {
+        grid.innerHTML = `<div class="k9-empty">找不到符合「${activeTier9Keyword}」的 9 轉搭配圖。</div>`;
         return;
-      }
+    }
+    grid.innerHTML = currentTier9List.map((item, idx) => `
+        <div class="skill-card" onclick="openTier9ZoomByIndex(${idx})">
+            <div class="skill-thumb">
+                <img loading="lazy" src="${item.src}" alt="${item.title}" onerror="this.closest('.skill-card').style.display='none'">
+            </div>
+            <div class="skill-card-body">
+                <div class="skill-card-hd">${item.label}</div>
+                <span class="mode-badge ${item.mode}">${item.mode}</span>
+            </div>
+        </div>
+    `).join('');
+}
 
-      gridEl.innerHTML = "";
-      const frag = document.createDocumentFragment();
+function buildImgHtml(basePath, altText, titleText) {
+    return `<img class="guide-img" src="${basePath}.jpg?v=${SITE_VERSION}" alt="${altText}"
+        onclick="openZoom(this.src, '${titleText.replace(/'/g, "\\'")}')"
+        onerror="if(!this.dataset.step){this.dataset.step=1;this.src='${basePath}.JPG?v=${SITE_VERSION}';}else if(this.dataset.step==1){this.dataset.step=2;this.src='${basePath}.png?v=${SITE_VERSION}';}else if(this.dataset.step==2){this.dataset.step=3;this.src='${basePath}.PNG?v=${SITE_VERSION}';}else{this.onerror=null;this.src='${basePath}.webp?v=${SITE_VERSION}';}">`;
+}
 
-      currentItems.forEach((item, idx) => {
-        const card = document.createElement("article");
-        card.className = "k9-card";
-        card.tabIndex = 0;
+function renderGuideContent() {
+    const container = document.getElementById('guideContainer');
+    if (!container) return;
 
-        const thumbWrap = document.createElement("div");
-        thumbWrap.className = "k9-thumb-wrap";
+    const sec = GUIDE_SECTIONS.find(s => s.id === window.activeCatId) || GUIDE_SECTIONS[0];
 
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.src = item.src;
-        img.alt = `${item.job} ${item.mode} ${item.title}`;
-        img.addEventListener("error", () => {
-          card.style.display = "none";
-        });
+    if (sec.type === "s7_switcher") {
+        const btnsHtml = sec.items.map(it => {
+            const act = it.key === activeS7Key ? ' active' : '';
+            return `<button type="button" class="type-pill${act}" onclick="selectS7Item('${it.key}')">${it.icon} ${it.label}</button>`;
+        }).join('');
 
-        const body = document.createElement("div");
-        body.className = "k9-body";
+        const activeItem = sec.items.find(it => it.key === activeS7Key) || sec.items[0];
+        const basePath = `${sec.baseFolder}/${activeItem.file}`;
+        const fullTitle = `${activeItem.icon} ${activeItem.label}`;
 
-        const name = document.createElement("div");
-        name.className = "k9-name";
-        name.textContent = item.title;
-
-        const badge = document.createElement("span");
-        badge.className = `k9-badge ${item.mode}`;
-        badge.textContent = item.mode;
-
-        thumbWrap.appendChild(img);
-        body.append(name, badge);
-        card.append(thumbWrap, body);
-
-        card.addEventListener("click", () => openModalAt(idx));
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openModalAt(idx);
-          }
-        });
-
-        frag.appendChild(card);
-      });
-
-      gridEl.appendChild(frag);
+        container.innerHTML = `
+            <div class="type-filter-bar">${btnsHtml}</div>
+            <div class="section-card">
+                <div class="section-hd">
+                    <div class="section-title">${fullTitle}</div>
+                    <span class="section-note">${activeItem.note}</span>
+                </div>
+                <div class="guide-img-wrap">
+                    ${buildImgHtml(basePath, fullTitle, fullTitle)}
+                </div>
+                <div class="guide-img-hint">🔍 點擊圖片可全螢幕放大閱讀</div>
+            </div>
+        `;
+        return;
     }
 
-    function bindTabs(containerId, key) {
-      const container = document.getElementById(containerId);
-      container.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-job], button[data-mode]");
-        if (!btn) return;
-        state[key] = btn.dataset[key];
-        container.querySelectorAll("button").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b === btn));
-        });
-        render();
-      });
+    if (sec.type === "tier9_skills") {
+        const jobObj = sec.jobs.find(j => j.key === activeTier9Job) || sec.jobs[0];
+        const jobBtnsHtml = sec.jobs.map(j => {
+            const act = j.key === activeTier9Job ? ' active' : '';
+            return `<button type="button" class="job-pill job-${j.key}${act}" onclick="selectTier9Job('${j.key}')">${j.icon} ${j.key}</button>`;
+        }).join('');
+
+        const modeOptions = [
+            { key: "ALL", label: "✨ 全部（PVE＋PVP）" },
+            { key: "PVE", label: "⚔️ PVE" },
+            { key: "PVP", label: "🏆 PVP" }
+        ];
+        const modeBtnsHtml = modeOptions.map(m => {
+            const act = m.key === activeTier9Mode ? ' active' : '';
+            return `<button type="button" class="type-pill${act}" onclick="selectTier9Mode('${m.key}')">${m.label}</button>`;
+        }).join('');
+
+        const safeKw = activeTier9Keyword.replace(/"/g, '&quot;');
+
+        container.innerHTML = `
+            <div class="job-filter-bar">${jobBtnsHtml}</div>
+            <div class="type-filter-bar">${modeBtnsHtml}</div>
+            <div class="k9-search-wrap">
+                <input type="search" class="k9-search" placeholder="🔍 搜尋流派關鍵字（例：火鬥、光術、反擊、1v1）" value="${safeKw}" oninput="onTier9Search(this.value)">
+            </div>
+            <div class="section-card">
+                <div class="section-hd">
+                    <div class="section-title">${jobObj.icon} 9轉${jobObj.key}・技能搭配</div>
+                    <span class="section-note" id="tier9CountNote">載入中...</span>
+                </div>
+                <div class="skill-grid" id="tier9Grid"></div>
+            </div>
+        `;
+        renderTier9GridOnly();
+        return;
     }
 
-    bindTabs("k9-job-tabs", "job");
-    bindTabs("k9-mode-tabs", "mode");
-    searchEl.addEventListener("input", (e) => {
-      state.keyword = e.target.value;
-      render();
-    });
+    const basePath = `${sec.folder}/${sec.imageName}`;
+    container.innerHTML = `
+        <div class="section-card">
+            <div class="section-hd">
+                <div class="section-title">${sec.icon} ${sec.label}</div>
+                <span class="section-note">${sec.note}</span>
+            </div>
+            <div class="guide-img-wrap">
+                ${buildImgHtml(basePath, sec.label, `${sec.icon} ${sec.label}`)}
+            </div>
+            <div class="guide-img-hint">🔍 點擊圖片可放大檢視完整細節</div>
+        </div>
+    `;
+}
 
-    prevBtn.addEventListener("click", (e) => { e.stopPropagation(); stepModal(-1); });
-    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); stepModal(1); });
-    modalCloseEl.addEventListener("click", closeModal);
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) closeModal();
-    });
+// 燈箱鍵盤與手機觸控左右滑動
+document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('zoomModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeZoom();
+    else if (e.key === 'ArrowLeft') stepZoom(-1);
+    else if (e.key === 'ArrowRight') stepZoom(1);
+});
 
-    let touchStartX = 0;
-    let touchStartY = 0;
-    stageEl.addEventListener("touchstart", (e) => {
-      if (!e.touches.length) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+(function bindZoomSwipe() {
+    let startX = 0, startY = 0;
+    const stage = document.getElementById('zoomStage');
+    if (!stage) return;
+    stage.addEventListener('touchstart', function(e) {
+        if (!e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
     }, { passive: true });
-
-    stageEl.addEventListener("touchend", (e) => {
-      if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        stepModal(dx < 0 ? 1 : -1);
-      }
+    stage.addEventListener('touchend', function(e) {
+        if (!e.changedTouches.length || zoomGallery.length <= 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            stepZoom(dx < 0 ? 1 : -1);
+        }
     }, { passive: true });
+})();
 
-    document.addEventListener("keydown", (e) => {
-      if (!modalEl.classList.contains("is-open")) return;
-      if (e.key === "Escape") closeModal();
-      else if (e.key === "ArrowLeft") stepModal(-1);
-      else if (e.key === "ArrowRight") stepModal(1);
-    });
+window.addEventListener('DOMContentLoaded', async function() {
+    const bg = document.getElementById('fxBg');
+    if (bg && bg.children.length === 0) {
+        for(let i=0;i<45;i++){ const p=document.createElement('div');p.className='petal'; const s=9+Math.random()*13;p.style.width=s+'px';p.style.height=(s*.75)+'px'; p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(6+Math.random()*8)+'s'; p.style.animationDelay=(-Math.random()*10)+'s';bg.appendChild(p); }
+        for(let i=0;i<25;i++){ const b=document.createElement('div');b.className='bubble'; const s=20+Math.random()*45;b.style.width=s+'px';b.style.height=s+'px'; b.style.left=(Math.random()*100)+'vw';b.style.animationDuration=(10+Math.random()*10)+'s'; b.style.animationDelay=(-Math.random()*8)+'s';bg.appendChild(b); }
+    }
 
-    window.addEventListener("DOMContentLoaded", async () => {
-      render();
-      if (window.HuajianMenu) {
+    renderTabs();
+    renderGuideContent();
+
+    if (window.HuajianMenu) {
         const cfg = await window.HuajianMenu.fetchAllSeries();
-        window.HuajianMenu.renderSharedSubMenu(cfg);
-      }
-    });
-  })();
-  </script>
+        window.HuajianMenu.renderSharedSubMenu(cfg, { onRendered: syncGuideMenuActive });
+    }
+});
+</script>
 </body>
 </html>
-

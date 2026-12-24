@@ -67,7 +67,7 @@
                         ${guideItemLink('s7_guide', '✨', 'S7攻略區')}
                         ${guideItemLink('gear_stats', '⚔️', '裝備詞條')}
                         ${guideItemLink('s6_dungeon', '🏰', 'S6 副本門檻')}
-                        ${guideItemLink('tier9_skills', '🔥', '九轉技能')}
+                        ${guideItemLink('tier9_skills', '🔥', '九轉技能搭配')}
                     </ul>
                 </li>
                 <li><a href="novel.html"${isNovel ? ' class="current"' : ''}><span>📚 公會小說</span><span class="arrow">&gt;</span></a></li>

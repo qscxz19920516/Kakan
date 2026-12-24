@@ -38,7 +38,7 @@
                 { icon: "✨", label: "S7攻略區", tab: "s7_guide" },
                 { icon: "⚔️", label: "裝備詞條", tab: "gear_stats" },
                 { icon: "🏰", label: "S6 副本門檻", tab: "s6_dungeon" },
-                { icon: "🔥", label: "九轉技能", tab: "tier9_skills" }
+                { icon: "🔥", label: "九轉技能搭配", tab: "tier9_skills" }
             ]
         },
         { icon: "📚", label: "公會小說", href: "novel.html" },
