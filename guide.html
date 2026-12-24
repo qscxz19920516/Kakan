@@ -24,10 +24,16 @@ body.modal-open{overflow:hidden;touch-action:none}
 .guide-badge{display:inline-flex;align-items:center;gap:6px;background:#fff0f3;border:1.5px solid #f2bec7;color:#c76272;font-size:.78rem;font-weight:900;padding:3px 12px;border-radius:999px;margin-bottom:8px}
 .guide-hero h1{font-size:1.65rem;font-weight:900;color:#c76272;margin-bottom:0}
 
-.cat-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
-.cat-tab{padding:10px 20px;border-radius:20px;border:2px solid #f0a8b4;background:#fff;color:#7a5c61;font-size:.94rem;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(226,158,168,.1)}
-.cat-tab:hover{transform:translateY(-2px);border-color:#c76272;color:#c76272}
-.cat-tab.active{background:linear-gradient(135deg,#ff8fa3,#e26d82);border-color:#e26d82;color:#fff;box-shadow:0 4px 12px rgba(226,109,130,.3)}
+.cat-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border:2px solid #f5cfd6;border-radius:22px;padding:6px;box-shadow:0 6px 18px rgba(226,158,168,.15);margin-bottom:16px}
+.cat-tab{padding:10px 8px;border-radius:16px;border:0;background:transparent;color:#7a5c61;font-size:.94rem;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cat-tab:hover{background:#fff3f5;color:#c76272}
+.cat-tab.active{background:linear-gradient(135deg,#ff8fa3,#e26d82);color:#fff;box-shadow:0 3px 10px rgba(226,109,130,.3)}
+
+.card-filter-panel{background:#fff8f9;border:1.5px dashed #f2bec7;border-radius:16px;padding:12px 12px 10px;margin-bottom:14px}
+.card-filter-panel .job-filter-bar{margin-bottom:10px}
+.card-filter-panel .type-filter-bar{margin-bottom:10px}
+.card-filter-panel .type-filter-bar:last-child{margin-bottom:0}
+.card-filter-panel .k9-search-wrap{margin:0 auto}
 
 .section-card{background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-radius:24px;padding:18px;box-shadow:0 6px 20px rgba(226,158,168,.13);border:2px solid #f9dfe3;margin-bottom:18px;text-align:center}
 .section-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px dashed #f2bec7}
@@ -78,8 +84,8 @@ body.modal-open{overflow:hidden;touch-action:none}
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
 .skill-card{background:#fff9fa;border:2px solid #f7d7dc;border-radius:18px;overflow:hidden;text-align:left;transition:.2s;cursor:pointer;display:flex;flex-direction:column}
 .skill-card:hover{transform:translateY(-2px);border-color:#f0a8b4;background:#fff;box-shadow:0 6px 16px rgba(226,158,168,.18)}
-.skill-thumb{position:relative;aspect-ratio:16/10;background:#f7ecee;overflow:hidden}
-.skill-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.skill-thumb{position:relative;background:#fff;overflow:hidden}
+.skill-thumb img{width:100%;height:auto;object-fit:contain;display:block}
 .skill-card-body{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .skill-card-hd{font-size:.9rem;font-weight:900;color:#5a4649;line-height:1.3;word-break:break-word}
 .mode-badge{flex:0 0 auto;font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:999px;color:#fff}
@@ -88,9 +94,27 @@ body.modal-open{overflow:hidden;touch-action:none}
 .k9-empty{grid-column:1/-1;padding:26px;text-align:center;color:#947479;font-weight:700;background:#fff9fa;border:2px dashed #f2bec7;border-radius:16px}
 
 @media(max-width:600px){
-    .guide-hero{padding:18px 14px}
-    .guide-hero h1{font-size:1.38rem}
-    .section-card{padding:14px 12px}
+    .wrap{margin:10px auto;padding:0 10px}
+    .guide-hero{padding:12px 12px;border-radius:18px;margin-bottom:10px}
+    .guide-badge{font-size:.72rem;padding:2px 10px;margin-bottom:4px}
+    .guide-hero h1{font-size:1.2rem}
+    .cat-tabs{grid-template-columns:repeat(2,1fr);gap:5px;padding:5px;border-radius:18px;margin-bottom:10px}
+    .cat-tab{padding:9px 6px;border-radius:13px;font-size:.85rem}
+    .card-filter-panel{padding:10px 8px 8px;border-radius:14px;margin-bottom:10px}
+    .job-filter-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+    .job-pill{padding:7px 4px;border-radius:14px;font-size:.82rem;justify-content:center}
+    .type-filter-bar{gap:6px;margin-bottom:8px}
+    .type-pill{padding:6px 11px;font-size:.8rem}
+    .k9-search-wrap{margin:0 auto 10px}
+    .k9-search{padding:8px 12px;font-size:.86rem;border-radius:14px}
+    .section-card{padding:12px 10px;border-radius:18px;margin-bottom:14px}
+    .section-hd{gap:6px;padding-bottom:8px;margin-bottom:10px}
+    .section-title{font-size:.98rem}
+    .section-note{font-size:.74rem;padding:3px 8px}
+    .skill-grid{grid-template-columns:1fr;gap:12px}
+    .skill-card{border-radius:14px}
+    .skill-card-body{padding:8px 10px}
+    .skill-card-hd{font-size:.88rem}
     .zoom-nav{width:38px;height:38px;font-size:1.5rem}
     .zoom-close-btn{width:40px;height:40px;top:-12px;right:-10px}
 }
@@ -486,8 +510,10 @@ function renderGuideContent() {
         const fullTitle = `${activeItem.icon} ${activeItem.label}`;
 
         container.innerHTML = `
-            <div class="type-filter-bar">${btnsHtml}</div>
             <div class="section-card">
+                <div class="card-filter-panel">
+                    <div class="type-filter-bar">${btnsHtml}</div>
+                </div>
                 <div class="section-hd">
                     <div class="section-title">${fullTitle}</div>
                     <span class="section-note">${activeItem.note}</span>
@@ -521,12 +547,14 @@ function renderGuideContent() {
         const safeKw = activeTier9Keyword.replace(/"/g, '&quot;');
 
         container.innerHTML = `
-            <div class="job-filter-bar">${jobBtnsHtml}</div>
-            <div class="type-filter-bar">${modeBtnsHtml}</div>
-            <div class="k9-search-wrap">
-                <input type="search" class="k9-search" placeholder="🔍 搜尋流派關鍵字（例：火鬥、光術、反擊、1v1）" value="${safeKw}" oninput="onTier9Search(this.value)">
-            </div>
             <div class="section-card">
+                <div class="card-filter-panel">
+                    <div class="job-filter-bar">${jobBtnsHtml}</div>
+                    <div class="type-filter-bar">${modeBtnsHtml}</div>
+                    <div class="k9-search-wrap">
+                        <input type="search" class="k9-search" placeholder="🔍 搜尋流派關鍵字（例：火鬥、光術、反擊、1v1）" value="${safeKw}" oninput="onTier9Search(this.value)">
+                    </div>
+                </div>
                 <div class="section-hd">
                     <div class="section-title">${jobObj.icon} 9轉${jobObj.key}・技能搭配</div>
                     <span class="section-note" id="tier9CountNote">載入中...</span>
