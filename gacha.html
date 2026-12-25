@@ -224,7 +224,8 @@ body.pool-awakening .pool-tab{color:#e9d5ff}
 .dex-pool-tabs{flex-shrink:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 16px;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.12)}
 .dex-pool-tabs.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .dex-pool-tabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.dex-pool-tab{border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e9d5ff;border-radius:12px;padding:7px 8px;font-size:.8rem;font-weight:900;cursor:pointer;transition:.18s}
+.dex-pool-tab{border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#e9d5ff;border-radius:12px;padding:7px 8px;font-size:.8rem;font-weight:900;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.dex-tab-full-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.3px;background:rgba(16,185,129,.24);border:1px solid rgba(52,211,153,.85);color:#6ee7b7;line-height:1.25;flex-shrink:0;box-shadow:0 0 8px rgba(16,185,129,.25)}
 .dex-pool-tab.active[data-pool="pool1"]{background:linear-gradient(135deg,#7e22ce,#4c1d95);border-color:#fde047;color:#fef08a}
 .dex-pool-tab.active[data-pool="pool2"]{background:linear-gradient(135deg,#3b82c4,#235382);border-color:#dbeafe;color:#ffffff}
 .dex-pool-tab.active[data-pool="pool3"]{background:linear-gradient(135deg,#1e463a,#2d6654);border-color:#d4b679;color:#f3ede0}
@@ -564,7 +565,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261225_v01") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261225_v04") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -710,10 +711,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261225_v01">
+<link rel="stylesheet" href="site-menu.css?v=20261225_v04">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261225_v01";
+const SITE_VERSION = "20261225_v04";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -741,8 +742,8 @@ const SITE_VERSION = "20261225_v01";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261225_v01"></script>
-<script src="leaderboard-config.js?v=20261225_v01"></script>
+<script src="site-menu.js?v=20261225_v04"></script>
+<script src="leaderboard-config.js?v=20261225_v04"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -902,10 +903,10 @@ const SITE_VERSION = "20261225_v01";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261225_v01"></script>
+<script src="menu-sync.js?v=20261225_v04"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261225_v01";
+const GACHA_CARD_VER = "20261225_v04";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -2356,32 +2357,52 @@ function isPoolAllowedNow(poolId) {
 
 function isPoolDexTabAllowed(poolId) {
     const pid = normalizePoolId(poolId);
-    if (pid === "pool5") return isPool5DexAllowed();
+    if (pid === "pool1" || pid === "pool2" || pid === "pool3" || pid === "pool4" || pid === "pool5") {
+        return true;
+    }
     return isPoolAllowedNow(pid);
 }
 
+function isPoolCompletedForOption(poolId) {
+    const pid = normalizePoolId(poolId);
+    if (!hasDrawableCards(pid)) return false;
+    return isFullDexCompleted(pid);
+}
+
+function isPoolSelectableForDraw(poolId) {
+    const pid = normalizePoolId(poolId);
+    if (!isPoolAllowedNow(pid)) return false;
+    if (isPoolCompletedForOption(pid)) return false;
+    return true;
+}
+
+function getVisiblePoolSwitcherIds() {
+    const allPools = ["pool1", "pool2", "pool3", "pool4", "pool5"];
+    const activeIncomplete = allPools.filter(id => isPoolSelectableForDraw(id));
+    if (activeIncomplete.length > 0) return activeIncomplete;
+    // 全系列皆已集滿時，保留最後一池作為提示畫面，避免上方切換列完全空白
+    const allowedPools = allPools.filter(id => isPoolAllowedNow(id));
+    if (allowedPools.length > 0) return [allowedPools[allowedPools.length - 1]];
+    return ["pool1"];
+}
+
 function applyPoolTheme(poolId = activePoolId) {
-    const p2Open = isPool2EnabledNow();
-    const p3Open = isPool3EnabledNow();
-    const p4Open = isPool4EnabledNow();
-    const p5Open = isPool5EnabledNow();
     let pid = normalizePoolId(poolId);
-    if (!isPoolAllowedNow(pid)) {
-        pid = "pool1";
+    const switcherPools = getVisiblePoolSwitcherIds();
+    if (!switcherPools.includes(pid)) {
+        pid = switcherPools[switcherPools.length - 1] || "pool1";
     }
     if (activePoolId !== pid) {
         activePoolId = pid;
-        dexModalPoolId = pid;
+        if (!isPoolDexTabAllowed(dexModalPoolId)) {
+            dexModalPoolId = pid;
+        }
     }
-    const visiblePools = ["pool1"];
-    if (p2Open) visiblePools.push("pool2");
-    if (p3Open) visiblePools.push("pool3");
-    if (p4Open) visiblePools.push("pool4");
-    if (p5Open) visiblePools.push("pool5");
-    const hasMultiPools = visiblePools.length > 1;
-    const isCols3 = visiblePools.length === 3;
-    const isCols4 = visiblePools.length === 4;
-    const isCols5 = visiblePools.length >= 5;
+
+    const hasMultiPools = switcherPools.length > 1;
+    const isCols3 = switcherPools.length === 3;
+    const isCols4 = switcherPools.length === 4;
+    const isCols5 = switcherPools.length >= 5;
 
     const visibleDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5"].filter(id => isPoolDexTabAllowed(id));
     const hasMultiDexPools = visibleDexPools.length > 1;
@@ -2420,10 +2441,10 @@ function applyPoolTheme(poolId = activePoolId) {
     }
 
     ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(id => {
-        const allowed = isPoolAllowedNow(id);
+        const showInSwitcher = switcherPools.includes(id);
         const tab = document.getElementById("poolTab_" + id);
         if (tab) {
-            tab.style.display = allowed ? "" : "none";
+            tab.style.display = showInSwitcher ? "" : "none";
             const isAct = id === pid;
             tab.classList.toggle("active", isAct);
             tab.setAttribute("aria-selected", String(isAct));
@@ -2431,6 +2452,11 @@ function applyPoolTheme(poolId = activePoolId) {
         const dTab = document.getElementById("dexTab_" + id);
         if (dTab) {
             dTab.style.display = isPoolDexTabAllowed(id) ? "" : "none";
+            const pCfg = getPoolConfig(id);
+            const isDone = isPoolCompletedForOption(id);
+            dTab.innerHTML = isDone
+                ? `<span>${pCfg.tabLabel}</span><span class="dex-tab-full-badge">✓ 已集滿</span>`
+                : `<span>${pCfg.tabLabel}</span>`;
         }
     });
 
@@ -2441,32 +2467,33 @@ function applyPoolTheme(poolId = activePoolId) {
 function isPoolEffectivelyExhausted(poolId) {
     const pid = normalizePoolId(poolId);
     if (pid === "pool5" && !isXmasDrawOpenNow()) return true;
-    if (isFullDexCompleted(pid)) return true;
+    if (isPoolCompletedForOption(pid)) return true;
     return false;
 }
 
 function pickBestDefaultPoolId() {
-    if (isPoolAllowedNow("pool5") && isXmasDrawOpenNow() && !isFullDexCompleted("pool5")) {
+    if (isPoolSelectableForDraw("pool5") && isXmasDrawOpenNow()) {
         return "pool5";
     }
     const poolOrder = ["pool4", "pool3", "pool2", "pool1"];
     for (const pid of poolOrder) {
-        if (isPoolAllowedNow(pid) && hasDrawableCards(pid) && !isFullDexCompleted(pid)) {
+        if (isPoolSelectableForDraw(pid) && hasDrawableCards(pid)) {
             return pid;
         }
     }
     for (const pid of poolOrder) {
-        if (isPoolAllowedNow(pid) && !isFullDexCompleted(pid)) {
+        if (isPoolSelectableForDraw(pid)) {
             return pid;
         }
     }
-    return isPoolAllowedNow("pool4") ? "pool4" : "pool1";
+    const switcherPools = getVisiblePoolSwitcherIds();
+    return switcherPools[switcherPools.length - 1] || "pool1";
 }
 
 function autoSelectDefaultPool(isInitialLoad = false) {
     if (isSummoning || dragState) return;
-    if (!isInitialLoad && userManuallySelectedPool) return;
-    if (isPoolAllowedNow(activePoolId) && hasDrawableCards(activePoolId) && !isPoolEffectivelyExhausted(activePoolId)) {
+    const currentSelectable = isPoolSelectableForDraw(activePoolId) && hasDrawableCards(activePoolId) && !isPoolEffectivelyExhausted(activePoolId);
+    if (!isInitialLoad && userManuallySelectedPool && currentSelectable) {
         return;
     }
     const bestPool = pickBestDefaultPoolId();
@@ -2494,6 +2521,18 @@ function switchGachaPool(poolId) {
     }
     if (nextPool === "pool5" && !isPool5EnabledNow()) {
         showToast("🎄 聖誕限定「星霜夜櫻」卡池尚未開放喔，但可點右下角全圖鑑瀏覽！");
+        return;
+    }
+    if (isPoolCompletedForOption(nextPool) && getVisiblePoolSwitcherIds().some(id => id !== nextPool && isPoolSelectableForDraw(id))) {
+        showToast("✨ 該卡池已全數集滿並從上方選項移除，已為你切換至未集滿卡池！");
+        const fallback = pickBestDefaultPoolId();
+        if (fallback && fallback !== activePoolId) {
+            activePoolId = fallback;
+            dexModalPoolId = fallback;
+            applyPoolTheme(fallback);
+            mountGrandGate();
+            refreshUI();
+        }
         return;
     }
     userManuallySelectedPool = true;
@@ -5760,6 +5799,11 @@ function openFullDex(targetPoolId = activePoolId) {
         if (t) {
             t.style.display = isPoolDexTabAllowed(id) ? "" : "none";
             t.classList.toggle("active", id === pid);
+            const pCfg = getPoolConfig(id);
+            const isDone = isPoolCompletedForOption(id);
+            t.innerHTML = isDone
+                ? `<span>${pCfg.tabLabel}</span><span class="dex-tab-full-badge">✓ 已集滿</span>`
+                : `<span>${pCfg.tabLabel}</span>`;
         }
     });
 

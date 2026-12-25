@@ -30,8 +30,9 @@ body.modal-open{overflow:hidden;touch-action:none}
 .cat-tab.active{background:linear-gradient(135deg,#ff8fa3,#e26d82);color:#fff;box-shadow:0 3px 10px rgba(226,109,130,.3)}
 
 .card-filter-panel{background:#fff8f9;border:1.5px dashed #f2bec7;border-radius:16px;padding:12px 12px 10px;margin-bottom:14px}
-.card-filter-panel .job-filter-bar{margin-bottom:10px}
-.card-filter-panel .type-filter-bar{margin-bottom:10px}
+.filter-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filter-label{flex:0 0 auto;font-size:.78rem;font-weight:900;color:#c76272;background:#ffeef1;border:1px solid #f2bec7;padding:4px 10px;border-radius:10px;letter-spacing:1px}
+.filter-row .job-filter-bar,.filter-row .type-filter-bar{margin-bottom:0}
 .card-filter-panel .type-filter-bar:last-child{margin-bottom:0}
 .card-filter-panel .k9-search-wrap{margin:0 auto}
 
@@ -101,6 +102,9 @@ body.modal-open{overflow:hidden;touch-action:none}
     .cat-tabs{grid-template-columns:repeat(2,1fr);gap:5px;padding:5px;border-radius:18px;margin-bottom:10px}
     .cat-tab{padding:9px 6px;border-radius:13px;font-size:.85rem}
     .card-filter-panel{padding:10px 8px 8px;border-radius:14px;margin-bottom:10px}
+    .filter-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;margin-bottom:8px;text-align:left}
+    .filter-label{font-size:.74rem;padding:4px 7px;text-align:center}
+    .filter-row .type-filter-bar{justify-content:flex-start}
     .job-filter-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
     .job-pill{padding:7px 4px;border-radius:14px;font-size:.82rem;justify-content:center}
     .type-filter-bar{gap:6px;margin-bottom:8px}
@@ -119,15 +123,15 @@ body.modal-open{overflow:hidden;touch-action:none}
     .zoom-close-btn{width:40px;height:40px;top:-12px;right:-10px}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261225_v01">
+<link rel="stylesheet" href="site-menu.css?v=20261225_v04">
 <script>
-const SITE_VERSION = "20261225_v01";
+const SITE_VERSION = "20261225_v04";
 </script>
 </head>
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261225_v01"></script>
+<script src="site-menu.js?v=20261225_v04"></script>
 
 <div class="wrap">
     <div class="guide-hero">
@@ -151,7 +155,7 @@ const SITE_VERSION = "20261225_v01";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261225_v01"></script>
+<script src="menu-sync.js?v=20261225_v04"></script>
 <script>
 const NINTH_BUILDS = {
     "鬥士": {
@@ -549,8 +553,14 @@ function renderGuideContent() {
         container.innerHTML = `
             <div class="section-card">
                 <div class="card-filter-panel">
-                    <div class="job-filter-bar">${jobBtnsHtml}</div>
-                    <div class="type-filter-bar">${modeBtnsHtml}</div>
+                    <div class="filter-row">
+                        <span class="filter-label">職業</span>
+                        <div class="job-filter-bar">${jobBtnsHtml}</div>
+                    </div>
+                    <div class="filter-row">
+                        <span class="filter-label">模式</span>
+                        <div class="type-filter-bar">${modeBtnsHtml}</div>
+                    </div>
                     <div class="k9-search-wrap">
                         <input type="search" class="k9-search" placeholder="🔍 搜尋流派關鍵字（例：火鬥、光術、反擊、1v1）" value="${safeKw}" oninput="onTier9Search(this.value)">
                     </div>
