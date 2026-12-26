@@ -40,6 +40,10 @@ body.modal-open{overflow:hidden;touch-action:none}
 .section-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:10px;margin-bottom:14px;border-bottom:2px dashed #f2bec7}
 .section-title{font-size:1.08rem;font-weight:900;color:#c76272;display:flex;align-items:center;gap:6px}
 .section-note{font-size:.78rem;font-weight:700;color:#947479;background:#fff8f9;padding:3px 10px;border-radius:12px;border:1px solid #f2bec7}
+.k9-hd-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.k9-sync-btn{padding:4px 10px;border-radius:12px;border:1.5px solid #f0a8b4;background:#fff;color:#c76272;font-size:.76rem;font-weight:900;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:3px}
+.k9-sync-btn:hover:not(:disabled){background:#fff0f3;border-color:#c76272}
+.k9-sync-btn:disabled{opacity:.6;cursor:wait}
 
 .guide-img-wrap{max-width:920px;margin:0 auto;border-radius:18px;overflow:hidden;border:2px dashed #f2bec7;background:#fff9fa;padding:8px}
 .guide-img{width:100%;height:auto;display:block;object-fit:contain;border-radius:12px;cursor:zoom-in;transition:transform .2s}
@@ -123,15 +127,15 @@ body.modal-open{overflow:hidden;touch-action:none}
     .zoom-close-btn{width:40px;height:40px;top:-12px;right:-10px}
 }
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261227_v01">
+<link rel="stylesheet" href="site-menu.css?v=20261227_v02">
 <script>
-const SITE_VERSION = "20261227_v01";
+const SITE_VERSION = "20261227_v02";
 </script>
 </head>
 <body>
 <div class="fx-bg" id="fxBg"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261227_v01"></script>
+<script src="site-menu.js?v=20261227_v02"></script>
 
 <div class="wrap">
     <div class="guide-hero">
@@ -155,9 +159,9 @@ const SITE_VERSION = "20261227_v01";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261227_v01"></script>
+<script src="menu-sync.js?v=20261227_v02"></script>
 <script>
-const NINTH_BUILDS = {
+const FALLBACK_NINTH_BUILDS = {
     "鬥士": {
         PVE: [
             "鬥士_副本火鬥.png",
@@ -365,7 +369,20 @@ function syncZoomSlide() {
     const nextBtn = document.getElementById('zoomNext');
     if (zoomIndex < 0 || zoomIndex >= zoomGallery.length) return;
     const item = zoomGallery[zoomIndex];
-    if (zImg) zImg.src = item.src;
+    if (zImg) {
+        zImg.dataset.rawPath = item.rawPath || '';
+        zImg.dataset.rawStep = '0';
+        zImg.onerror = function() {
+            const rp = this.dataset.rawPath || '';
+            if (rp && this.dataset.rawStep === '0') {
+                this.dataset.rawStep = '1';
+                this.src = `https://raw.githubusercontent.com/${NINTH_OWNER}/${NINTH_REPO}/main/${encodeRepoPath(rp)}`;
+            } else {
+                this.onerror = null;
+            }
+        };
+        zImg.src = item.src;
+    }
     if (zTitle) {
         zTitle.textContent = zoomGallery.length > 1
             ? `${item.title} (${zoomIndex + 1} / ${zoomGallery.length})`
@@ -428,9 +445,159 @@ function onTier9Search(val) {
     renderTier9GridOnly();
 }
 
+const NINTH_CACHE_KEY = "huajian_kakan_ninth_builds_v1";
+const NINTH_OWNER = "qscxz19920516";
+const NINTH_REPO = "Kakan";
+let NINTH_BUILDS = cloneBuildsMap(FALLBACK_NINTH_BUILDS);
+let ninthBuildsLoaded = false;
+
+function cloneBuildsMap(src) {
+    const out = {};
+    ["鬥士", "騎士", "術士", "賢者"].forEach(job => {
+        const p = (src && src[job]) || {};
+        out[job] = {
+            PVE: Array.isArray(p.PVE) ? p.PVE.slice() : [],
+            PVP: Array.isArray(p.PVP) ? p.PVP.slice() : []
+        };
+    });
+    return out;
+}
+
+function encodeRepoPath(relPath) {
+    return String(relPath || "").split("/").map(encodeURIComponent).join("/");
+}
+
+function parseNinthBuildsFromTree(tree) {
+    if (!Array.isArray(tree) || !tree.length) return null;
+    const result = {
+        "鬥士": { PVE: [], PVP: [] },
+        "騎士": { PVE: [], PVP: [] },
+        "術士": { PVE: [], PVP: [] },
+        "賢者": { PVE: [], PVP: [] }
+    };
+    let totalFound = 0;
+    const rePath = /^遊戲攻略\/(鬥士|騎士|術士|賢者)_9th\/(PVE|PVP)\/(.+\.(?:png|jpe?g|webp|gif))$/i;
+
+    tree.forEach(item => {
+        if (!item || item.type !== "blob" || !item.path) return;
+        const m = item.path.match(rePath);
+        if (!m) return;
+        const job = m[1];
+        const mode = m[2].toUpperCase();
+        const fileName = m[3];
+        if (!result[job][mode].includes(fileName)) {
+            result[job][mode].push(fileName);
+            totalFound++;
+        }
+    });
+
+    if (totalFound === 0) return null;
+
+    Object.keys(result).forEach(job => {
+        ["PVE", "PVP"].forEach(mode => {
+            result[job][mode].sort((a, b) => a.localeCompare(b, "zh-Hant", { numeric: true }));
+        });
+    });
+    return result;
+}
+
+function hydrateCachedNinthBuilds() {
+    try {
+        const cached = JSON.parse(localStorage.getItem(NINTH_CACHE_KEY) || "null");
+        if (cached && typeof cached === "object") {
+            const hasAny = ["鬥士", "騎士", "術士", "賢者"].some(j =>
+                cached[j] && ((cached[j].PVE && cached[j].PVE.length) || (cached[j].PVP && cached[j].PVP.length))
+            );
+            if (hasAny) {
+                NINTH_BUILDS = cloneBuildsMap(cached);
+                return true;
+            }
+        }
+    } catch (e) {}
+    return false;
+}
+
+async function fetchNinthTreeDirectFromGitHub() {
+    for (const br of ["main", "master"]) {
+        try {
+            const res = await fetch(`https://api.github.com/repos/${NINTH_OWNER}/${NINTH_REPO}/git/trees/${br}?recursive=1&_=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && Array.isArray(data.tree) && data.tree.length > 0) {
+                return data.tree;
+            }
+        } catch (e) {}
+    }
+    return null;
+}
+
+async function loadNinthBuildsFromRepo(bypassCache = false) {
+    let scanned = null;
+    try {
+        if (window.HuajianMenu && typeof window.HuajianMenu.fetchRepoTree === "function") {
+            const tree = await window.HuajianMenu.fetchRepoTree(bypassCache);
+            scanned = parseNinthBuildsFromTree(tree);
+        }
+    } catch (e) {}
+
+    if (!scanned) {
+        const directTree = await fetchNinthTreeDirectFromGitHub();
+        scanned = parseNinthBuildsFromTree(directTree);
+    }
+
+    if (scanned) {
+        NINTH_BUILDS = scanned;
+        ninthBuildsLoaded = true;
+        try { localStorage.setItem(NINTH_CACHE_KEY, JSON.stringify(scanned)); } catch (e) {}
+    } else {
+        ninthBuildsLoaded = true;
+    }
+
+    if (window.activeCatId === "tier9_skills") {
+        renderTier9GridOnly();
+    }
+}
+
+async function syncNinthBuildsManual() {
+    const btn = document.getElementById("tier9SyncBtn");
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ 同步中";
+    }
+    try {
+        await loadNinthBuildsFromRepo(true);
+    } finally {
+        const b = document.getElementById("tier9SyncBtn");
+        if (b) {
+            b.disabled = false;
+            b.textContent = "🔄 同步圖片";
+        }
+    }
+}
+
+function handleTier9ImgError(img) {
+    const rawPath = img.dataset.rawPath || "";
+    const step = Number(img.dataset.rawStep || 0);
+    if (rawPath && step === 0) {
+        img.dataset.rawStep = "1";
+        img.src = `https://raw.githubusercontent.com/${NINTH_OWNER}/${NINTH_REPO}/main/${encodeRepoPath(rawPath)}`;
+        return;
+    }
+    const card = img.closest('.skill-card');
+    if (card) card.style.display = 'none';
+}
+
+function escapeAttr(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
 function formatBuildLabel(job, file) {
     return file
-        .replace(/\.(png|jpe?g|webp)$/i, "")
+        .replace(/\.(png|jpe?g|webp|gif)$/i, "")
         .replace(new RegExp(`^${job}_`), "")
         .replace(/_/g, " · ");
 }
@@ -445,13 +612,15 @@ function getFilteredTier9Items() {
             const label = formatBuildLabel(activeTier9Job, file);
             const hay = `${activeTier9Job} ${mode} ${file} ${label}`.toLowerCase();
             if (!kw || hay.includes(kw)) {
+                const rawPath = `遊戲攻略/${activeTier9Job}_9th/${mode}/${file}`;
                 list.push({
                     job: activeTier9Job,
                     mode,
                     file,
                     label,
+                    rawPath,
                     title: `${activeTier9Job} [${mode}] — ${label}`,
-                    src: `遊戲攻略/${activeTier9Job}_9th/${mode}/${encodeURIComponent(file)}?v=${SITE_VERSION}`
+                    src: `${encodeRepoPath(rawPath)}?v=${SITE_VERSION}`
                 });
             }
         }
@@ -475,16 +644,19 @@ function renderTier9GridOnly() {
         countNote.textContent = `${activeTier9Job}｜${modeText}｜共 ${currentTier9List.length} 張搭配圖（點圖放大可左右滑動切換）`;
     }
     if (!currentTier9List.length) {
-        grid.innerHTML = `<div class="k9-empty">找不到符合「${activeTier9Keyword}」的 9 轉搭配圖。</div>`;
+        const kwText = activeTier9Keyword.trim();
+        grid.innerHTML = kwText
+            ? `<div class="k9-empty">找不到符合「${escapeAttr(kwText)}」的 9 轉搭配圖。</div>`
+            : `<div class="k9-empty">${ninthBuildsLoaded ? '此分類目前沒有圖片。' : '⏳ 正在自動掃描資料夾圖片中...'}</div>`;
         return;
     }
     grid.innerHTML = currentTier9List.map((item, idx) => `
         <div class="skill-card" onclick="openTier9ZoomByIndex(${idx})">
             <div class="skill-thumb">
-                <img loading="lazy" src="${item.src}" alt="${item.title}" onerror="this.closest('.skill-card').style.display='none'">
+                <img loading="lazy" src="${item.src}" data-raw-path="${escapeAttr(item.rawPath)}" alt="${escapeAttr(item.title)}" onerror="handleTier9ImgError(this)">
             </div>
             <div class="skill-card-body">
-                <div class="skill-card-hd">${item.label}</div>
+                <div class="skill-card-hd">${escapeAttr(item.label)}</div>
                 <span class="mode-badge ${item.mode}">${item.mode}</span>
             </div>
         </div>
@@ -567,7 +739,10 @@ function renderGuideContent() {
                 </div>
                 <div class="section-hd">
                     <div class="section-title">${jobObj.icon} 9轉${jobObj.key}・技能搭配</div>
-                    <span class="section-note" id="tier9CountNote">載入中...</span>
+                    <div class="k9-hd-right">
+                        <span class="section-note" id="tier9CountNote">載入中...</span>
+                        <button type="button" class="k9-sync-btn" id="tier9SyncBtn" onclick="syncNinthBuildsManual()" title="重新掃描資料夾最新圖片">🔄 同步圖片</button>
+                    </div>
                 </div>
                 <div class="skill-grid" id="tier9Grid"></div>
             </div>
@@ -626,13 +801,16 @@ window.addEventListener('DOMContentLoaded', async function() {
         for(let i=0;i<25;i++){ const b=document.createElement('div');b.className='bubble'; const s=20+Math.random()*45;b.style.width=s+'px';b.style.height=s+'px'; b.style.left=(Math.random()*100)+'vw';b.style.animationDuration=(10+Math.random()*10)+'s'; b.style.animationDelay=(-Math.random()*8)+'s';bg.appendChild(b); }
     }
 
+    hydrateCachedNinthBuilds();
     renderTabs();
     renderGuideContent();
 
-    if (window.HuajianMenu) {
-        const cfg = await window.HuajianMenu.fetchAllSeries();
-        window.HuajianMenu.renderSharedSubMenu(cfg, { onRendered: syncGuideMenuActive });
-    }
+    await Promise.all([
+        loadNinthBuildsFromRepo(false),
+        (window.HuajianMenu
+            ? window.HuajianMenu.fetchAllSeries().then(cfg => window.HuajianMenu.renderSharedSubMenu(cfg, { onRendered: syncGuideMenuActive }))
+            : Promise.resolve())
+    ]);
 });
 </script>
 </body>
