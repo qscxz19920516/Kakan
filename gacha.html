@@ -566,7 +566,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261227_v02") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261227_v05") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -712,10 +712,10 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261227_v02">
+<link rel="stylesheet" href="site-menu.css?v=20261227_v05">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261227_v02";
+const SITE_VERSION = "20261227_v05";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -743,8 +743,8 @@ const SITE_VERSION = "20261227_v02";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261227_v02"></script>
-<script src="leaderboard-config.js?v=20261227_v02"></script>
+<script src="site-menu.js?v=20261227_v05"></script>
+<script src="leaderboard-config.js?v=20261227_v05"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -904,10 +904,10 @@ const SITE_VERSION = "20261227_v02";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261227_v02"></script>
+<script src="menu-sync.js?v=20261227_v05"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261227_v02";
+const GACHA_CARD_VER = "20261227_v05";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
 
@@ -1317,6 +1317,38 @@ const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 const GACHA_RESET_HOURS = [0, 8, 12, 20];
 const DEFAULT_DAILY_MILESTONE_ENABLED = true;
+const DEFAULT_SOFT_BRAKE_ENABLED = true;
+const DEFAULT_DAILY_NEW_PITY_ENABLED = true;
+const DEFAULT_DAILY_NEW_PITY_START_HOUR = 20;
+const DEFAULT_DAILY_NEW_PITY_MAX_WINDOW = 12;
+const DEFAULT_LAST_CARD_PITY_DAYS = 3;
+// 無感控速預設值（後端試算表管理選單可即時覆寫，免改前端程式碼）
+const SOFT_BRAKE_SLOT_MULTIPLIERS = [1.0, 0.65, 0.38, 0.18];
+const SOFT_BRAKE_MIN_UNLOCKED_GUARD = 3;
+
+function normalizeSoftBrakeMultipliers(raw) {
+    let arr = raw;
+    if (typeof raw === "string") {
+        const cleaned = raw.replace(/[％%]/g, "").trim();
+        arr = cleaned ? cleaned.split(/[,，、\s/]+/).filter(Boolean) : [];
+    }
+    if (!Array.isArray(arr) || arr.length < 2 || arr.length > 8) {
+        return SOFT_BRAKE_SLOT_MULTIPLIERS.slice();
+    }
+    const out = [];
+    for (let i = 0; i < arr.length; i++) {
+        const n = Number(arr[i]);
+        if (!Number.isFinite(n) || n <= 0 || n > 100) {
+            return SOFT_BRAKE_SLOT_MULTIPLIERS.slice();
+        }
+        const ratio = n > 1 ? (n / 100) : n;
+        if (ratio < 0.01 || ratio > 1) {
+            return SOFT_BRAKE_SLOT_MULTIPLIERS.slice();
+        }
+        out.push(Math.round(ratio * 1000) / 1000);
+    }
+    return out;
+}
 const DEFAULT_POOL2_ENABLED = false;
 const DEFAULT_POOL3_ENABLED = false;
 const DEFAULT_POOL4_ENABLED = true;
@@ -1495,6 +1527,17 @@ let cloudState = {
     bonusByMember: {},
     recycleByMember: {},
     dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
+    softBrakeEnabled: DEFAULT_SOFT_BRAKE_ENABLED,
+    softBrakeMultipliers: SOFT_BRAKE_SLOT_MULTIPLIERS.slice(),
+    softBrakeMinUnlocked: SOFT_BRAKE_MIN_UNLOCKED_GUARD,
+    dailyNewPityEnabled: DEFAULT_DAILY_NEW_PITY_ENABLED,
+    dailyNewPityStartHour: DEFAULT_DAILY_NEW_PITY_START_HOUR,
+    dailyNewPityMaxWindow: DEFAULT_DAILY_NEW_PITY_MAX_WINDOW,
+    lastCardPityDays: DEFAULT_LAST_CARD_PITY_DAYS,
+    todayNewPools: { pool1: false, pool2: false, pool3: false, pool4: false, pool5: false },
+    todayNewCountByPool: { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0 },
+    slotNewCountByPool: { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0 },
+    lastNewDateByPool: { pool1: "", pool2: "", pool3: "", pool4: "", pool5: "" },
     pool2Enabled: DEFAULT_POOL2_ENABLED,
     pool3Enabled: DEFAULT_POOL3_ENABLED,
     pool4Enabled: DEFAULT_POOL4_ENABLED,
@@ -1554,6 +1597,16 @@ function extractDexByPoolFromRaw(raw) {
     return res;
 }
 
+function createEmptyPoolBoolMap() {
+    return { pool1: false, pool2: false, pool3: false, pool4: false, pool5: false };
+}
+function createEmptyPoolNumMap() {
+    return { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0 };
+}
+function createEmptyPoolStrMap() {
+    return { pool1: "", pool2: "", pool3: "", pool4: "", pool5: "" };
+}
+
 function loadLocalDailyLock() {
     const curSlot = getCurrentSlotInfo();
     try {
@@ -1562,6 +1615,18 @@ function loadLocalDailyLock() {
             const savedBonus = (raw.bonusByMember && typeof raw.bonusByMember === "object") ? raw.bonusByMember : {};
             const savedRecycle = (raw.recycleByMember && typeof raw.recycleByMember === "object") ? raw.recycleByMember : {};
             const savedMilestoneEnabled = (typeof raw.dailyMilestoneEnabled === "boolean") ? raw.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED;
+            const savedSoftBrakeEnabled = (typeof raw.softBrakeEnabled === "boolean") ? raw.softBrakeEnabled : DEFAULT_SOFT_BRAKE_ENABLED;
+            const savedSoftBrakeMultipliers = normalizeSoftBrakeMultipliers(raw.softBrakeMultipliers);
+            const savedSoftBrakeMinUnlocked = (raw.softBrakeMinUnlocked !== undefined && raw.softBrakeMinUnlocked !== null && Number.isFinite(Number(raw.softBrakeMinUnlocked)))
+                ? Math.max(0, Math.min(20, Math.floor(Number(raw.softBrakeMinUnlocked))))
+                : SOFT_BRAKE_MIN_UNLOCKED_GUARD;
+            const savedDailyNewPityEnabled = (typeof raw.dailyNewPityEnabled === "boolean") ? raw.dailyNewPityEnabled : DEFAULT_DAILY_NEW_PITY_ENABLED;
+            const savedDailyNewPityStartHour = Number.isFinite(Number(raw.dailyNewPityStartHour)) ? Number(raw.dailyNewPityStartHour) : DEFAULT_DAILY_NEW_PITY_START_HOUR;
+            const savedDailyNewPityMaxWindow = Number.isFinite(Number(raw.dailyNewPityMaxWindow)) ? Number(raw.dailyNewPityMaxWindow) : DEFAULT_DAILY_NEW_PITY_MAX_WINDOW;
+            const savedLastCardPityDays = Number.isFinite(Number(raw.lastCardPityDays)) ? Number(raw.lastCardPityDays) : DEFAULT_LAST_CARD_PITY_DAYS;
+            const savedLastNewDateByPool = (raw.lastNewDateByPool && typeof raw.lastNewDateByPool === "object")
+                ? Object.assign(createEmptyPoolStrMap(), raw.lastNewDateByPool)
+                : createEmptyPoolStrMap();
             const savedPool2Enabled = (typeof raw.pool2Enabled === "boolean") ? raw.pool2Enabled : DEFAULT_POOL2_ENABLED;
             const savedPool3Enabled = (typeof raw.pool3Enabled === "boolean") ? raw.pool3Enabled : DEFAULT_POOL3_ENABLED;
             const savedPool4Enabled = (typeof raw.pool4Enabled === "boolean") ? raw.pool4Enabled : DEFAULT_POOL4_ENABLED;
@@ -1572,6 +1637,15 @@ function loadLocalDailyLock() {
             const savedDexByPool = extractDexByPoolFromRaw(raw);
             if (normalizeDateStr(raw.date) === curSlot.date && Array.isArray(raw.logs)) {
                 const sameSlot = raw.slotKey === curSlot.slotKey;
+                const savedTodayNewPools = (raw.todayNewPools && typeof raw.todayNewPools === "object")
+                    ? Object.assign(createEmptyPoolBoolMap(), raw.todayNewPools)
+                    : createEmptyPoolBoolMap();
+                const savedTodayNewCount = (raw.todayNewCountByPool && typeof raw.todayNewCountByPool === "object")
+                    ? Object.assign(createEmptyPoolNumMap(), raw.todayNewCountByPool)
+                    : createEmptyPoolNumMap();
+                const savedSlotNewCount = (sameSlot && raw.slotNewCountByPool && typeof raw.slotNewCountByPool === "object")
+                    ? Object.assign(createEmptyPoolNumMap(), raw.slotNewCountByPool)
+                    : createEmptyPoolNumMap();
                 return {
                     date: curSlot.date,
                     slotKey: curSlot.slotKey,
@@ -1581,6 +1655,17 @@ function loadLocalDailyLock() {
                     bonusByMember: savedBonus,
                     recycleByMember: savedRecycle,
                     dailyMilestoneEnabled: savedMilestoneEnabled,
+                    softBrakeEnabled: savedSoftBrakeEnabled,
+                    softBrakeMultipliers: savedSoftBrakeMultipliers,
+                    softBrakeMinUnlocked: savedSoftBrakeMinUnlocked,
+                    dailyNewPityEnabled: savedDailyNewPityEnabled,
+                    dailyNewPityStartHour: savedDailyNewPityStartHour,
+                    dailyNewPityMaxWindow: savedDailyNewPityMaxWindow,
+                    lastCardPityDays: savedLastCardPityDays,
+                    todayNewPools: savedTodayNewPools,
+                    todayNewCountByPool: savedTodayNewCount,
+                    slotNewCountByPool: savedSlotNewCount,
+                    lastNewDateByPool: savedLastNewDateByPool,
                     pool2Enabled: savedPool2Enabled,
                     pool3Enabled: savedPool3Enabled,
                     pool4Enabled: savedPool4Enabled,
@@ -1602,6 +1687,17 @@ function loadLocalDailyLock() {
                 bonusByMember: savedBonus,
                 recycleByMember: savedRecycle,
                 dailyMilestoneEnabled: savedMilestoneEnabled,
+                softBrakeEnabled: savedSoftBrakeEnabled,
+                softBrakeMultipliers: savedSoftBrakeMultipliers,
+                softBrakeMinUnlocked: savedSoftBrakeMinUnlocked,
+                dailyNewPityEnabled: savedDailyNewPityEnabled,
+                dailyNewPityStartHour: savedDailyNewPityStartHour,
+                dailyNewPityMaxWindow: savedDailyNewPityMaxWindow,
+                lastCardPityDays: savedLastCardPityDays,
+                todayNewPools: createEmptyPoolBoolMap(),
+                todayNewCountByPool: createEmptyPoolNumMap(),
+                slotNewCountByPool: createEmptyPoolNumMap(),
+                lastNewDateByPool: savedLastNewDateByPool,
                 pool2Enabled: savedPool2Enabled,
                 pool3Enabled: savedPool3Enabled,
                 pool4Enabled: savedPool4Enabled,
@@ -1624,6 +1720,17 @@ function loadLocalDailyLock() {
         bonusByMember: {},
         recycleByMember: {},
         dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
+        softBrakeEnabled: DEFAULT_SOFT_BRAKE_ENABLED,
+        softBrakeMultipliers: SOFT_BRAKE_SLOT_MULTIPLIERS.slice(),
+        softBrakeMinUnlocked: SOFT_BRAKE_MIN_UNLOCKED_GUARD,
+        dailyNewPityEnabled: DEFAULT_DAILY_NEW_PITY_ENABLED,
+        dailyNewPityStartHour: DEFAULT_DAILY_NEW_PITY_START_HOUR,
+        dailyNewPityMaxWindow: DEFAULT_DAILY_NEW_PITY_MAX_WINDOW,
+        lastCardPityDays: DEFAULT_LAST_CARD_PITY_DAYS,
+        todayNewPools: createEmptyPoolBoolMap(),
+        todayNewCountByPool: createEmptyPoolNumMap(),
+        slotNewCountByPool: createEmptyPoolNumMap(),
+        lastNewDateByPool: createEmptyPoolStrMap(),
         pool2Enabled: DEFAULT_POOL2_ENABLED,
         pool3Enabled: DEFAULT_POOL3_ENABLED,
         pool4Enabled: DEFAULT_POOL4_ENABLED,
@@ -1653,6 +1760,19 @@ function saveLocalDailyLock(st) {
             bonusByMember: st.bonusByMember || {},
             recycleByMember: st.recycleByMember || {},
             dailyMilestoneEnabled: (typeof st.dailyMilestoneEnabled === "boolean") ? st.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED,
+            softBrakeEnabled: (typeof st.softBrakeEnabled === "boolean") ? st.softBrakeEnabled : DEFAULT_SOFT_BRAKE_ENABLED,
+            softBrakeMultipliers: normalizeSoftBrakeMultipliers(st.softBrakeMultipliers),
+            softBrakeMinUnlocked: (st.softBrakeMinUnlocked !== undefined && st.softBrakeMinUnlocked !== null && Number.isFinite(Number(st.softBrakeMinUnlocked)))
+                ? Math.max(0, Math.min(20, Math.floor(Number(st.softBrakeMinUnlocked))))
+                : SOFT_BRAKE_MIN_UNLOCKED_GUARD,
+            dailyNewPityEnabled: (typeof st.dailyNewPityEnabled === "boolean") ? st.dailyNewPityEnabled : DEFAULT_DAILY_NEW_PITY_ENABLED,
+            dailyNewPityStartHour: Number.isFinite(Number(st.dailyNewPityStartHour)) ? Number(st.dailyNewPityStartHour) : DEFAULT_DAILY_NEW_PITY_START_HOUR,
+            dailyNewPityMaxWindow: Number.isFinite(Number(st.dailyNewPityMaxWindow)) ? Number(st.dailyNewPityMaxWindow) : DEFAULT_DAILY_NEW_PITY_MAX_WINDOW,
+            lastCardPityDays: Number.isFinite(Number(st.lastCardPityDays)) ? Number(st.lastCardPityDays) : DEFAULT_LAST_CARD_PITY_DAYS,
+            todayNewPools: (st.todayNewPools && typeof st.todayNewPools === "object") ? st.todayNewPools : createEmptyPoolBoolMap(),
+            todayNewCountByPool: (st.todayNewCountByPool && typeof st.todayNewCountByPool === "object") ? st.todayNewCountByPool : createEmptyPoolNumMap(),
+            slotNewCountByPool: (st.slotNewCountByPool && typeof st.slotNewCountByPool === "object") ? st.slotNewCountByPool : createEmptyPoolNumMap(),
+            lastNewDateByPool: (st.lastNewDateByPool && typeof st.lastNewDateByPool === "object") ? st.lastNewDateByPool : createEmptyPoolStrMap(),
             pool2Enabled: (typeof st.pool2Enabled === "boolean") ? st.pool2Enabled : DEFAULT_POOL2_ENABLED,
             pool3Enabled: (typeof st.pool3Enabled === "boolean") ? st.pool3Enabled : DEFAULT_POOL3_ENABLED,
             pool4Enabled: (typeof st.pool4Enabled === "boolean") ? st.pool4Enabled : DEFAULT_POOL4_ENABLED,
@@ -1900,6 +2020,81 @@ function applyServerState(data) {
     const dailyMilestoneEnabled = (typeof data.dailyMilestoneEnabled === "boolean")
         ? data.dailyMilestoneEnabled
         : DEFAULT_DAILY_MILESTONE_ENABLED;
+    const softBrakeEnabled = (typeof data.softBrakeEnabled === "boolean")
+        ? data.softBrakeEnabled
+        : DEFAULT_SOFT_BRAKE_ENABLED;
+    const softBrakeMultipliers = normalizeSoftBrakeMultipliers(data.softBrakeMultipliers);
+    const softBrakeMinUnlocked = (data.softBrakeMinUnlocked !== undefined && data.softBrakeMinUnlocked !== null && Number.isFinite(Number(data.softBrakeMinUnlocked)))
+        ? Math.max(0, Math.min(20, Math.floor(Number(data.softBrakeMinUnlocked))))
+        : SOFT_BRAKE_MIN_UNLOCKED_GUARD;
+    const dailyNewPityEnabled = (typeof data.dailyNewPityEnabled === "boolean")
+        ? data.dailyNewPityEnabled
+        : DEFAULT_DAILY_NEW_PITY_ENABLED;
+    const dailyNewPityStartHour = Number.isFinite(Number(data.dailyNewPityStartHour))
+        ? Number(data.dailyNewPityStartHour)
+        : DEFAULT_DAILY_NEW_PITY_START_HOUR;
+    const dailyNewPityMaxWindow = Number.isFinite(Number(data.dailyNewPityMaxWindow))
+        ? Number(data.dailyNewPityMaxWindow)
+        : DEFAULT_DAILY_NEW_PITY_MAX_WINDOW;
+    const lastCardPityDays = Number.isFinite(Number(data.lastCardPityDays))
+        ? Number(data.lastCardPityDays)
+        : DEFAULT_LAST_CARD_PITY_DAYS;
+
+    const normTodayNewPools = createEmptyPoolBoolMap();
+    const normTodayNewCount = createEmptyPoolNumMap();
+    const normSlotNewCount = createEmptyPoolNumMap();
+    const normLastNewDate = createEmptyPoolStrMap();
+
+    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(pid => {
+        if (data.todayNewPools && data.todayNewPools[pid]) normTodayNewPools[pid] = true;
+        if (data.todayNewCountByPool && Number.isFinite(Number(data.todayNewCountByPool[pid]))) {
+            normTodayNewCount[pid] = Math.max(0, Math.floor(Number(data.todayNewCountByPool[pid])));
+        }
+        if (data.slotNewCountByPool && Number.isFinite(Number(data.slotNewCountByPool[pid]))) {
+            normSlotNewCount[pid] = Math.max(0, Math.floor(Number(data.slotNewCountByPool[pid])));
+        }
+        if (data.lastNewDateByPool && data.lastNewDateByPool[pid]) {
+            normLastNewDate[pid] = normalizeDateStr(data.lastNewDateByPool[pid]);
+        }
+
+        // 由 dexByPool 補齊 lastNewDate 與 todayNewCount（相容舊後端或快取）
+        const pDex = normDexByPool[pid] || {};
+        const keys = Object.keys(pDex);
+        let dexTodayCnt = 0;
+        for (let i = 0; i < keys.length; i++) {
+            const rec = pDex[keys[i]];
+            if (!rec || !rec.pulledDate) continue;
+            const pd = normalizeDateStr(rec.pulledDate);
+            if (pd && (!normLastNewDate[pid] || pd > normLastNewDate[pid])) {
+                normLastNewDate[pid] = pd;
+            }
+            if (pd === normDate) {
+                dexTodayCnt++;
+                normTodayNewPools[pid] = true;
+            }
+        }
+        if (dexTodayCnt > normTodayNewCount[pid]) {
+            normTodayNewCount[pid] = dexTodayCnt;
+        }
+    });
+
+    // 若後端未帶 slotNewCountByPool，由今日 logs 與 dexByPool 本地推算本時段各池已開出的 NEW 張數
+    if (!data.slotNewCountByPool || typeof data.slotNewCountByPool !== "object") {
+        const seenCombo = new Set();
+        for (let i = normLogs.length - 1; i >= 0; i--) {
+            const lg = normLogs[i];
+            if (!lg || !lg.cardId) continue;
+            const lp = normalizePoolId(lg.poolId);
+            const rec = findDexRecord(normDexByPool[lp] || {}, lg.cardId);
+            const key = `${lp}::${lg.cardId}`;
+            if (rec && normalizeDateStr(rec.pulledDate) === normDate && !seenCombo.has(key)) {
+                seenCombo.add(key);
+                if (lg.slotKey === activeSlotKey) {
+                    normSlotNewCount[lp] = (normSlotNewCount[lp] || 0) + 1;
+                }
+            }
+        }
+    }
     const pool2Enabled = (typeof data.pool2Enabled === "boolean")
         ? data.pool2Enabled
         : DEFAULT_POOL2_ENABLED;
@@ -1953,6 +2148,17 @@ function applyServerState(data) {
         bonusByMember: normBonus,
         recycleByMember: normRecycle,
         dailyMilestoneEnabled: dailyMilestoneEnabled,
+        softBrakeEnabled: softBrakeEnabled,
+        softBrakeMultipliers: softBrakeMultipliers,
+        softBrakeMinUnlocked: softBrakeMinUnlocked,
+        dailyNewPityEnabled: dailyNewPityEnabled,
+        dailyNewPityStartHour: dailyNewPityStartHour,
+        dailyNewPityMaxWindow: dailyNewPityMaxWindow,
+        lastCardPityDays: lastCardPityDays,
+        todayNewPools: normTodayNewPools,
+        todayNewCountByPool: normTodayNewCount,
+        slotNewCountByPool: normSlotNewCount,
+        lastNewDateByPool: normLastNewDate,
         pool2Enabled: pool2Enabled,
         pool3Enabled: pool3Enabled,
         pool4Enabled: pool4Enabled,
@@ -2176,13 +2382,25 @@ function applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, tod
             pulledBy: nick,
             pulledDate: today
         };
+        if (!cloudState.todayNewPools) cloudState.todayNewPools = createEmptyPoolBoolMap();
+        if (!cloudState.todayNewCountByPool) cloudState.todayNewCountByPool = createEmptyPoolNumMap();
+        if (!cloudState.slotNewCountByPool) cloudState.slotNewCountByPool = createEmptyPoolNumMap();
+        if (!cloudState.lastNewDateByPool) cloudState.lastNewDateByPool = createEmptyPoolStrMap();
+        cloudState.todayNewPools[targetPoolId] = true;
+        cloudState.todayNewCountByPool[targetPoolId] = (cloudState.todayNewCountByPool[targetPoolId] || 0) + 1;
+        cloudState.slotNewCountByPool[targetPoolId] = (cloudState.slotNewCountByPool[targetPoolId] || 0) + 1;
+        cloudState.lastNewDateByPool[targetPoolId] = today;
     }
 
     saveLocalDailyLock(cloudState);
     return { usedExtra, wasAlreadyUnlocked, activeAfter };
 }
 
-function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts) {
+function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts, options = {}) {
+    const pityCard = options && options.pityCard ? options.pityCard : null;
+    const unownedCount = options && Number.isFinite(Number(options.unownedCount))
+        ? Math.max(0, Math.floor(Number(options.unownedCount)))
+        : 0;
     const payload = {
         member: nick,
         cardId: chosen.id,
@@ -2194,31 +2412,40 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
         clientTime: nowParts.time,
         ip: cachedClientIp || ""
     };
+    if (pityCard && pityCard.id) {
+        payload.pityCardId = pityCard.id;
+        payload.pityCardName = pityCard.name || pityCard.id;
+        payload.unownedCount = unownedCount;
+    }
     enqueuePendingSummon(payload);
 
-    sendSummonKeepalive(payload).then(resData => {
-        if (!resData) return;
-        if (resData.ok || resData.alreadyPulled) {
+    return sendSummonKeepalive(payload).then(resData => {
+        if (!resData) return null;
+        if (resData.ok || resData.alreadyPulled || resData.poolDisabled) {
             removePendingSummon(pullKey);
         }
         if (resData.poolDisabled) {
             if (resData.state) applyServerState(resData.state);
-            showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
-            if (!isSummoning && !dragState) {
-                activePoolId = "pool1";
-                dexModalPoolId = "pool1";
-                applyPoolTheme("pool1");
-                refreshUI();
+            if (!options || !options.deferConflictUi) {
+                showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
+                if (!isSummoning && !dragState) {
+                    activePoolId = "pool1";
+                    dexModalPoolId = "pool1";
+                    applyPoolTheme("pool1");
+                    refreshUI();
+                }
             }
-            return;
+            return resData;
         }
         if (resData.alreadyPulled) {
             if (resData.state) applyServerState(resData.state);
-            const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
-            const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
-            showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingName}】，${nextResetText} 重置`, 3600);
-            if (!isSummoning && !dragState) refreshUI();
-            return;
+            if (!options || !options.deferConflictUi) {
+                const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
+                const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
+                showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingName}】，${nextResetText} 重置`, 3600);
+                if (!isSummoning && !dragState) refreshUI();
+            }
+            return resData;
         }
         if (resData.ok && resData.state) {
             applyServerState(resData.state);
@@ -2253,7 +2480,8 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
         if (resData.dailyBonusGranted) {
             showToast("🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）", 3800);
         }
-    }).catch(() => {});
+        return resData;
+    }).catch(() => null);
 }
 
 async function postCloudGachaSummon(member, card, forceExtra = false, poolId = activePoolId) {
@@ -2673,17 +2901,300 @@ async function loadAllMembersStateOnInit(forceFresh = false) {
     }
 }
 
+function getSlotNewCountForPool(poolId = activePoolId) {
+    const pid = normalizePoolId(poolId);
+    const activeSlotKey = getActiveSlotInfo().slotKey;
+    if (cloudState && cloudState.slotKey === activeSlotKey && cloudState.slotNewCountByPool) {
+        const cnt = Math.floor(Number(cloudState.slotNewCountByPool[pid] || 0));
+        if (Number.isFinite(cnt) && cnt >= 0) return cnt;
+    }
+    return 0;
+}
+
+// 無感控速：計算本時段該池的未解鎖卡平滑係數（倍率與開池保護皆由試算表管理選單即時同步，跨時段自動歸零）
+function getSoftBrakeUnownedMultiplier(poolId = activePoolId) {
+    const enabled = (cloudState && typeof cloudState.softBrakeEnabled === "boolean")
+        ? cloudState.softBrakeEnabled
+        : DEFAULT_SOFT_BRAKE_ENABLED;
+    if (!enabled) return 1.0;
+
+    const minGuard = (cloudState && cloudState.softBrakeMinUnlocked !== undefined && cloudState.softBrakeMinUnlocked !== null && Number.isFinite(Number(cloudState.softBrakeMinUnlocked)))
+        ? Math.max(0, Math.min(20, Math.floor(Number(cloudState.softBrakeMinUnlocked))))
+        : SOFT_BRAKE_MIN_UNLOCKED_GUARD;
+
+    if (minGuard > 0) {
+        const pool = getDrawableCards(poolId);
+        const dexObj = getPoolDex(poolId);
+        let unlockedDrawableCount = 0;
+        for (let i = 0; i < pool.length; i++) {
+            if (findDexRecord(dexObj, pool[i].id)) unlockedDrawableCount++;
+        }
+        if (unlockedDrawableCount < minGuard) return 1.0;
+    }
+
+    const mults = (cloudState && Array.isArray(cloudState.softBrakeMultipliers) && cloudState.softBrakeMultipliers.length >= 2)
+        ? cloudState.softBrakeMultipliers
+        : SOFT_BRAKE_SLOT_MULTIPLIERS;
+    const slotNewCnt = getSlotNewCountForPool(poolId);
+    const idx = Math.max(0, Math.min(mults.length - 1, slotNewCnt));
+    const val = Number(mults[idx]);
+    return (Number.isFinite(val) && val > 0 && val <= 1) ? val : 1.0;
+}
+
 function pickWeightedCard(poolId = activePoolId) {
     const pool = getDrawableCards(poolId);
     if (pool.length === 0) return null;
-    const total = pool.reduce((sum, c) => sum + Number(c.weight), 0);
+    const dexObj = getPoolDex(poolId);
+    const unownedMult = getSoftBrakeUnownedMultiplier(poolId);
+
+    const effWeights = pool.map(c => {
+        const baseW = Number(c.weight);
+        const isUnlocked = Boolean(findDexRecord(dexObj, c.id));
+        return isUnlocked ? baseW : (baseW * unownedMult);
+    });
+    const total = effWeights.reduce((sum, w) => sum + w, 0);
+    if (total <= 0) return pool[pool.length - 1];
+
     let r = Math.random() * total;
-    for (const c of pool) {
+    for (let i = 0; i < pool.length; i++) {
+        const w = effWeights[i];
+        if (r < w) return pool[i];
+        r -= w;
+    }
+    return pool[pool.length - 1];
+}
+
+function findCardByIdInPool(poolId, cardId) {
+    const cleanId = String(cardId || "").trim();
+    if (!cleanId) return null;
+    const cards = getPoolCards(poolId);
+    if (!Array.isArray(cards)) return null;
+    for (const c of cards) {
+        if (c && String(c.id || "").trim() === cleanId) return c;
+    }
+    return null;
+}
+
+function getUnownedDrawableCards(poolId = activePoolId) {
+    const pool = getDrawableCards(poolId);
+    if (pool.length === 0) return [];
+    const dexObj = getPoolDex(poolId);
+    return pool.filter(c => c && !findDexRecord(dexObj, c.id));
+}
+
+function pickWeightedUnownedCard(poolId = activePoolId) {
+    const unowned = getUnownedDrawableCards(poolId);
+    if (unowned.length === 0) return null;
+    const total = unowned.reduce((sum, c) => sum + Number(c.weight), 0);
+    let r = Math.random() * total;
+    for (const c of unowned) {
         const w = Number(c.weight);
         if (r < w) return c;
         r -= w;
     }
-    return pool[pool.length - 1];
+    return unowned[unowned.length - 1];
+}
+
+function diffCalendarDaysLocal(earlierStr, laterStr) {
+    const m1 = String(earlierStr || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const m2 = String(laterStr || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m1 || !m2) return 1;
+    const t1 = Date.UTC(Number(m1[1]), Number(m1[2]) - 1, Number(m1[3]));
+    const t2 = Date.UTC(Number(m2[1]), Number(m2[2]) - 1, Number(m2[3]));
+    return Math.max(0, Math.round((t2 - t1) / 86400000));
+}
+
+function getRequiredDryDaysForRemainingLocal(remainingUnownedCount) {
+    const rem = Math.max(0, Math.floor(Number(remainingUnownedCount) || 0));
+    if (rem <= 0) return 0;
+    const lastDays = (cloudState && Number.isFinite(Number(cloudState.lastCardPityDays)))
+        ? Number(cloudState.lastCardPityDays)
+        : DEFAULT_LAST_CARD_PITY_DAYS;
+    if (rem === 1) return Math.max(0, Math.floor(lastDays));
+    if (rem <= 3) return 2;
+    return 1;
+}
+
+function getLastNewDateForPool(poolId = activePoolId) {
+    const pid = normalizePoolId(poolId);
+    let latest = (cloudState && cloudState.lastNewDateByPool && cloudState.lastNewDateByPool[pid])
+        ? normalizeDateStr(cloudState.lastNewDateByPool[pid])
+        : "";
+    const dexObj = getPoolDex(pid);
+    if (dexObj && typeof dexObj === "object") {
+        const keys = Object.keys(dexObj);
+        for (let i = 0; i < keys.length; i++) {
+            const rec = dexObj[keys[i]];
+            if (rec && rec.pulledDate) {
+                const pd = normalizeDateStr(rec.pulledDate);
+                if (pd && (!latest || pd > latest)) latest = pd;
+            }
+        }
+    }
+    return latest;
+}
+
+function hasPoolUnlockedNewToday(poolId = activePoolId, todayStr = getTodayKey()) {
+    const pid = normalizePoolId(poolId);
+    const cleanToday = normalizeDateStr(todayStr) || getTodayKey();
+    if (
+        cloudState &&
+        normalizeDateStr(cloudState.date) === cleanToday &&
+        cloudState.todayNewPools &&
+        cloudState.todayNewPools[pid] === true
+    ) {
+        return true;
+    }
+    return getLastNewDateForPool(pid) === cleanToday;
+}
+
+// 評估是否進入「20:00 階梯式保底裁決」路徑（未達階梯乾燥天數時完全不需等待後端裁決，維持零延遲秒揭曉）
+function evaluateDailyNewPityContext(targetPoolId, chosen, todayStr) {
+    const enabled = (cloudState && typeof cloudState.dailyNewPityEnabled === "boolean")
+        ? cloudState.dailyNewPityEnabled
+        : DEFAULT_DAILY_NEW_PITY_ENABLED;
+    const startHour = (cloudState && Number.isFinite(Number(cloudState.dailyNewPityStartHour)))
+        ? Number(cloudState.dailyNewPityStartHour)
+        : DEFAULT_DAILY_NEW_PITY_START_HOUR;
+    const curHour = getTaipeiNowParts().hour;
+    const chosenAlreadyUnlocked = Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
+
+    if (!enabled || curHour < startHour || !chosenAlreadyUnlocked || hasPoolUnlockedNewToday(targetPoolId, todayStr)) {
+        return { needArbiter: false, pityCandidate: null, unownedCount: 0, chosenAlreadyUnlocked };
+    }
+
+    const unownedList = getUnownedDrawableCards(targetPoolId);
+    const unownedCount = unownedList.length;
+    if (unownedCount === 0) {
+        return { needArbiter: false, pityCandidate: null, unownedCount: 0, chosenAlreadyUnlocked };
+    }
+
+    const reqDryDays = getRequiredDryDaysForRemainingLocal(unownedCount);
+    const lastNewDate = getLastNewDateForPool(targetPoolId);
+    const actualDryDays = lastNewDate ? diffCalendarDaysLocal(lastNewDate, todayStr) : 1;
+    if (reqDryDays <= 0 || actualDryDays < reqDryDays) {
+        return { needArbiter: false, pityCandidate: null, unownedCount, chosenAlreadyUnlocked };
+    }
+
+    const pityCandidate = pickWeightedUnownedCard(targetPoolId);
+    if (!pityCandidate) {
+        return { needArbiter: false, pityCandidate: null, unownedCount: 0, chosenAlreadyUnlocked };
+    }
+    return { needArbiter: true, pityCandidate, unownedCount, chosenAlreadyUnlocked };
+}
+
+function preloadCardImageOrientation(card) {
+    let orientation = "";
+    if (card && card.img && card.img.trim()) {
+        const preImg = new Image();
+        preImg.onload = function() {
+            if (preImg.naturalWidth > preImg.naturalHeight * 1.05) orientation = "is-landscape";
+            else if (preImg.naturalHeight > preImg.naturalWidth * 1.05) orientation = "is-portrait";
+            else orientation = "is-square";
+        };
+        preImg.src = `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}`;
+    }
+    return () => orientation;
+}
+
+// 統一解析 20:00 階梯保底裁決結果（於開卡動畫蓄力期間並行完成，零穿幫、零卡頓）
+async function resolveSummonWithDailyNewPity(nick, chosen, targetPoolId, plannedMode, forceExtra, pullKey, today, nowParts, waitMs) {
+    const pityCtx = evaluateDailyNewPityContext(targetPoolId, chosen, today);
+    const getChosenOrient = preloadCardImageOrientation(chosen);
+    const getPityOrient = pityCtx.pityCandidate ? preloadCardImageOrientation(pityCtx.pityCandidate) : (() => "");
+
+    const isNewPreview = (() => {
+        try {
+            const p = new URLSearchParams(window.location.search).get("testNewFx");
+            return p === "1" || p === "true";
+        } catch (e) {
+            return false;
+        }
+    })();
+
+    if (!pityCtx.needArbiter) {
+        const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
+        syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
+        const isNewUnlock = isNewPreview || (!wasAlreadyUnlocked);
+        const animWait = typeof waitMs === "function" ? waitMs(isNewUnlock) : waitMs;
+        await new Promise(resolve => setTimeout(resolve, animWait));
+        return {
+            aborted: false,
+            card: chosen,
+            orientation: getChosenOrient(),
+            isNewUnlock: isNewUnlock,
+            pityTriggered: false
+        };
+    }
+
+    const arbiterPromise = syncSummonInBackground(
+        nick,
+        chosen,
+        targetPoolId,
+        forceExtra,
+        pullKey,
+        today,
+        nowParts,
+        { pityCard: pityCtx.pityCandidate, unownedCount: pityCtx.unownedCount, deferConflictUi: true }
+    );
+    const baseAnimWait = typeof waitMs === "function" ? waitMs(false) : waitMs;
+    const maxArbiterWait = Math.max(baseAnimWait, 3200);
+    const racedArbiter = Promise.race([
+        arbiterPromise,
+        new Promise(resolve => setTimeout(() => resolve(null), maxArbiterWait))
+    ]);
+
+    const [resData] = await Promise.all([
+        racedArbiter,
+        new Promise(resolve => setTimeout(resolve, baseAnimWait))
+    ]);
+
+    if (resData && (resData.poolDisabled || resData.alreadyPulled)) {
+        if (resData.poolDisabled) {
+            showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
+            activePoolId = "pool1";
+            dexModalPoolId = "pool1";
+            applyPoolTheme("pool1");
+        } else if (resData.alreadyPulled) {
+            const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
+            const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
+            showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingName}】，${nextResetText} 重置`, 3600);
+        }
+        return { aborted: true };
+    }
+
+    let finalCard = chosen;
+    let finalOrient = getChosenOrient();
+    let isNewUnlock = isNewPreview;
+    let pityTriggered = false;
+
+    if (resData && resData.ok) {
+        if (resData.pityTriggered) {
+            pityTriggered = true;
+            const resolvedCard = findCardByIdInPool(targetPoolId, resData.finalCardId) || pityCtx.pityCandidate;
+            if (resolvedCard) {
+                finalCard = resolvedCard;
+                finalOrient = (resolvedCard.id === pityCtx.pityCandidate.id) ? getPityOrient() : "";
+            }
+            isNewUnlock = true;
+        } else {
+            isNewUnlock = isNewPreview || Boolean(resData.isNewUnlock);
+        }
+        if (resData.usedSource !== "額外獲得") {
+            saveDevicePullRecordToday(nick, finalCard.name);
+        }
+    } else {
+        const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
+        isNewUnlock = isNewPreview || (!wasAlreadyUnlocked);
+    }
+
+    return {
+        aborted: false,
+        card: finalCard,
+        orientation: finalOrient,
+        isNewUnlock: isNewUnlock,
+        pityTriggered: pityTriggered
+    };
 }
 
 function populateMemberSelect() {
@@ -5000,33 +5511,23 @@ async function completeXmasGiftSummon(nick) {
     const nowParts = getTaipeiNowParts();
     const pullKey = `${nick}_${targetPoolId}_${chosen.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-    let preloadedOrientation = "";
-    if (chosen && chosen.img && chosen.img.trim()) {
-        const preImg = new Image();
-        preImg.onload = function() {
-            if (preImg.naturalWidth > preImg.naturalHeight * 1.05) preloadedOrientation = "is-landscape";
-            else if (preImg.naturalHeight > preImg.naturalWidth * 1.05) preloadedOrientation = "is-portrait";
-            else preloadedOrientation = "is-square";
-        };
-        preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
+    const initChosenNew = !Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
+    XMAS_GIFTBOX_ENGINE.playOpenSequence(initChosenNew);
+
+    const resolved = await resolveSummonWithDailyNewPity(
+        nick, chosen, targetPoolId, plannedMode, forceExtra, pullKey, today, nowParts,
+        (isNew) => isNew ? 2750 : 2450
+    );
+    if (resolved.aborted) {
+        isSummoning = false;
+        mountGrandGate();
+        refreshUI();
+        return;
     }
 
-    const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
-    syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
-
-    const _isNewPreview = (() => {
-        try {
-            const p = new URLSearchParams(window.location.search).get("testNewFx");
-            return p === "1" || p === "true";
-        } catch (e) {
-            return false;
-        }
-    })();
-    const isNewUnlock = _isNewPreview || (!wasAlreadyUnlocked);
-
-    XMAS_GIFTBOX_ENGINE.playOpenSequence(isNewUnlock);
-
-    await new Promise(resolve => setTimeout(resolve, isNewUnlock ? 2750 : 2450));
+    const finalChosen = resolved.card;
+    const preloadedOrientation = resolved.orientation;
+    const isNewUnlock = resolved.isNewUnlock;
 
     XMAS_GIFTBOX_ENGINE.playClimaxFlip(isNewUnlock);
 
@@ -5034,17 +5535,17 @@ async function completeXmasGiftSummon(nick) {
         const meterWrap = document.getElementById('pullMeterWrap');
         if (meterWrap) meterWrap.style.display = 'none';
 
-        renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
+        renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock);
         isSummoning = false;
         justRevealed = true;
         refreshUI();
         if (titleEl) {
             titleEl.textContent = isNewUnlock
-                ? `❄️ NEW 解鎖！【${nick}】在星霜童話夜發現了【${chosen.name}】！`
-                : `🎄 【${nick}】拆開聖誕禮物箱獲得了【${chosen.name}】！`;
+                ? `❄️ NEW 解鎖！【${nick}】在星霜童話夜發現了【${finalChosen.name}】！`
+                : `🎄 【${nick}】拆開聖誕禮物箱獲得了【${finalChosen.name}】！`;
         }
         if (isNewUnlock) {
-            showToast(`❄️ 恭喜【${nick}】解鎖聖誕限定全新圖鑑【${chosen.name}】！`, 3400);
+            showToast(`❄️ 恭喜【${nick}】解鎖聖誕限定全新圖鑑【${finalChosen.name}】！`, 3400);
         }
     }, 420);
 }
@@ -5110,34 +5611,21 @@ async function completePackTearSummon(nick) {
     const nowParts = getTaipeiNowParts();
     const pullKey = `${nick}_${targetPoolId}_${chosen.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-    let preloadedOrientation = "";
-    if (chosen && chosen.img && chosen.img.trim()) {
-        const preImg = new Image();
-        preImg.onload = function() {
-            if (preImg.naturalWidth > preImg.naturalHeight * 1.05) preloadedOrientation = "is-landscape";
-            else if (preImg.naturalHeight > preImg.naturalWidth * 1.05) preloadedOrientation = "is-portrait";
-            else preloadedOrientation = "is-square";
-        };
-        preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
+    // 整體表演時間統一 5000ms（一般卡：4530 + 240 + 230；新卡：4310 + 420 + 270）
+    const resolved = await resolveSummonWithDailyNewPity(
+        nick, chosen, targetPoolId, plannedMode, forceExtra, pullKey, today, nowParts,
+        (isNew) => isNew ? 4310 : 4530
+    );
+    if (resolved.aborted) {
+        isSummoning = false;
+        mountGrandGate();
+        refreshUI();
+        return;
     }
 
-    const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
-    syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
-
-    const _isNewPreview = (() => {
-        try {
-            const p = new URLSearchParams(window.location.search).get("testNewFx");
-            return p === "1" || p === "true";
-        } catch (e) {
-            return false;
-        }
-    })();
-    const isNewUnlock = _isNewPreview || (!wasAlreadyUnlocked);
-    // 整體表演時間統一 5000ms（一般卡：4530 + 240 + 230；新卡：4310 + 420 + 270）
-    const totalChargeWait = isNewUnlock ? 4310 : 4530;
-    await new Promise(resolve => setTimeout(resolve, totalChargeWait));
-
-
+    const finalChosen = resolved.card;
+    const preloadedOrientation = resolved.orientation;
+    const isNewUnlock = resolved.isNewUnlock;
 
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) {
@@ -5167,17 +5655,17 @@ async function completePackTearSummon(nick) {
                 }
             }
 
-            renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
+            renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock);
             isSummoning = false;
             justRevealed = true;
             refreshUI();
             if (titleEl) {
                 titleEl.textContent = isNewUnlock
-                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${chosen.name}】！`
-                    : `🎉 【${nick}】拆包獲得了【${chosen.name}】！`;
+                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${finalChosen.name}】！`
+                    : `🎉 【${nick}】拆包獲得了【${finalChosen.name}】！`;
             }
             if (isNewUnlock) {
-                showToast(`🌟 恭喜【${nick}】解鎖第四彈全新圖鑑【${chosen.name}】！`, 3400);
+                showToast(`🌟 恭喜【${nick}】解鎖第四彈全新圖鑑【${finalChosen.name}】！`, 3400);
             }
 
             if (flash) {
@@ -5247,34 +5735,21 @@ async function completeSingleCardSummon(nick) {
     const nowParts = getTaipeiNowParts();
     const pullKey = `${nick}_${targetPoolId}_${chosen.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-    let preloadedOrientation = "";
-    if (chosen && chosen.img && chosen.img.trim()) {
-        const preImg = new Image();
-        preImg.onload = function() {
-            if (preImg.naturalWidth > preImg.naturalHeight * 1.05) preloadedOrientation = "is-landscape";
-            else if (preImg.naturalHeight > preImg.naturalWidth * 1.05) preloadedOrientation = "is-portrait";
-            else preloadedOrientation = "is-square";
-        };
-        preImg.src = `${encodeRepoPath(chosen.img)}?v=${GACHA_CARD_VER}`;
+    // 整體表演時間統一 5000ms（一般卡：4530 + 240 + 230；新卡：4310 + 420 + 270）
+    const resolved = await resolveSummonWithDailyNewPity(
+        nick, chosen, targetPoolId, plannedMode, forceExtra, pullKey, today, nowParts,
+        (isNew) => isNew ? 4310 : 4530
+    );
+    if (resolved.aborted) {
+        isSummoning = false;
+        mountGrandGate();
+        refreshUI();
+        return;
     }
 
-    const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
-    syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
-
-    const _isNewPreview = (() => {
-        try {
-            const p = new URLSearchParams(window.location.search).get("testNewFx");
-            return p === "1" || p === "true";
-        } catch (e) {
-            return false;
-        }
-    })();
-    const isNewUnlock = _isNewPreview || (!wasAlreadyUnlocked);
-    // 整體表演時間統一 5000ms（一般卡：4530 + 240 + 230；新卡：4310 + 420 + 270）
-    const totalChargeWait = isNewUnlock ? 4310 : 4530;
-    await new Promise(resolve => setTimeout(resolve, totalChargeWait));
-
-
+    const finalChosen = resolved.card;
+    const preloadedOrientation = resolved.orientation;
+    const isNewUnlock = resolved.isNewUnlock;
 
     const chargeWrap = document.getElementById('chargeCardWrap');
     if (chargeWrap) {
@@ -5302,17 +5777,17 @@ async function completeSingleCardSummon(nick) {
                 }
             }
 
-            renderCardReveal(chosen, nick, preloadedOrientation, isNewUnlock);
+            renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock);
             isSummoning = false;
             justRevealed = true;
             refreshUI();
             if (titleEl) {
                 titleEl.textContent = isNewUnlock
-                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${chosen.name}】！`
-                    : `🎉 【${nick}】抽中了【${chosen.name}】！`;
+                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${finalChosen.name}】！`
+                    : `🎉 【${nick}】抽中了【${finalChosen.name}】！`;
             }
             if (isNewUnlock) {
-                showToast(`🌟 恭喜【${nick}】解鎖全新圖鑑【${chosen.name}】！`, 3400);
+                showToast(`🌟 恭喜【${nick}】解鎖全新圖鑑【${finalChosen.name}】！`, 3400);
             }
 
             if (flash) {
