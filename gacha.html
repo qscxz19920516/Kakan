@@ -555,18 +555,26 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .pool-switcher.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pool-switcher.cols-5 .pool-tab{grid-column:span 1;padding:7px 6px;font-size:.74rem;gap:4px}
     .pool-switcher.cols-5 .pool-tab[data-pool="pool4"]{grid-column:span 1}
-    .pool-switcher.cols-5 .pool-tab[data-pool="pool5"]{grid-column:1/-1;font-size:.78rem}
+    .pool-switcher.cols-5 .pool-tab[data-pool="pool5"],.pool-switcher.cols-5 .pool-tab[data-pool="xmas"]{grid-column:1/-1;font-size:.78rem}
     .dex-pool-tabs.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dex-pool-tabs.cols-5 .dex-pool-tab{grid-column:span 1;padding:6px 6px;font-size:.73rem}
     .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"]{grid-column:span 1}
-    .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"]{grid-column:1/-1;font-size:.77rem}
+    .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="xmas"]{grid-column:1/-1;font-size:.77rem}
+    .pool-switcher.cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pool-switcher.cols-6 .pool-tab{grid-column:span 1;padding:7px 6px;font-size:.74rem;gap:4px}
+    .dex-pool-tabs.cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dex-pool-tabs.cols-6 .dex-pool-tab{grid-column:span 1;padding:6px 6px;font-size:.73rem}
     .xmas-box-root{width:272px;height:272px}
     .xmas-card-riser{width:142px}
 }
 
-/* 第五彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
+/* 聖誕特殊彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261227_v05") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+<<<<<<< HEAD
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261228_v05") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+=======
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261228_v04") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -622,15 +630,134 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 
 .pool-switcher.cols-5{grid-template-columns:repeat(6,minmax(0,1fr));max-width:700px}
 .pool-switcher.cols-5 .pool-tab{grid-column:span 2}
-.pool-switcher.cols-5 .pool-tab[data-pool="pool4"],.pool-switcher.cols-5 .pool-tab[data-pool="pool5"]{grid-column:span 3}
-.pool-tab.active[data-pool="pool5"]{background:linear-gradient(135deg,#9f1239 0%,#6b1839 55%,#1e3a8a 100%);border-color:#fde68a;color:#fffbeb;box-shadow:0 4px 16px rgba(159,18,57,.52),0 0 14px rgba(186,230,253,.26)}
-.pool-tab[data-pool="pool5"] .pool-tab-badge{background:rgba(159,18,57,.45);border-color:rgba(253,230,138,.55);color:#fef3c7}
-.pool-tab.active[data-pool="pool5"] .pool-tab-badge{background:rgba(253,230,138,.24);border-color:#fde68a;color:#fffbeb}
+.pool-switcher.cols-5 .pool-tab[data-pool="pool4"],.pool-switcher.cols-5 .pool-tab[data-pool="pool5"],.pool-switcher.cols-5 .pool-tab[data-pool="xmas"]{grid-column:span 3}
+.pool-tab.active[data-pool="xmas"]{background:linear-gradient(135deg,#9f1239 0%,#6b1839 55%,#1e3a8a 100%);border-color:#fde68a;color:#fffbeb;box-shadow:0 4px 16px rgba(159,18,57,.52),0 0 14px rgba(186,230,253,.26)}
+.pool-tab[data-pool="xmas"] .pool-tab-badge{background:rgba(159,18,57,.45);border-color:rgba(253,230,138,.55);color:#fef3c7}
+.pool-tab.active[data-pool="xmas"] .pool-tab-badge{background:rgba(253,230,138,.24);border-color:#fde68a;color:#fffbeb}
 .dex-pool-tabs.cols-5{grid-template-columns:repeat(6,minmax(0,1fr))}
 .dex-pool-tabs.cols-5 .dex-pool-tab{grid-column:span 2}
-.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"]{grid-column:span 3}
-.dex-pool-tab.active[data-pool="pool5"]{background:linear-gradient(135deg,#9f1239,#1e3a8a);border-color:#fde68a;color:#fffbeb}
-.log-pool-tag.pool5{background:rgba(159,18,57,.32);border:1px solid rgba(253,230,138,.72);color:#fef3c7}
+.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="xmas"]{grid-column:span 3}
+.dex-pool-tab.active[data-pool="xmas"]{background:linear-gradient(135deg,#9f1239,#1e3a8a);border-color:#fde68a;color:#fffbeb}
+.log-pool-tag.xmas{background:rgba(159,18,57,.32);border:1px solid rgba(253,230,138,.72);color:#fef3c7}
+
+/* 第五彈：花箋密語（暖陽野外野薔薇花原 × 奶油水彩花箋 × 珊瑚粉金；ID pool5）主題切換 (body.pool-floralletter) */
+body.pool-floralletter{background:#fdf6ee;color:#4a3338}
+<<<<<<< HEAD
+body.pool-floralletter::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,250,244,.34) 0%,rgba(255,247,238,.26) 45%,rgba(252,240,232,.46) 100%),radial-gradient(circle at 50% 24%,rgba(255,255,255,.32) 0%,rgba(255,228,216,.14) 50%,transparent 75%),url("花箋密語背景.jpg?v=20261228_v05") center center/cover no-repeat}
+=======
+body.pool-floralletter::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,250,244,.34) 0%,rgba(255,247,238,.26) 45%,rgba(252,240,232,.46) 100%),radial-gradient(circle at 50% 24%,rgba(255,255,255,.32) 0%,rgba(255,228,216,.14) 50%,transparent 75%),url("花箋密語背景.jpg?v=20261228_v04") center center/cover no-repeat}
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
+body.pool-floralletter .star-mote{width:11px !important;height:8px !important;border-radius:14px 0 14px 0;background:linear-gradient(135deg,#fff5f7 0%,#ffb7c5 55%,#f6c278 100%);box-shadow:0 2px 8px rgba(232,126,144,.36);animation-name:floralPetalDrift}
+@keyframes floralPetalDrift{0%{transform:translate3d(-12px,-10vh,0) rotate(0deg) scale(.75);opacity:0}14%{opacity:.92}50%{transform:translate3d(26px,46vh,0) rotate(160deg) scale(1);opacity:.88}86%{opacity:.78}100%{transform:translate3d(-18px,106vh,0) rotate(330deg) scale(.85);opacity:0}}
+body.pool-floralletter .top-panel{background:rgba(255,251,246,.88);border-color:rgba(229,152,163,.62);box-shadow:0 10px 28px rgba(154,96,105,.16),inset 0 0 24px rgba(255,244,230,.65);color:#4a3338}
+body.pool-floralletter .panel-title{color:#a84158;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+body.pool-floralletter .shared-badge{background:linear-gradient(135deg,#ec7d92,#d99a4e);border:1px solid #fff3df;color:#fff;box-shadow:0 3px 10px rgba(226,120,140,.32)}
+body.pool-floralletter .redeem-open-btn{border-color:#e89aa8;background:linear-gradient(135deg,#fff0f3,#fff6e5);color:#a84158}
+body.pool-floralletter .redeem-open-btn:hover{background:linear-gradient(135deg,#eb768c,#e0a050);border-color:#fff;color:#fff}
+body.pool-floralletter .sync-pool-btn{border-color:#d8b384;background:rgba(255,255,255,.82);color:#7b5240}
+body.pool-floralletter .sync-pool-btn:hover:not(:disabled){background:#fff3e6;border-color:#c98a42;color:#a84158}
+body.pool-floralletter .member-select{border-color:#e2a2ad;background:#ffffff;color:#4a3338}
+body.pool-floralletter .member-select:focus{border-color:#d89b4c;box-shadow:0 0 0 3px rgba(232,154,168,.26)}
+body.pool-floralletter .quota-pill{border-color:#e7b6bf;background:#fff7f5;color:#7a4b55}
+body.pool-floralletter .quota-pill.ready{border-color:#5bb88a;color:#1d6f49;background:#ecfdf5}
+body.pool-floralletter .quota-pill.used{border-color:#e87d92;color:#b8334e;background:#fff1f4}
+body.pool-floralletter .quota-pill.completed{border-color:#dfb066;color:#935c14;background:#fff8e6}
+body.pool-floralletter .extra-draws-bar{border-color:#ebd0c4;background:rgba(255,247,242,.88);color:#6e4b52}
+body.pool-floralletter .extra-draws-bar.has-bonus{border-color:#e5a565;background:linear-gradient(135deg,#fff5eb,#fff0f4);box-shadow:0 4px 14px rgba(229,165,101,.2)}
+body.pool-floralletter .extra-draws-main{color:#9a4526}
+body.pool-floralletter .extra-draws-num{background:#ffe8cc;border-color:#e5a565;color:#9a4526}
+body.pool-floralletter .extra-draws-sub{color:#8c636b}
+body.pool-floralletter .recycle-points-pill{background:#fff0f3;border-color:#f0a8b8;color:#a84158}
+body.pool-floralletter .recycle-points-num{color:#c26a19}
+body.pool-floralletter .daily-milestone-chip{background:#fff7ed;border-color:#ecc49c;color:#8c5425}
+body.pool-floralletter .daily-milestone-chip.done{background:#ecfdf5;border-color:#6ee7b7;color:#166534}
+body.pool-floralletter .gacha-stage{background:linear-gradient(180deg,rgba(255,252,247,.88) 0%,rgba(255,244,240,.92) 100%);border-color:rgba(224,173,108,.75);box-shadow:0 16px 40px rgba(154,96,105,.2),inset 0 0 42px rgba(255,232,214,.48);backdrop-filter:blur(7px)}
+body.pool-floralletter .stage-sub{font-family:"Cormorant Garamond","Noto Serif TC",serif;color:#b06f49;letter-spacing:1.6px;font-weight:700}
+body.pool-floralletter .stage-title{font-family:"Noto Serif TC","Cormorant Garamond",serif;color:#8e3449;text-shadow:0 1px 10px rgba(255,255,255,.9)}
+body.pool-floralletter .seal-glow{background:radial-gradient(circle,rgba(255,204,153,.52) 0%,rgba(255,182,193,.34) 52%,transparent 74%)}
+body.pool-floralletter .grand-gate{border-color:#e0b068;background:radial-gradient(circle at 50% 38%,#fff8ee 0%,#f7dfd8 78%);box-shadow:0 16px 36px rgba(154,96,105,.32),0 0 26px rgba(255,212,158,.45),inset 0 0 24px rgba(255,255,255,.65)}
+body.pool-floralletter .grand-gate.dragging{border-color:#e87a90;box-shadow:0 18px 42px rgba(154,96,105,.38),0 0 34px rgba(255,196,142,.68),0 0 44px rgba(255,168,186,.45)}
+body.pool-floralletter .single-card-back{border-color:#dfae65;background:#fffaf2}
+body.pool-floralletter .gate-door.left{border-right-color:rgba(224,176,104,.75)}
+body.pool-floralletter .gate-door.right{border-left-color:rgba(224,176,104,.75)}
+body.pool-floralletter .drag-pill{background:rgba(255,250,245,.94);border-color:#e09aa8;color:#8e3449;box-shadow:0 6px 16px rgba(142,52,73,.22)}
+body.pool-floralletter .drag-arrow-stack{color:#d4637a;text-shadow:0 2px 6px rgba(255,255,255,.95)}
+body.pool-floralletter .drag-guide.is-coming-soon{background:radial-gradient(circle at 50% 50%,rgba(255,250,245,.52) 0%,rgba(248,226,220,.78) 100%)}
+body.pool-floralletter .soon-gate-box{background:rgba(255,252,248,.94);border-color:#e0b068;box-shadow:0 10px 26px rgba(142,52,73,.2)}
+body.pool-floralletter .soon-gate-title{color:#8e3449;text-shadow:none}
+body.pool-floralletter .soon-gate-tag{background:#fff0f3;border-color:#e89aa8;color:#a84158}
+body.pool-floralletter .soon-gate-sub{color:#7a555d}
+body.pool-floralletter .pull-meter-track{background:rgba(168,65,88,.12);border-color:rgba(224,173,108,.65)}
+body.pool-floralletter .pull-meter-fill{background:linear-gradient(90deg,#f28b9f,#f5c271,#88cfa0)}
+body.pool-floralletter .pull-meter-hint{color:#7a4551}
+body.pool-floralletter .magic-ring-outer{border-color:rgba(236,125,146,.88);box-shadow:0 0 26px rgba(242,139,159,.45),inset 0 0 20px rgba(245,194,113,.3)}
+body.pool-floralletter .magic-ring-inner{border-color:rgba(218,165,92,.9);box-shadow:0 0 22px rgba(245,194,113,.48),inset 0 0 18px rgba(136,207,160,.28)}
+body.pool-floralletter .charge-card-3d{border-color:#e0b068;background:#fffaf2;box-shadow:0 16px 34px rgba(142,52,73,.34),0 0 28px rgba(245,194,113,.52)}
+body.pool-floralletter .vortex-petal{background:linear-gradient(135deg,#fff5f7 0%,#ff9fb2 55%,#f6c87a 100%);box-shadow:0 0 10px rgba(242,139,159,.78)}
+body.pool-floralletter .new-sunburst-rays{background:repeating-conic-gradient(from 0deg,rgba(245,194,113,.32) 0deg 10deg,rgba(255,168,186,.22) 10deg 16deg,transparent 16deg 24deg)}
+body.pool-floralletter .new-unlock-banner{background:linear-gradient(135deg,#e56b84 0%,#e69e4d 58%,#66b888 100%);border-color:#fff8eb;color:#ffffff;box-shadow:0 4px 14px rgba(229,107,132,.42)}
+body.pool-floralletter .reveal-card{background:linear-gradient(180deg,#fffdf9 0%,#fff2ee 100%);border-color:#e0b068;box-shadow:0 16px 36px rgba(142,52,73,.26),0 0 26px rgba(245,194,113,.4)}
+body.pool-floralletter .reveal-card.is-new-unlock{border-color:#e69e4d;box-shadow:0 18px 40px rgba(142,52,73,.3),0 0 32px rgba(245,194,113,.62),0 0 54px rgba(242,139,159,.36)}
+body.pool-floralletter .reveal-img-wrap{background:radial-gradient(circle at 50% 42%,#fff6ee 0%,#f5e3dc 88%);border-color:rgba(224,176,104,.55)}
+body.pool-floralletter .reveal-name{font-family:"Noto Serif TC","Cormorant Garamond",serif;color:#8e3449}
+body.pool-floralletter .reveal-meta{color:#7c565e}
+body.pool-floralletter .reveal-meta.is-new-meta{color:#b86b1e}
+body.pool-floralletter .recycle-status-inline{background:#fff4ec;border-color:#e5b37c;color:#9a5219}
+body.pool-floralletter .reveal-extra-btn{border-color:#fff3df;background:linear-gradient(135deg,#e56b84,#df9a49);box-shadow:0 6px 18px rgba(229,107,132,.34)}
+body.pool-floralletter .log-card{background:rgba(255,251,246,.9);border-color:rgba(229,152,163,.54);box-shadow:0 8px 24px rgba(154,96,105,.14)}
+body.pool-floralletter .log-hd{border-bottom-color:rgba(229,152,163,.35)}
+body.pool-floralletter .log-title{color:#9a3a50}
+body.pool-floralletter .log-sub{color:#8c636b}
+body.pool-floralletter .log-item{background:rgba(255,244,240,.85);border-color:rgba(229,165,155,.38)}
+body.pool-floralletter .log-who{color:#9e531c}
+body.pool-floralletter .log-what{color:#8e3449}
+body.pool-floralletter .log-empty{color:#8c636b}
+body.pool-floralletter .dex-fab{background:linear-gradient(135deg,#eb768c,#df9a49);border-color:#fff5e4;color:#fff;box-shadow:0 8px 22px rgba(226,118,140,.42)}
+body.pool-floralletter .dex-dialog,body.pool-floralletter .redeem-dialog{background:#fffaf6;border-color:#e2a2ad;color:#4a3338}
+body.pool-floralletter .dex-hd{background:linear-gradient(135deg,#ffe7ec,#fff2df);border-bottom-color:#f0c4cc}
+body.pool-floralletter .dex-hd h3{color:#9a3a50}
+body.pool-floralletter .dex-close{border-color:#e2a2ad;background:#fff;color:#a84158}
+body.pool-floralletter .dex-close:hover{background:#e56b84;border-color:#e56b84;color:#fff}
+body.pool-floralletter .dex-pool-tabs{background:#fff2f0;border-bottom-color:#f0d2cc}
+body.pool-floralletter .dex-pool-tab{border-color:#e8c4be;background:#ffffff;color:#7a4b55}
+body.pool-floralletter .dex-summary{background:#fff6f2;color:#7a4b55;border-bottom-color:#f0d2cc}
+body.pool-floralletter .dex-slot{background:#ffffff;border-color:#edd3cd}
+body.pool-floralletter .dex-slot.unlocked{border-color:#e0b068;background:#fffaf2}
+body.pool-floralletter .dex-slot.unknown{border-color:#e8c4be;background:#fdf3f0}
+body.pool-floralletter .dex-thumb-wrap{background:radial-gradient(circle at 50% 40%,#fff6ef 0%,#f4dfd8 85%);border-color:#ecd1c9}
+body.pool-floralletter .dex-question-box{color:#d98899;text-shadow:none}
+body.pool-floralletter .dex-card-name{color:#4a3338}
+body.pool-floralletter .dex-card-name.locked-name{color:#b09096}
+body.pool-floralletter .dex-puller-tag{background:#fff0f3;color:#a84158;border-color:#f0b5c0}
+body.pool-floralletter .dex-puller-tag.locked-tag{background:#f7ebe8;color:#a88d92}
+body.pool-floralletter .redeem-member-line{background:#fff4f0;border-color:#f0c8c0;color:#6e4b52}
+body.pool-floralletter .redeem-member-line b{color:#a84158}
+body.pool-floralletter .redeem-input{border-color:#e2a2ad;background:#ffffff;color:#4a3338}
+body.pool-floralletter .redeem-hint{color:#8c636b}
+body.pool-floralletter .redeem-submit-btn{background:linear-gradient(135deg,#eb768c,#df9a49);border:1px solid #fff3df;box-shadow:0 6px 18px rgba(229,107,132,.32)}
+body.pool-floralletter .gacha-toast{background:rgba(255,250,246,.96);border-color:#e29aa8;color:#8e3449;box-shadow:0 10px 26px rgba(142,52,73,.22)}
+body.pool-floralletter .pool-switcher{background:rgba(255,245,240,.84);border-color:rgba(229,165,155,.55)}
+body.pool-floralletter .pool-tab{color:#7a4b55}
+body.pool-floralletter .pool-tab:hover{color:#8e3449;background:rgba(235,118,140,.12)}
+body.pool-floralletter .pool-tab-badge{background:rgba(168,65,88,.12);color:#7a4b55;border-color:rgba(229,152,163,.42)}
+
+.pool-switcher.cols-6{grid-template-columns:repeat(3,minmax(0,1fr));max-width:700px}
+.pool-switcher.cols-6 .pool-tab{grid-column:span 1}
+.pool-tab.active[data-pool="pool5"]{background:linear-gradient(135deg,#eb7a90 0%,#e5a55d 100%);border-color:#fff5df;color:#ffffff;box-shadow:0 4px 16px rgba(229,122,144,.42)}
+.pool-tab[data-pool="pool5"] .pool-tab-badge{background:rgba(235,122,144,.22);border-color:rgba(229,165,93,.62);color:#8e3449}
+body:not(.pool-floralletter) .pool-tab[data-pool="pool5"] .pool-tab-badge{color:#ffe4ec}
+.pool-tab.active[data-pool="pool5"] .pool-tab-badge{background:rgba(255,255,255,.26);border-color:#fff8eb;color:#ffffff}
+.dex-pool-tabs.cols-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dex-pool-tabs.cols-6 .dex-pool-tab{grid-column:span 1}
+.dex-pool-tab.active[data-pool="pool5"]{background:linear-gradient(135deg,#eb7a90,#e5a55d);border-color:#fff5df;color:#ffffff}
+.log-pool-tag.pool5{background:rgba(235,122,144,.22);border:1px solid rgba(229,165,93,.72);color:#ffdbe6}
+body.pool-floralletter .log-pool-tag.pool5{background:#ffe8ee;border-color:#eb8fa2;color:#a83952}
+body.pool-floralletter .log-pool-tag.pool1{background:#f3e8ff;border-color:#c084fc;color:#6b21a8}
+body.pool-floralletter .log-pool-tag.pool2{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+body.pool-floralletter .log-pool-tag.pool3{background:#dcfce7;border-color:#86efac;color:#166534}
+body.pool-floralletter .log-pool-tag.pool4{background:#fae8ff;border-color:#e879f9;color:#86198f}
+body.pool-floralletter .log-pool-tag.xmas{background:#ffe4e6;border-color:#fda4af;color:#9f1239}
+
 
 /* 聖誕禮物箱・原生透明去背 3D 把玩＋實繪蝴蝶結對角解結與星霜童話夜舞台 */
 .xmas-stage-shell{position:relative;width:100%;max-width:368px;min-height:376px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -712,10 +839,17 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261227_v05">
+<<<<<<< HEAD
+<link rel="stylesheet" href="site-menu.css?v=20261228_v05">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261227_v05";
+const SITE_VERSION = "20261228_v05";
+=======
+<link rel="stylesheet" href="site-menu.css?v=20261228_v04">
+<style>.topbar{margin-bottom:14px}</style>
+<script>
+const SITE_VERSION = "20261228_v04";
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -743,8 +877,13 @@ const SITE_VERSION = "20261227_v05";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261227_v05"></script>
-<script src="leaderboard-config.js?v=20261227_v05"></script>
+<<<<<<< HEAD
+<script src="site-menu.js?v=20261228_v05"></script>
+<script src="leaderboard-config.js?v=20261228_v05"></script>
+=======
+<script src="site-menu.js?v=20261228_v04"></script>
+<script src="leaderboard-config.js?v=20261228_v04"></script>
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
 
 <div class="wrap">
     <div class="top-panel">
@@ -793,8 +932,12 @@ const SITE_VERSION = "20261227_v05";
                 <span class="pool-tab-badge" id="poolTabCount_pool4">敬請期待</span>
             </button>
             <button type="button" class="pool-tab" id="poolTab_pool5" data-pool="pool5" role="tab" aria-selected="false" onclick="switchGachaPool('pool5')" style="display:none">
+                <span>💐 第五彈・花箋密語</span>
+                <span class="pool-tab-badge" id="poolTabCount_pool5">0/0</span>
+            </button>
+            <button type="button" class="pool-tab" id="poolTab_xmas" data-pool="xmas" role="tab" aria-selected="false" onclick="switchGachaPool('xmas')" style="display:none">
                 <span>🎄 聖誕限定・星霜夜櫻</span>
-                <span class="pool-tab-badge" id="poolTabCount_pool5">12/21–27</span>
+                <span class="pool-tab-badge" id="poolTabCount_xmas">12/21–27</span>
             </button>
         </div>
         <div class="stage-sub" id="stageSub">HUAJIAN LOUNGE・NOCTURNAL STAR REALM</div>
@@ -834,7 +977,8 @@ const SITE_VERSION = "20261227_v05";
             <button type="button" class="dex-pool-tab" id="dexTab_pool2" data-pool="pool2" onclick="openFullDex('pool2')">🌸 第二彈・晨光花語</button>
             <button type="button" class="dex-pool-tab" id="dexTab_pool3" data-pool="pool3" onclick="openFullDex('pool3')" style="display:none">🌿 第三彈・秘境森語</button>
             <button type="button" class="dex-pool-tab" id="dexTab_pool4" data-pool="pool4" onclick="openFullDex('pool4')" style="display:none">🔮 第四彈・花魂覺醒</button>
-            <button type="button" class="dex-pool-tab" id="dexTab_pool5" data-pool="pool5" onclick="openFullDex('pool5')" style="display:none">🎄 聖誕限定・星霜夜櫻</button>
+            <button type="button" class="dex-pool-tab" id="dexTab_pool5" data-pool="pool5" onclick="openFullDex('pool5')" style="display:none">💐 第五彈・花箋密語</button>
+            <button type="button" class="dex-pool-tab" id="dexTab_xmas" data-pool="xmas" onclick="openFullDex('xmas')" style="display:none">🎄 聖誕限定・星霜夜櫻</button>
         </div>
         <div class="dex-summary" id="dexSummary">已解鎖 0 張卡片・尚未抽出的卡片以「?」隱藏</div>
         <div class="dex-grid" id="dexGrid"></div>
@@ -904,12 +1048,19 @@ const SITE_VERSION = "20261227_v05";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261227_v05"></script>
+<<<<<<< HEAD
+<script src="menu-sync.js?v=20261228_v05"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261227_v05";
-const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v1";
-const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v1";
+const GACHA_CARD_VER = "20261228_v05";
+=======
+<script src="menu-sync.js?v=20261228_v04"></script>
+<script>
+const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
+const GACHA_CARD_VER = "20261228_v04";
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
+const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v2";
+const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v2";
 
 const GACHA_POOLS = {
     pool1: {
@@ -1053,6 +1204,42 @@ const GACHA_POOLS = {
     },
     pool5: {
         id: "pool5",
+        icon: "💐",
+        pillBorder: "#e09aa8",
+        pillColor: "#8e3449",
+        tabLabel: "💐 第五彈・花箋密語",
+        shortLabel: "第五彈",
+        logBadge: "💐 第五彈",
+        dexTitle: "📖 第五彈・花箋密語 全圖鑑",
+        stageSub: "HUAJIAN LOUNGE・WHISPERS OF FLORAL LETTERS V",
+        folder: "花間夜櫻抽卡5",
+        themeClass: "pool-floralletter",
+        gateCover: `卡包封面5.jpg?v=${GACHA_CARD_VER}`,
+        gateCoverFallbacks: [
+            `卡包封面5.jpg?v=${GACHA_CARD_VER}`,
+            `卡包封面5.JPG?v=${GACHA_CARD_VER}`,
+            `卡包封面5.jpeg?v=${GACHA_CARD_VER}`,
+            `卡包封面5.JPEG?v=${GACHA_CARD_VER}`,
+            `卡包封面5.png?v=${GACHA_CARD_VER}`,
+            `卡包封面5.PNG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背5.jpg?v=${GACHA_CARD_VER}`,
+            `卡包封面1.jpg?v=${GACHA_CARD_VER}`
+        ],
+        cardBack: `抽卡卡背5.jpg?v=${GACHA_CARD_VER}`,
+        cardBackFallbacks: [
+            `抽卡卡背5.jpg?v=${GACHA_CARD_VER}`,
+            `抽卡卡背5.JPG?v=${GACHA_CARD_VER}`,
+            `抽卡卡背5.jpeg?v=${GACHA_CARD_VER}`,
+            `抽卡卡背5.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背5.PNG?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背5.jpg?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背5.JPG?v=${GACHA_CARD_VER}`,
+            `角色圖鑑/抽卡卡背5.png?v=${GACHA_CARD_VER}`,
+            `抽卡卡背.jpg?v=${GACHA_CARD_VER}`
+        ]
+    },
+    xmas: {
+        id: "xmas",
         icon: "🎄",
         pillBorder: "#fde68a",
         pillColor: "#fef3c7",
@@ -1090,8 +1277,9 @@ const GACHA_POOLS = {
 function normalizePoolId(rawPool) {
     const raw = String(rawPool || "").trim();
     const p = raw.toLowerCase();
-    if (p === "pool2" || p === "pool3" || p === "pool4" || p === "pool5") return p;
-    if (raw.includes("聖誕") || p.includes("xmas") || p.includes("christmas")) return "pool5";
+    if (p === "pool2" || p === "pool3" || p === "pool4" || p === "pool5" || p === "xmas") return p;
+    if (raw.includes("聖誕") || p.includes("christmas")) return "xmas";
+    if (raw.includes("第五彈") || raw.includes("花箋") || p.includes("floral")) return "pool5";
     if (raw.includes("第四彈") || p.includes("awakening")) return "pool4";
     if (raw.includes("第三彈") || p.includes("forest")) return "pool3";
     if (raw.includes("第二彈") || p.includes("skyblue")) return "pool2";
@@ -1099,7 +1287,7 @@ function normalizePoolId(rawPool) {
 }
 
 let userManuallySelectedPool = sessionStorage.getItem(MANUAL_POOL_SESSION_KEY) === "1";
-let activePoolId = normalizePoolId(sessionStorage.getItem(ACTIVE_POOL_SESSION_KEY) || "pool5");
+let activePoolId = normalizePoolId(sessionStorage.getItem(ACTIVE_POOL_SESSION_KEY) || "pool4");
 let dexModalPoolId = activePoolId;
 
 function getPoolConfig(poolId = activePoolId) {
@@ -1174,7 +1362,8 @@ let GACHA_CARDS_BY_POOL = {
     pool2: [],
     pool3: [],
     pool4: [],
-    pool5: []
+    pool5: [],
+    xmas: []
 };
 
 function encodeRepoPath(relPath) {
@@ -1232,7 +1421,7 @@ function parseGachaCardsFromTreeForFolder(tree, folderName) {
     return list;
 }
 
-const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v5";
+const GACHA_CARDS_FALLBACK_KEY = "huajian_gacha_cards_fallback_v8";
 let lastCardsSyncAt = 0;
 
 function hydrateCachedGachaCardsSync() {
@@ -1254,6 +1443,9 @@ function hydrateCachedGachaCardsSync() {
             if (Array.isArray(cachedCards.pool5)) {
                 GACHA_CARDS_BY_POOL.pool5 = cachedCards.pool5;
             }
+            if (Array.isArray(cachedCards.xmas)) {
+                GACHA_CARDS_BY_POOL.xmas = cachedCards.xmas;
+            }
         }
     } catch (e) {}
 }
@@ -1268,6 +1460,7 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
                 const scannedPool3 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool3.folder);
                 const scannedPool4 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool4.folder);
                 const scannedPool5 = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.pool5.folder);
+                const scannedXmas = parseGachaCardsFromTreeForFolder(tree, GACHA_POOLS.xmas.folder);
                 if (scannedPool1.length > 0) {
                     GACHA_CARDS_BY_POOL.pool1 = scannedPool1;
                 }
@@ -1275,6 +1468,7 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
                 GACHA_CARDS_BY_POOL.pool3 = scannedPool3;
                 GACHA_CARDS_BY_POOL.pool4 = scannedPool4;
                 GACHA_CARDS_BY_POOL.pool5 = scannedPool5;
+                GACHA_CARDS_BY_POOL.xmas = scannedXmas;
                 lastCardsSyncAt = Date.now();
                 try {
                     localStorage.setItem(GACHA_CARDS_FALLBACK_KEY, JSON.stringify({
@@ -1282,7 +1476,8 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
                         pool2: GACHA_CARDS_BY_POOL.pool2,
                         pool3: GACHA_CARDS_BY_POOL.pool3,
                         pool4: GACHA_CARDS_BY_POOL.pool4,
-                        pool5: GACHA_CARDS_BY_POOL.pool5
+                        pool5: GACHA_CARDS_BY_POOL.pool5,
+                        xmas: GACHA_CARDS_BY_POOL.xmas
                     }));
                 } catch (e) {}
                 return;
@@ -1308,11 +1503,14 @@ async function loadGachaCardsFromGitHub(bypassCache = false) {
             if (Array.isArray(cachedCards.pool5)) {
                 GACHA_CARDS_BY_POOL.pool5 = cachedCards.pool5;
             }
+            if (Array.isArray(cachedCards.xmas)) {
+                GACHA_CARDS_BY_POOL.xmas = cachedCards.xmas;
+            }
         }
     } catch (e) {}
 }
 
-const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v3";
+const LOCAL_DAILY_LOCK_KEY = "huajian_gacha_daily_lock_v4";
 const DEVICE_DAILY_LOCK_KEY = "huajian_gacha_device_lock_v2";
 const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 const GACHA_RESET_HOURS = [0, 8, 12, 20];
@@ -1352,7 +1550,8 @@ function normalizeSoftBrakeMultipliers(raw) {
 const DEFAULT_POOL2_ENABLED = false;
 const DEFAULT_POOL3_ENABLED = false;
 const DEFAULT_POOL4_ENABLED = true;
-const DEFAULT_POOL5_ENABLED = true;
+const DEFAULT_POOL5_ENABLED = false;
+const DEFAULT_XMAS_ENABLED = true;
 const XMAS_START_DATE = "2026-12-21";
 const XMAS_END_DATE = "2026-12-27";
 
@@ -1430,6 +1629,7 @@ function getActiveSlotInfo() {
     if (cloudState && cloudState.slotKey && cloudState.slotKey === localSlot.slotKey) {
         return {
             date: cloudState.date || localSlot.date,
+            slotHour: localSlot.slotHour,
             slotKey: cloudState.slotKey,
             slotLabel: cloudState.slotLabel || localSlot.slotLabel,
             nextResetLabel: cloudState.nextResetLabel || localSlot.nextResetLabel
@@ -1534,20 +1734,21 @@ let cloudState = {
     dailyNewPityStartHour: DEFAULT_DAILY_NEW_PITY_START_HOUR,
     dailyNewPityMaxWindow: DEFAULT_DAILY_NEW_PITY_MAX_WINDOW,
     lastCardPityDays: DEFAULT_LAST_CARD_PITY_DAYS,
-    todayNewPools: { pool1: false, pool2: false, pool3: false, pool4: false, pool5: false },
-    todayNewCountByPool: { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0 },
-    slotNewCountByPool: { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0 },
-    lastNewDateByPool: { pool1: "", pool2: "", pool3: "", pool4: "", pool5: "" },
+    todayNewPools: { pool1: false, pool2: false, pool3: false, pool4: false, pool5: false, xmas: false },
+    todayNewCountByPool: { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0, xmas: 0 },
+    slotNewCountByPool: { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0, xmas: 0 },
+    lastNewDateByPool: { pool1: "", pool2: "", pool3: "", pool4: "", pool5: "", xmas: "" },
     pool2Enabled: DEFAULT_POOL2_ENABLED,
     pool3Enabled: DEFAULT_POOL3_ENABLED,
     pool4Enabled: DEFAULT_POOL4_ENABLED,
     pool5Enabled: DEFAULT_POOL5_ENABLED,
+    xmasEnabled: DEFAULT_XMAS_ENABLED,
     xmasStartDate: XMAS_START_DATE,
     xmasEndDate: XMAS_END_DATE,
     xmasTestBypass: false,
     dailyProgress: {},
     logs: [],
-    dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} }
+    dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {}, xmas: {} }
 };
 
 function getGachaApiUrl() {
@@ -1572,24 +1773,14 @@ function getTodayKey() {
 }
 
 function extractDexByPoolFromRaw(raw) {
-    const res = { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} };
+    const res = { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {}, xmas: {} };
     if (!raw || typeof raw !== "object") return res;
     if (raw.dexByPool && typeof raw.dexByPool === "object") {
-        if (raw.dexByPool.pool1 && typeof raw.dexByPool.pool1 === "object") {
-            res.pool1 = Object.assign({}, raw.dexByPool.pool1);
-        }
-        if (raw.dexByPool.pool2 && typeof raw.dexByPool.pool2 === "object") {
-            res.pool2 = Object.assign({}, raw.dexByPool.pool2);
-        }
-        if (raw.dexByPool.pool3 && typeof raw.dexByPool.pool3 === "object") {
-            res.pool3 = Object.assign({}, raw.dexByPool.pool3);
-        }
-        if (raw.dexByPool.pool4 && typeof raw.dexByPool.pool4 === "object") {
-            res.pool4 = Object.assign({}, raw.dexByPool.pool4);
-        }
-        if (raw.dexByPool.pool5 && typeof raw.dexByPool.pool5 === "object") {
-            res.pool5 = Object.assign({}, raw.dexByPool.pool5);
-        }
+        ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].forEach(pid => {
+            if (raw.dexByPool[pid] && typeof raw.dexByPool[pid] === "object") {
+                res[pid] = Object.assign({}, raw.dexByPool[pid]);
+            }
+        });
     }
     if (raw.dex && typeof raw.dex === "object" && Object.keys(res.pool1).length === 0) {
         res.pool1 = Object.assign({}, raw.dex);
@@ -1598,13 +1789,13 @@ function extractDexByPoolFromRaw(raw) {
 }
 
 function createEmptyPoolBoolMap() {
-    return { pool1: false, pool2: false, pool3: false, pool4: false, pool5: false };
+    return { pool1: false, pool2: false, pool3: false, pool4: false, pool5: false, xmas: false };
 }
 function createEmptyPoolNumMap() {
-    return { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0 };
+    return { pool1: 0, pool2: 0, pool3: 0, pool4: 0, pool5: 0, xmas: 0 };
 }
 function createEmptyPoolStrMap() {
-    return { pool1: "", pool2: "", pool3: "", pool4: "", pool5: "" };
+    return { pool1: "", pool2: "", pool3: "", pool4: "", pool5: "", xmas: "" };
 }
 
 function loadLocalDailyLock() {
@@ -1631,6 +1822,7 @@ function loadLocalDailyLock() {
             const savedPool3Enabled = (typeof raw.pool3Enabled === "boolean") ? raw.pool3Enabled : DEFAULT_POOL3_ENABLED;
             const savedPool4Enabled = (typeof raw.pool4Enabled === "boolean") ? raw.pool4Enabled : DEFAULT_POOL4_ENABLED;
             const savedPool5Enabled = (typeof raw.pool5Enabled === "boolean") ? raw.pool5Enabled : DEFAULT_POOL5_ENABLED;
+            const savedXmasEnabled = (typeof raw.xmasEnabled === "boolean") ? raw.xmasEnabled : DEFAULT_XMAS_ENABLED;
             const savedXmasStart = raw.xmasStartDate || XMAS_START_DATE;
             const savedXmasEnd = raw.xmasEndDate || XMAS_END_DATE;
             const savedXmasBypass = Boolean(raw.xmasTestBypass);
@@ -1670,6 +1862,7 @@ function loadLocalDailyLock() {
                     pool3Enabled: savedPool3Enabled,
                     pool4Enabled: savedPool4Enabled,
                     pool5Enabled: savedPool5Enabled,
+                    xmasEnabled: savedXmasEnabled,
                     xmasStartDate: savedXmasStart,
                     xmasEndDate: savedXmasEnd,
                     xmasTestBypass: savedXmasBypass,
@@ -1702,6 +1895,7 @@ function loadLocalDailyLock() {
                 pool3Enabled: savedPool3Enabled,
                 pool4Enabled: savedPool4Enabled,
                 pool5Enabled: savedPool5Enabled,
+                xmasEnabled: savedXmasEnabled,
                 xmasStartDate: savedXmasStart,
                 xmasEndDate: savedXmasEnd,
                 xmasTestBypass: savedXmasBypass,
@@ -1735,12 +1929,13 @@ function loadLocalDailyLock() {
         pool3Enabled: DEFAULT_POOL3_ENABLED,
         pool4Enabled: DEFAULT_POOL4_ENABLED,
         pool5Enabled: DEFAULT_POOL5_ENABLED,
+        xmasEnabled: DEFAULT_XMAS_ENABLED,
         xmasStartDate: XMAS_START_DATE,
         xmasEndDate: XMAS_END_DATE,
         xmasTestBypass: false,
         dailyProgress: {},
         logs: [],
-        dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} }
+        dexByPool: { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {}, xmas: {} }
     };
 }
 
@@ -1749,8 +1944,8 @@ function saveLocalDailyLock(st) {
         const curSlot = getCurrentSlotInfo();
         const today = normalizeDateStr(st.date) || curSlot.date;
         const dexByPool = (st.dexByPool && typeof st.dexByPool === "object")
-            ? { pool1: st.dexByPool.pool1 || {}, pool2: st.dexByPool.pool2 || {}, pool3: st.dexByPool.pool3 || {}, pool4: st.dexByPool.pool4 || {}, pool5: st.dexByPool.pool5 || {} }
-            : { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} };
+            ? { pool1: st.dexByPool.pool1 || {}, pool2: st.dexByPool.pool2 || {}, pool3: st.dexByPool.pool3 || {}, pool4: st.dexByPool.pool4 || {}, pool5: st.dexByPool.pool5 || {}, xmas: st.dexByPool.xmas || {} }
+            : { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {}, xmas: {} };
         localStorage.setItem(LOCAL_DAILY_LOCK_KEY, JSON.stringify({
             date: today,
             slotKey: st.slotKey || curSlot.slotKey,
@@ -1777,6 +1972,7 @@ function saveLocalDailyLock(st) {
             pool3Enabled: (typeof st.pool3Enabled === "boolean") ? st.pool3Enabled : DEFAULT_POOL3_ENABLED,
             pool4Enabled: (typeof st.pool4Enabled === "boolean") ? st.pool4Enabled : DEFAULT_POOL4_ENABLED,
             pool5Enabled: (typeof st.pool5Enabled === "boolean") ? st.pool5Enabled : DEFAULT_POOL5_ENABLED,
+            xmasEnabled: (typeof st.xmasEnabled === "boolean") ? st.xmasEnabled : DEFAULT_XMAS_ENABLED,
             xmasStartDate: st.xmasStartDate || XMAS_START_DATE,
             xmasEndDate: st.xmasEndDate || XMAS_END_DATE,
             xmasTestBypass: Boolean(st.xmasTestBypass),
@@ -2045,7 +2241,7 @@ function applyServerState(data) {
     const normSlotNewCount = createEmptyPoolNumMap();
     const normLastNewDate = createEmptyPoolStrMap();
 
-    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(pid => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].forEach(pid => {
         if (data.todayNewPools && data.todayNewPools[pid]) normTodayNewPools[pid] = true;
         if (data.todayNewCountByPool && Number.isFinite(Number(data.todayNewCountByPool[pid]))) {
             normTodayNewCount[pid] = Math.max(0, Math.floor(Number(data.todayNewCountByPool[pid])));
@@ -2107,6 +2303,9 @@ function applyServerState(data) {
     const pool5Enabled = (typeof data.pool5Enabled === "boolean")
         ? data.pool5Enabled
         : DEFAULT_POOL5_ENABLED;
+    const xmasEnabled = (typeof data.xmasEnabled === "boolean")
+        ? data.xmasEnabled
+        : DEFAULT_XMAS_ENABLED;
     const xmasStartDate = normalizeDateStr(data.xmasStartDate) || XMAS_START_DATE;
     const xmasEndDate = normalizeDateStr(data.xmasEndDate) || XMAS_END_DATE;
     const xmasTestBypass = Boolean(data.xmasTestBypass);
@@ -2115,6 +2314,9 @@ function applyServerState(data) {
     }
     if (cloudState && cloudState.dexByPool && cloudState.dexByPool.pool5 && Object.keys(normDexByPool.pool5).length === 0) {
         normDexByPool.pool5 = Object.assign({}, cloudState.dexByPool.pool5);
+    }
+    if (cloudState && cloudState.dexByPool && cloudState.dexByPool.xmas && Object.keys(normDexByPool.xmas).length === 0) {
+        normDexByPool.xmas = Object.assign({}, cloudState.dexByPool.xmas);
     }
 
     if (!pool2Enabled && activePoolId === "pool2") {
@@ -2133,9 +2335,14 @@ function applyServerState(data) {
         try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool1"); } catch (e) {}
     }
     if (!pool5Enabled && !isPool5PreviewMode() && activePoolId === "pool5") {
-        activePoolId = "pool1";
-        dexModalPoolId = "pool1";
-        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool1"); } catch (e) {}
+        activePoolId = "pool4";
+        dexModalPoolId = "pool4";
+        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool4"); } catch (e) {}
+    }
+    if (!xmasEnabled && !isXmasPreviewMode() && activePoolId === "xmas") {
+        activePoolId = "pool4";
+        dexModalPoolId = "pool4";
+        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "pool4"); } catch (e) {}
     }
 
     lastObservedSlotKey = activeSlotKey;
@@ -2163,6 +2370,7 @@ function applyServerState(data) {
         pool3Enabled: pool3Enabled,
         pool4Enabled: pool4Enabled,
         pool5Enabled: pool5Enabled,
+        xmasEnabled: xmasEnabled,
         xmasStartDate: xmasStartDate,
         xmasEndDate: xmasEndDate,
         xmasTestBypass: xmasTestBypass,
@@ -2345,7 +2553,7 @@ function applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, tod
     if (!cloudState.byMember) cloudState.byMember = {};
     if (!cloudState.bonusByMember) cloudState.bonusByMember = {};
     if (!cloudState.logs) cloudState.logs = [];
-    if (!cloudState.dexByPool) cloudState.dexByPool = { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {} };
+    if (!cloudState.dexByPool) cloudState.dexByPool = { pool1: {}, pool2: {}, pool3: {}, pool4: {}, pool5: {}, xmas: {} };
     if (!cloudState.dexByPool[targetPoolId]) cloudState.dexByPool[targetPoolId] = {};
 
     if (usedExtra) {
@@ -2396,7 +2604,173 @@ function applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, tod
     return { usedExtra, wasAlreadyUnlocked, activeAfter };
 }
 
+// ★ 雙防呆狀態追蹤（原因 A：20:00 階梯保底前後端卡面一致；原因 B：alreadyPulled / 3+1 連抽撞單修正）
+let activeRevealMeta = null;
+let isWaitingExtraSync = false;
+const activeSyncPromisesByPullKey = new Map();
+const resolvedPullResults = new Map();
+const resolverHandledConflict = new Set();
+
+function recordResolvedPull(pullKey, entry) {
+    if (!pullKey) return;
+    resolvedPullResults.set(pullKey, entry);
+    if (resolvedPullResults.size > 24) {
+        const oldestKey = resolvedPullResults.keys().next().value;
+        resolvedPullResults.delete(oldestKey);
+    }
+}
+
+function markResolverHandledConflict(pullKey) {
+    if (!pullKey) return;
+    resolverHandledConflict.add(pullKey);
+    if (resolverHandledConflict.size > 24) {
+        const oldestKey = resolverHandledConflict.values().next().value;
+        resolverHandledConflict.delete(oldestKey);
+    }
+}
+
+function findPoolCardByIdOrName(poolId, cardId, cardName) {
+    const pid = normalizePoolId(poolId);
+    const cleanId = String(cardId || "").trim();
+    const cleanName = String(cardName || "").trim();
+
+    const searchList = (list) => {
+        if (!Array.isArray(list) || !list.length) return null;
+        if (cleanId) {
+            const exact = list.find(c => c && (
+                String(c.id || "").trim() === cleanId ||
+                String(c.id || "").trim().slice(0, 30) === cleanId.slice(0, 30)
+            ));
+            if (exact) return exact;
+        }
+        if (cleanName) {
+            const byName = list.find(c => c && String(c.name || "").trim() === cleanName);
+            if (byName) return byName;
+        }
+        return null;
+    };
+
+    const inTarget = searchList(getPoolCards(pid));
+    if (inTarget) return inTarget;
+
+    // 跨卡池同段重抽 fallback（例如 A 分頁抽 pool1、B 分頁誤拉 pool3 時仍可顯示真實卡圖）
+    const allPools = ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"];
+    for (const p of allPools) {
+        if (p === pid) continue;
+        const found = searchList(getPoolCards(p));
+        if (found) return found;
+    }
+
+    return {
+        id: cleanId || cleanName || "unknown",
+        name: cleanName || cleanId || "花間小卡",
+        weight: 1,
+        img: ""
+    };
+}
+
+function extractFinalCardFromServerRes(resData, targetPoolId, fallbackCard) {
+    if (!resData || typeof resData !== "object") return fallbackCard;
+    let srcPool = targetPoolId;
+    let sId = "";
+    let sName = "";
+
+    if (resData.alreadyPulled && resData.existing && typeof resData.existing === "object") {
+        if (resData.existing.poolId) srcPool = normalizePoolId(resData.existing.poolId);
+        sId = String(resData.existing.cardId || resData.existing.id || "").trim();
+        sName = String(resData.existing.cardName || resData.existing.name || "").trim();
+    } else if (resData.finalCardId || resData.finalCardName) {
+        if (resData.poolId) srcPool = normalizePoolId(resData.poolId);
+        sId = String(resData.finalCardId || "").trim();
+        sName = String(resData.finalCardName || "").trim();
+    } else {
+        const src = (resData.finalCard && typeof resData.finalCard === "object")
+            ? resData.finalCard
+            : ((resData.card && typeof resData.card === "object") ? resData.card : resData);
+        if (resData.poolId) srcPool = normalizePoolId(resData.poolId);
+        sId = String(src.cardId || src.id || "").trim();
+        sName = String(src.cardName || src.name || "").trim();
+    }
+
+    if (!sId && !sName) return fallbackCard;
+    if (
+        fallbackCard &&
+        sId && sId === String(fallbackCard.id || "").trim() &&
+        (!sName || sName === String(fallbackCard.name || "").trim())
+    ) {
+        return fallbackCard;
+    }
+    if (
+        fallbackCard && !sId && sName &&
+        sName === String(fallbackCard.name || "").trim()
+    ) {
+        return fallbackCard;
+    }
+    return findPoolCardByIdOrName(srcPool, sId, sName);
+}
+
+function removeRevealRecycleButtonIfPresent() {
+    const arena = document.getElementById('sealArena');
+    if (!arena) return;
+    const badge = arena.querySelector('#recyclePointsBadge, .recycle-status-inline');
+    if (badge) badge.remove();
+    const btn = arena.querySelector('#revealRecycleBtn, .reveal-recycle-btn');
+    if (btn) btn.remove();
+}
+
+function applyCorrectedRevealIfVisible(pullKey, nick, poolId, serverCard, isNewUnlock, reasonTitle, hideRecycleBtn = false) {
+    if (!activeRevealMeta || activeRevealMeta.pullKey !== pullKey) return;
+    if (!justRevealed || isSummoning) return;
+    const pid = normalizePoolId(poolId);
+    if (normalizePoolId(activePoolId) !== pid) return;
+
+    const changed =
+        String(activeRevealMeta.cardId || "").trim() !== String(serverCard.id || "").trim() ||
+        String(activeRevealMeta.cardName || "").trim() !== String(serverCard.name || "").trim() ||
+        Boolean(activeRevealMeta.isNewUnlock) !== Boolean(isNewUnlock) ||
+        Boolean(activeRevealMeta.forceHideRecycle) !== Boolean(hideRecycleBtn);
+
+    if (!changed && !hideRecycleBtn) return;
+
+    activeRevealMeta = {
+        pullKey,
+        nick,
+        poolId: pid,
+        cardId: serverCard.id,
+        cardName: serverCard.name,
+        isNewUnlock: Boolean(isNewUnlock),
+        forceHideRecycle: Boolean(hideRecycleBtn)
+    };
+    renderCardReveal(serverCard, nick, "", Boolean(isNewUnlock), {
+        pullKey,
+        forceHideRecycle: Boolean(hideRecycleBtn)
+    });
+    if (hideRecycleBtn) removeRevealRecycleButtonIfPresent();
+
+    const titleEl = document.getElementById('stageTitle');
+    if (titleEl && reasonTitle) titleEl.textContent = reasonTitle;
+    refreshUI();
+}
+
+function buildRevealTitleByPool(poolId, nick, cardName, isNewUnlock) {
+    const pid = normalizePoolId(poolId);
+    if (pid === "xmas") {
+        return isNewUnlock
+            ? `❄️ NEW 解鎖！【${nick}】在星霜童話夜發現了【${cardName}】！`
+            : `🎄 【${nick}】拆開聖誕禮物箱獲得了【${cardName}】！`;
+    }
+    if (pid === "pool4") {
+        return isNewUnlock
+            ? `🌟 NEW 解鎖！【${nick}】首次發現了【${cardName}】！`
+            : `🎉 【${nick}】拆包獲得了【${cardName}】！`;
+    }
+    return isNewUnlock
+        ? `🌟 NEW 解鎖！【${nick}】首次發現了【${cardName}】！`
+        : `🎉 【${nick}】抽中了【${cardName}】！`;
+}
+
 function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts, options = {}) {
+    const pid = normalizePoolId(targetPoolId);
     const pityCard = options && options.pityCard ? options.pityCard : null;
     const unownedCount = options && Number.isFinite(Number(options.unownedCount))
         ? Math.max(0, Math.floor(Number(options.unownedCount)))
@@ -2405,7 +2779,7 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
         member: nick,
         cardId: chosen.id,
         cardName: chosen.name,
-        poolId: normalizePoolId(targetPoolId),
+        poolId: pid,
         forceExtra: Boolean(forceExtra),
         pullKey: pullKey,
         clientDate: today,
@@ -2419,19 +2793,23 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
     }
     enqueuePendingSummon(payload);
 
-    return sendSummonKeepalive(payload).then(resData => {
+    const promise = sendSummonKeepalive(payload).then(resData => {
         if (!resData) return null;
         if (resData.ok || resData.alreadyPulled || resData.poolDisabled) {
             removePendingSummon(pullKey);
         }
         if (resData.poolDisabled) {
             if (resData.state) applyServerState(resData.state);
-            if (!options || !options.deferConflictUi) {
+            recordResolvedPull(pullKey, { kind: "poolDisabled", resData });
+            if (!resolverHandledConflict.has(pullKey) && (!options || !options.deferConflictUi || !isSummoning)) {
                 showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
                 if (!isSummoning && !dragState) {
+                    activeRevealMeta = null;
+                    justRevealed = false;
                     activePoolId = "pool1";
                     dexModalPoolId = "pool1";
                     applyPoolTheme("pool1");
+                    mountGrandGate();
                     refreshUI();
                 }
             }
@@ -2439,17 +2817,68 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
         }
         if (resData.alreadyPulled) {
             if (resData.state) applyServerState(resData.state);
-            if (!options || !options.deferConflictUi) {
-                const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
-                const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
-                showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingName}】，${nextResetText} 重置`, 3600);
-                if (!isSummoning && !dragState) refreshUI();
+            const existingCard = extractFinalCardFromServerRes(resData, pid, chosen);
+            const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
+            const reasonTitle = `☁️ 本時段已抽過・已同步實際紀錄【${existingCard.name}】`;
+            recordResolvedPull(pullKey, {
+                kind: "alreadyPulled",
+                card: existingCard,
+                isNewUnlock: false,
+                hideRecycleBtn: true,
+                reasonTitle,
+                resData
+            });
+            applyCorrectedRevealIfVisible(pullKey, nick, pid, existingCard, false, reasonTitle, true);
+            if (!resolverHandledConflict.has(pullKey) && (!options || !options.deferConflictUi || !isSummoning)) {
+                showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingCard.name}】，${nextResetText} 重置`, 3800);
             }
+            if (!isSummoning && !dragState) refreshUI();
             return resData;
         }
-        if (resData.ok && resData.state) {
-            applyServerState(resData.state);
+        if (resData.ok) {
+            if (resData.state) applyServerState(resData.state);
+            let serverCard = extractFinalCardFromServerRes(resData, pid, chosen);
+            if (resData.pityTriggered && pityCard && String(serverCard.id).trim() === String(chosen.id).trim() && !resData.finalCardId && !resData.finalCardName) {
+                serverCard = pityCard;
+            }
+            const swapped =
+                String(serverCard.id || "").trim() !== String(chosen.id || "").trim() ||
+                Boolean(resData.pityTriggered);
+            const serverIsNew = (typeof resData.isNewUnlock === "boolean")
+                ? resData.isNewUnlock
+                : Boolean(resData.pityTriggered || swapped);
+            const hideRecycle = Boolean(serverIsNew);
+            const reasonTitle = buildRevealTitleByPool(pid, nick, serverCard.name, serverIsNew);
+
+            if (resData.usedSource !== "額外獲得") {
+                saveDevicePullRecordToday(nick, serverCard.name);
+            }
+
+            if (swapped || typeof resData.isNewUnlock === "boolean" || resData.pityTriggered) {
+                recordResolvedPull(pullKey, {
+                    kind: "ok_final",
+                    card: serverCard,
+                    isNewUnlock: serverIsNew,
+                    hideRecycleBtn: hideRecycle,
+                    swapped: swapped,
+                    reasonTitle,
+                    resData
+                });
+            }
+
+            let toastFiredNow = false;
             if (!isSummoning && !dragState) {
+                const hadMismatch = Boolean(
+                    activeRevealMeta && activeRevealMeta.pullKey === pullKey && justRevealed && (
+                        String(activeRevealMeta.cardId || "").trim() !== String(serverCard.id || "").trim() ||
+                        Boolean(activeRevealMeta.isNewUnlock) !== Boolean(serverIsNew)
+                    )
+                );
+                applyCorrectedRevealIfVisible(pullKey, nick, pid, serverCard, serverIsNew, reasonTitle, hideRecycle);
+                if (hadMismatch && swapped) {
+                    showToast(`✨ 已同步雲端最終抽出結果：【${serverCard.name}】`, 3600);
+                    toastFiredNow = true;
+                }
                 refreshUI();
                 if (justRevealed) {
                     const revealCardEl = document.querySelector('#sealArena .reveal-card');
@@ -2476,12 +2905,22 @@ function syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey,
                     }
                 }
             }
-        }
-        if (resData.dailyBonusGranted) {
-            showToast("🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）", 3800);
+            if (resData.dailyBonusGranted) {
+                const bonusMsg = "🎉 今日抽滿 3 次！額外獲得次數 +1（不受時段限制）";
+                if (toastFiredNow) {
+                    setTimeout(() => showToast(bonusMsg, 3800), 1500);
+                } else {
+                    showToast(bonusMsg, 3800);
+                }
+            }
         }
         return resData;
-    }).catch(() => null);
+    }).catch(() => null).finally(() => {
+        activeSyncPromisesByPullKey.delete(pullKey);
+    });
+
+    activeSyncPromisesByPullKey.set(pullKey, promise);
+    return promise;
 }
 
 async function postCloudGachaSummon(member, card, forceExtra = false, poolId = activePoolId) {
@@ -2539,10 +2978,10 @@ function isPool4EnabledNow() {
     return Boolean((cloudState && cloudState.pool4Enabled) || isPool4PreviewMode());
 }
 
-function isPool5PreviewMode() {
+function isXmasPreviewMode() {
     try {
         const sp = new URLSearchParams(window.location.search);
-        const p = sp.get("xmaspreview") || sp.get("previewPool5");
+        const p = sp.get("xmaspreview") || sp.get("previewXmas");
         return p === "1" || p === "true";
     } catch (e) {
         return false;
@@ -2559,19 +2998,35 @@ function getXmasWindowState() {
 }
 
 function isXmasDrawOpenNow() {
-    if (isPool5PreviewMode()) return true;
+    if (isXmasPreviewMode()) return true;
     if (cloudState && cloudState.xmasTestBypass) return true;
     return getXmasWindowState() === "open";
+}
+
+function isXmasEnabledNow() {
+    if (isXmasPreviewMode()) return true;
+    if (cloudState && typeof cloudState.xmasEnabled === "boolean") return cloudState.xmasEnabled;
+    return DEFAULT_XMAS_ENABLED;
+}
+
+function isXmasDexAllowed() {
+    return true;
+}
+
+function isPool5PreviewMode() {
+    try {
+        const sp = new URLSearchParams(window.location.search);
+        const p = sp.get("previewPool5") || sp.get("pool5preview") || sp.get("floralpreview");
+        return p === "1" || p === "true";
+    } catch (e) {
+        return false;
+    }
 }
 
 function isPool5EnabledNow() {
     if (isPool5PreviewMode()) return true;
     if (cloudState && typeof cloudState.pool5Enabled === "boolean") return cloudState.pool5Enabled;
     return DEFAULT_POOL5_ENABLED;
-}
-
-function isPool5DexAllowed() {
-    return true;
 }
 
 function isPoolAllowedNow(poolId) {
@@ -2581,13 +3036,18 @@ function isPoolAllowedNow(poolId) {
     if (pid === "pool3") return isPool3EnabledNow();
     if (pid === "pool4") return isPool4EnabledNow();
     if (pid === "pool5") return isPool5EnabledNow();
+    if (pid === "xmas") return isXmasEnabledNow();
     return false;
 }
 
 function isPoolDexTabAllowed(poolId) {
     const pid = normalizePoolId(poolId);
-    if (pid === "pool1" || pid === "pool2" || pid === "pool3" || pid === "pool4" || pid === "pool5") {
+    // 第1~4彈與聖誕特殊彈永久保留圖鑑分頁；第五彈（pool5）於試算表開啟前全站 100% 隱形
+    if (pid === "pool1" || pid === "pool2" || pid === "pool3" || pid === "pool4" || pid === "xmas") {
         return true;
+    }
+    if (pid === "pool5") {
+        return isPool5EnabledNow();
     }
     return isPoolAllowedNow(pid);
 }
@@ -2606,7 +3066,7 @@ function isPoolSelectableForDraw(poolId) {
 }
 
 function getVisiblePoolSwitcherIds() {
-    const allPools = ["pool1", "pool2", "pool3", "pool4", "pool5"];
+    const allPools = ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"];
     const activeIncomplete = allPools.filter(id => isPoolSelectableForDraw(id));
     if (activeIncomplete.length > 0) return activeIncomplete;
     // 全系列皆已集滿時，保留最後一池作為提示畫面，避免上方切換列完全空白
@@ -2631,20 +3091,24 @@ function applyPoolTheme(poolId = activePoolId) {
     const hasMultiPools = switcherPools.length > 1;
     const isCols3 = switcherPools.length === 3;
     const isCols4 = switcherPools.length === 4;
-    const isCols5 = switcherPools.length >= 5;
+    const isCols5 = switcherPools.length === 5;
+    const isCols6 = switcherPools.length >= 6;
 
-    const visibleDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5"].filter(id => isPoolDexTabAllowed(id));
+    const visibleDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].filter(id => isPoolDexTabAllowed(id));
     const hasMultiDexPools = visibleDexPools.length > 1;
 
     const cfg = getPoolConfig(pid);
     document.body.classList.toggle("pool-skyblue", pid === "pool2");
     document.body.classList.toggle("pool-forest", pid === "pool3");
     document.body.classList.toggle("pool-awakening", pid === "pool4");
-    document.body.classList.toggle("pool-christmas", pid === "pool5");
+    document.body.classList.toggle("pool-floralletter", pid === "pool5");
+    document.body.classList.toggle("pool-christmas", pid === "xmas");
 
     const panelTitleEl = document.querySelector(".panel-title");
     if (panelTitleEl) {
         if (pid === "pool5") {
+            panelTitleEl.textContent = "💐 第五彈・花箋密語（往下拖曳滑動開門）";
+        } else if (pid === "xmas") {
             panelTitleEl.textContent = "🎄 聖誕限定・星霜夜櫻（拉蝴蝶結開禮物箱）";
         } else if (pid === "pool4") {
             panelTitleEl.textContent = "🔮 第四彈・花魂覺醒（橫向撕開卡包）";
@@ -2659,6 +3123,7 @@ function applyPoolTheme(poolId = activePoolId) {
         switcherEl.classList.toggle("cols-3", isCols3);
         switcherEl.classList.toggle("cols-4", isCols4);
         switcherEl.classList.toggle("cols-5", isCols5);
+        switcherEl.classList.toggle("cols-6", isCols6);
     }
 
     const dexTabsEl = document.getElementById("dexPoolTabs");
@@ -2666,10 +3131,11 @@ function applyPoolTheme(poolId = activePoolId) {
         dexTabsEl.style.display = hasMultiDexPools ? "" : "none";
         dexTabsEl.classList.toggle("cols-3", visibleDexPools.length === 3);
         dexTabsEl.classList.toggle("cols-4", visibleDexPools.length === 4);
-        dexTabsEl.classList.toggle("cols-5", visibleDexPools.length >= 5);
+        dexTabsEl.classList.toggle("cols-5", visibleDexPools.length === 5);
+        dexTabsEl.classList.toggle("cols-6", visibleDexPools.length >= 6);
     }
 
-    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(id => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].forEach(id => {
         const showInSwitcher = switcherPools.includes(id);
         const tab = document.getElementById("poolTab_" + id);
         if (tab) {
@@ -2695,16 +3161,19 @@ function applyPoolTheme(poolId = activePoolId) {
 
 function isPoolEffectivelyExhausted(poolId) {
     const pid = normalizePoolId(poolId);
-    if (pid === "pool5" && !isXmasDrawOpenNow()) return true;
+    if (pid === "xmas" && !isXmasDrawOpenNow()) return true;
     if (isPoolCompletedForOption(pid)) return true;
     return false;
 }
 
 function pickBestDefaultPoolId() {
-    if (isPoolSelectableForDraw("pool5") && isXmasDrawOpenNow()) {
+    if (isPoolSelectableForDraw("pool5") && hasDrawableCards("pool5")) {
         return "pool5";
     }
-    const poolOrder = ["pool4", "pool3", "pool2", "pool1"];
+    if (isPoolSelectableForDraw("xmas") && isXmasDrawOpenNow() && hasDrawableCards("xmas")) {
+        return "xmas";
+    }
+    const poolOrder = ["pool5", "pool4", "pool3", "pool2", "pool1"];
     for (const pid of poolOrder) {
         if (isPoolSelectableForDraw(pid) && hasDrawableCards(pid)) {
             return pid;
@@ -2749,7 +3218,11 @@ function switchGachaPool(poolId) {
         return;
     }
     if (nextPool === "pool5" && !isPool5EnabledNow()) {
-        showToast("🎄 聖誕限定「星霜夜櫻」卡池尚未開放喔，但可點右下角全圖鑑瀏覽！");
+        showToast("💐 第五彈「花箋密語」卡池尚未開放喔，敬請期待！");
+        return;
+    }
+    if (nextPool === "xmas" && !isXmasEnabledNow()) {
+        showToast("🎄 聖誕限定「星霜夜櫻」卡池目前未開放抽取喔，但可點右下角全圖鑑瀏覽！");
         return;
     }
     if (isPoolCompletedForOption(nextPool) && getVisiblePoolSwitcherIds().some(id => id !== nextPool && isPoolSelectableForDraw(id))) {
@@ -2773,6 +3246,7 @@ function switchGachaPool(poolId) {
     } catch (e) {}
 
     justRevealed = false;
+    activeRevealMeta = null;
     applyPoolTheme(nextPool);
     mountGrandGate();
     refreshUI();
@@ -2922,10 +3396,11 @@ function getSoftBrakeUnownedMultiplier(poolId = activePoolId) {
         ? Math.max(0, Math.min(20, Math.floor(Number(cloudState.softBrakeMinUnlocked))))
         : SOFT_BRAKE_MIN_UNLOCKED_GUARD;
 
+    let unlockedDrawableCount = Infinity;
     if (minGuard > 0) {
         const pool = getDrawableCards(poolId);
         const dexObj = getPoolDex(poolId);
-        let unlockedDrawableCount = 0;
+        unlockedDrawableCount = 0;
         for (let i = 0; i < pool.length; i++) {
             if (findDexRecord(dexObj, pool[i].id)) unlockedDrawableCount++;
         }
@@ -2936,7 +3411,11 @@ function getSoftBrakeUnownedMultiplier(poolId = activePoolId) {
         ? cloudState.softBrakeMultipliers
         : SOFT_BRAKE_SLOT_MULTIPLIERS;
     const slotNewCnt = getSlotNewCountForPool(poolId);
-    const idx = Math.max(0, Math.min(mults.length - 1, slotNewCnt));
+    // 開池保護解除後首時段平滑接軌（100,100,100 → 65 → 38 → 18），不跳檔
+    const effectiveStep = minGuard > 0
+        ? Math.min(slotNewCnt, unlockedDrawableCount - minGuard + 1)
+        : slotNewCnt;
+    const idx = Math.max(0, Math.min(mults.length - 1, effectiveStep));
     const val = Number(mults[idx]);
     return (Number.isFinite(val) && val > 0 && val <= 1) ? val : 1.0;
 }
@@ -3048,7 +3527,9 @@ function hasPoolUnlockedNewToday(poolId = activePoolId, todayStr = getTodayKey()
     return getLastNewDateForPool(pid) === cleanToday;
 }
 
-// 評估是否進入「20:00 階梯式保底裁決」路徑（未達階梯乾燥天數時完全不需等待後端裁決，維持零延遲秒揭曉）
+// 評估是否進入「20:00 階梯式保底裁決」路徑
+// ★ 防呆 A：只要處於保底時段（預設 20:00 起）且該池仍有未解鎖卡，一律等後端回傳確認（最多 12 秒），
+//   不再因本機快取過期或 4.5s 太短提早揭曉而與後端保底結果打架；未達門檻時仍不影響 4.5s 內完成的秒出體驗。
 function evaluateDailyNewPityContext(targetPoolId, chosen, todayStr) {
     const enabled = (cloudState && typeof cloudState.dailyNewPityEnabled === "boolean")
         ? cloudState.dailyNewPityEnabled
@@ -3058,29 +3539,26 @@ function evaluateDailyNewPityContext(targetPoolId, chosen, todayStr) {
         : DEFAULT_DAILY_NEW_PITY_START_HOUR;
     const curHour = getTaipeiNowParts().hour;
     const chosenAlreadyUnlocked = Boolean(findDexRecord(getPoolDex(targetPoolId), chosen.id));
-
-    if (!enabled || curHour < startHour || !chosenAlreadyUnlocked || hasPoolUnlockedNewToday(targetPoolId, todayStr)) {
-        return { needArbiter: false, pityCandidate: null, unownedCount: 0, chosenAlreadyUnlocked };
-    }
-
     const unownedList = getUnownedDrawableCards(targetPoolId);
     const unownedCount = unownedList.length;
-    if (unownedCount === 0) {
-        return { needArbiter: false, pityCandidate: null, unownedCount: 0, chosenAlreadyUnlocked };
+
+    const awaitWindow = Boolean(enabled && curHour >= startHour && unownedCount > 0);
+    if (!awaitWindow || !chosenAlreadyUnlocked || hasPoolUnlockedNewToday(targetPoolId, todayStr)) {
+        return { needArbiter: false, awaitWindow, pityCandidate: null, unownedCount, chosenAlreadyUnlocked };
     }
 
     const reqDryDays = getRequiredDryDaysForRemainingLocal(unownedCount);
     const lastNewDate = getLastNewDateForPool(targetPoolId);
     const actualDryDays = lastNewDate ? diffCalendarDaysLocal(lastNewDate, todayStr) : 1;
     if (reqDryDays <= 0 || actualDryDays < reqDryDays) {
-        return { needArbiter: false, pityCandidate: null, unownedCount, chosenAlreadyUnlocked };
+        return { needArbiter: false, awaitWindow, pityCandidate: null, unownedCount, chosenAlreadyUnlocked };
     }
 
     const pityCandidate = pickWeightedUnownedCard(targetPoolId);
     if (!pityCandidate) {
-        return { needArbiter: false, pityCandidate: null, unownedCount: 0, chosenAlreadyUnlocked };
+        return { needArbiter: false, awaitWindow, pityCandidate: null, unownedCount, chosenAlreadyUnlocked };
     }
-    return { needArbiter: true, pityCandidate, unownedCount, chosenAlreadyUnlocked };
+    return { needArbiter: true, awaitWindow: true, pityCandidate, unownedCount, chosenAlreadyUnlocked };
 }
 
 function preloadCardImageOrientation(card) {
@@ -3097,7 +3575,23 @@ function preloadCardImageOrientation(card) {
     return () => orientation;
 }
 
-// 統一解析 20:00 階梯保底裁決結果（於開卡動畫蓄力期間並行完成，零穿幫、零卡頓）
+function waitCardImageOrientation(card, timeoutMs = 800) {
+    if (!card || !card.img || !card.img.trim()) return Promise.resolve("");
+    return new Promise(resolve => {
+        const pImg = new Image();
+        const timer = setTimeout(() => resolve(""), timeoutMs);
+        pImg.onload = function() {
+            clearTimeout(timer);
+            if (pImg.naturalWidth > pImg.naturalHeight * 1.05) resolve("is-landscape");
+            else if (pImg.naturalHeight > pImg.naturalWidth * 1.05) resolve("is-portrait");
+            else resolve("is-square");
+        };
+        pImg.onerror = function() { clearTimeout(timer); resolve(""); };
+        pImg.src = `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}`;
+    });
+}
+
+// 統一解析 20:00 階梯保底裁決與雲端校正結果（防呆 A + 防呆 B）
 async function resolveSummonWithDailyNewPity(nick, chosen, targetPoolId, plannedMode, forceExtra, pullKey, today, nowParts, waitMs) {
     const pityCtx = evaluateDailyNewPityContext(targetPoolId, chosen, today);
     const getChosenOrient = preloadCardImageOrientation(chosen);
@@ -3112,21 +3606,52 @@ async function resolveSummonWithDailyNewPity(nick, chosen, targetPoolId, planned
         }
     })();
 
-    if (!pityCtx.needArbiter) {
+    const mustWaitServer = Boolean(pityCtx.needArbiter || pityCtx.awaitWindow);
+
+    if (!mustWaitServer) {
         const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
         syncSummonInBackground(nick, chosen, targetPoolId, forceExtra, pullKey, today, nowParts);
-        const isNewUnlock = isNewPreview || (!wasAlreadyUnlocked);
-        const animWait = typeof waitMs === "function" ? waitMs(isNewUnlock) : waitMs;
+        const initIsNew = isNewPreview || (!wasAlreadyUnlocked);
+        const animWait = typeof waitMs === "function" ? waitMs(initIsNew) : waitMs;
         await new Promise(resolve => setTimeout(resolve, animWait));
+
+        // 揭曉前檢查一次：若背景回應已在動畫期間抵達，直接採用雲端最終卡片
+        const arrived = resolvedPullResults.get(pullKey);
+        if (arrived && arrived.kind === "poolDisabled") {
+            return { aborted: true };
+        }
+        if (arrived && arrived.card) {
+            const cardChanged = String(arrived.card.id || "").trim() !== String(chosen.id || "").trim();
+            const nextOrient = cardChanged ? await waitCardImageOrientation(arrived.card, 800) : getChosenOrient();
+            return {
+                aborted: false,
+                alreadyPulled: arrived.kind === "alreadyPulled",
+                card: arrived.card,
+                orientation: nextOrient,
+                isNewUnlock: arrived.kind === "alreadyPulled" ? false : (isNewPreview || Boolean(arrived.isNewUnlock)),
+                pityTriggered: Boolean(arrived.swapped),
+                forceHideRecycle: Boolean(arrived.hideRecycleBtn),
+                overrideTitle: arrived.kind === "alreadyPulled" ? arrived.reasonTitle : ""
+            };
+        }
+
         return {
             aborted: false,
+            alreadyPulled: false,
             card: chosen,
             orientation: getChosenOrient(),
-            isNewUnlock: isNewUnlock,
-            pityTriggered: false
+            isNewUnlock: initIsNew,
+            pityTriggered: false,
+            forceHideRecycle: false,
+            overrideTitle: ""
         };
     }
 
+    const syncOpts = { deferConflictUi: true };
+    if (pityCtx.needArbiter && pityCtx.pityCandidate) {
+        syncOpts.pityCard = pityCtx.pityCandidate;
+        syncOpts.unownedCount = pityCtx.unownedCount;
+    }
     const arbiterPromise = syncSummonInBackground(
         nick,
         chosen,
@@ -3135,10 +3660,11 @@ async function resolveSummonWithDailyNewPity(nick, chosen, targetPoolId, planned
         pullKey,
         today,
         nowParts,
-        { pityCard: pityCtx.pityCandidate, unownedCount: pityCtx.unownedCount, deferConflictUi: true }
+        syncOpts
     );
     const baseAnimWait = typeof waitMs === "function" ? waitMs(false) : waitMs;
-    const maxArbiterWait = Math.max(baseAnimWait, 3200);
+    // 放寬等待上限至 12 秒（若 GAS 在 4.5 秒內回傳則立刻接續揭曉，零額外拖慢）
+    const maxArbiterWait = Math.max(baseAnimWait, 12000);
     const racedArbiter = Promise.race([
         arbiterPromise,
         new Promise(resolve => setTimeout(() => resolve(null), maxArbiterWait))
@@ -3149,51 +3675,73 @@ async function resolveSummonWithDailyNewPity(nick, chosen, targetPoolId, planned
         new Promise(resolve => setTimeout(resolve, baseAnimWait))
     ]);
 
-    if (resData && (resData.poolDisabled || resData.alreadyPulled)) {
-        if (resData.poolDisabled) {
-            showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
-            activePoolId = "pool1";
-            dexModalPoolId = "pool1";
-            applyPoolTheme("pool1");
-        } else if (resData.alreadyPulled) {
-            const existingName = (resData.existing && resData.existing.cardName) || "花間小卡";
-            const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
-            showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingName}】，${nextResetText} 重置`, 3600);
-        }
+    if (resData && resData.poolDisabled) {
+        markResolverHandledConflict(pullKey);
+        showToast((resData && resData.message) || "✨ 此卡池目前尚未開放喔，敬請期待！", 3200);
+        activePoolId = "pool1";
+        dexModalPoolId = "pool1";
+        applyPoolTheme("pool1");
         return { aborted: true };
+    }
+
+    if (resData && resData.alreadyPulled) {
+        markResolverHandledConflict(pullKey);
+        const existingCard = extractFinalCardFromServerRes(resData, targetPoolId, chosen);
+        const nextResetText = resData.nextResetLabel || getActiveSlotInfo().nextResetLabel;
+        const reasonTitle = `☁️ 本時段已抽過・已同步實際紀錄【${existingCard.name}】`;
+        const existingOrient = await waitCardImageOrientation(existingCard, 800);
+        showToast(`☁️ 雲端紀錄：${nick} 本時段已抽過【${existingCard.name}】，${nextResetText} 重置`, 3800);
+        return {
+            aborted: false,
+            alreadyPulled: true,
+            card: existingCard,
+            orientation: existingOrient,
+            isNewUnlock: false,
+            pityTriggered: false,
+            forceHideRecycle: true,
+            overrideTitle: reasonTitle
+        };
     }
 
     let finalCard = chosen;
     let finalOrient = getChosenOrient();
     let isNewUnlock = isNewPreview;
     let pityTriggered = false;
+    let forceHideRecycle = false;
 
     if (resData && resData.ok) {
-        if (resData.pityTriggered) {
-            pityTriggered = true;
-            const resolvedCard = findCardByIdInPool(targetPoolId, resData.finalCardId) || pityCtx.pityCandidate;
-            if (resolvedCard) {
-                finalCard = resolvedCard;
-                finalOrient = (resolvedCard.id === pityCtx.pityCandidate.id) ? getPityOrient() : "";
-            }
-            isNewUnlock = true;
-        } else {
-            isNewUnlock = isNewPreview || Boolean(resData.isNewUnlock);
+        finalCard = extractFinalCardFromServerRes(resData, targetPoolId, chosen);
+        if (resData.pityTriggered && pityCtx.pityCandidate && String(finalCard.id).trim() === String(chosen.id).trim() && !resData.finalCardId && !resData.finalCardName) {
+            finalCard = pityCtx.pityCandidate;
         }
+        const swapped = String(finalCard.id || "").trim() !== String(chosen.id || "").trim() || Boolean(resData.pityTriggered);
+        pityTriggered = swapped;
+        if (swapped) {
+            finalOrient = (pityCtx.pityCandidate && finalCard.id === pityCtx.pityCandidate.id && getPityOrient())
+                ? getPityOrient()
+                : await waitCardImageOrientation(finalCard, 800);
+        }
+        isNewUnlock = isNewPreview || (typeof resData.isNewUnlock === "boolean" ? resData.isNewUnlock : swapped);
+        forceHideRecycle = Boolean(isNewUnlock);
         if (resData.usedSource !== "額外獲得") {
             saveDevicePullRecordToday(nick, finalCard.name);
         }
     } else {
+        // 逾時（>12s）或斷網時才退回樂觀寫入，之後背景回應抵達時會由 applyCorrectedRevealIfVisible 自動校正卡面
         const { wasAlreadyUnlocked } = applyOptimisticSummonLocal(nick, chosen, targetPoolId, plannedMode, today, nowParts);
         isNewUnlock = isNewPreview || (!wasAlreadyUnlocked);
+        forceHideRecycle = Boolean(isNewUnlock);
     }
 
     return {
         aborted: false,
+        alreadyPulled: false,
         card: finalCard,
         orientation: finalOrient,
         isNewUnlock: isNewUnlock,
-        pityTriggered: pityTriggered
+        pityTriggered: pityTriggered,
+        forceHideRecycle: forceHideRecycle,
+        overrideTitle: ""
     };
 }
 
@@ -3218,6 +3766,7 @@ function onMemberChange() {
     }
     isSummoning = false;
     justRevealed = false;
+    activeRevealMeta = null;
     dragState = null;
     mountGrandGate();
     refreshUI();
@@ -4901,9 +5450,9 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                     showToast(winState === "before"
                         ? "🎄 聖誕限定池僅限 12/21～12/27 開放抽取（圖鑑不限時間永久可看）！"
                         : "🎄 聖誕限定抽取期間（12/21～12/27）已結束，點右下角全圖鑑仍可永久欣賞喔！");
-                } else if (isFullDexCompleted("pool5")) {
+                } else if (isFullDexCompleted("xmas")) {
                     showToast("🎄 聖誕限定全圖鑑已集滿！");
-                } else if (!hasDrawableCards("pool5")) {
+                } else if (!hasDrawableCards("xmas")) {
                     showToast("🎄 聖誕限定卡片準備中（資料夾「花間夜櫻抽卡聖誕」尚未上傳）！");
                 } else if (!nick) {
                     showToast("請先在上方點選你的公會暱稱再拉蝴蝶結喔！");
@@ -5015,14 +5564,14 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         const arena = document.getElementById("sealArena");
         if (!arena) return;
 
-        const poolCfg = getPoolConfig("pool5");
+        const poolCfg = getPoolConfig("xmas");
         const sel = document.getElementById("memberSelect");
         const nick = sel ? String(sel.value || "").trim() : "";
         const winState = getXmasWindowState();
         const isDrawOpen = isXmasDrawOpenNow();
-        const isPreview = isPool5PreviewMode() || Boolean(cloudState && cloudState.xmasTestBypass);
-        const completed = isFullDexCompleted("pool5");
-        const poolEmpty = !hasDrawableCards("pool5");
+        const isPreview = isXmasPreviewMode() || Boolean(cloudState && cloudState.xmasTestBypass);
+        const completed = isFullDexCompleted("xmas");
+        const poolEmpty = !hasDrawableCards("xmas");
         const avail = getDrawAvailability(nick);
         const canInteract = isDrawOpen && !completed && !poolEmpty && avail.canDraw;
 
@@ -5052,14 +5601,14 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                 <div class="xmas-closed-footer">
                     <div class="xmas-closed-title">${closedTitle}</div>
                     <div class="xmas-closed-sub">${closedSub}</div>
-                    <button type="button" class="xmas-closed-dex-btn" onclick="openFullDex('pool5')">📖 查看聖誕限定圖鑑（不限時間）</button>
+                    <button type="button" class="xmas-closed-dex-btn" onclick="openFullDex('xmas')">📖 查看聖誕限定圖鑑（不限時間）</button>
                 </div>`;
         } else if (completed) {
             footerHtml = `
                 <div class="xmas-closed-footer">
                     <div class="xmas-closed-title">✨ 聖誕限定全圖鑑已集滿 ✨</div>
                     <div class="xmas-closed-sub">恭喜公會全數收藏星霜夜櫻限定卡！</div>
-                    <button type="button" class="xmas-closed-dex-btn" onclick="openFullDex('pool5')">📖 欣賞聖誕全圖鑑</button>
+                    <button type="button" class="xmas-closed-dex-btn" onclick="openFullDex('xmas')">📖 欣賞聖誕全圖鑑</button>
                 </div>`;
         } else if (poolEmpty) {
             footerHtml = `
@@ -5106,13 +5655,13 @@ const XMAS_GIFTBOX_ENGINE = (() => {
                             </g>
                         </svg>
                         <div class="xmas-card-riser" id="xmasCardRiser">
-                            <img src="${poolCfg.cardBack}" data-pool-id="pool5" alt="聖誕限定卡背" onerror="fallbackCardBack(this)">
+                            <img src="${poolCfg.cardBack}" data-pool-id="xmas" alt="聖誕限定卡背" onerror="fallbackCardBack(this)">
                         </div>
                         <div class="xmas-box-body-wrap" id="xmasBoxBodyWrap">
-                            <img class="xmas-layer-img" src="${poolCfg.gateCover}" data-pool-id="pool5" style="clip-path:inset(50% 0 0 0)" alt="聖誕禮物箱盒身" onerror="fallbackGateCover(this)">
+                            <img class="xmas-layer-img" src="${poolCfg.gateCover}" data-pool-id="xmas" style="clip-path:inset(50% 0 0 0)" alt="聖誕禮物箱盒身" onerror="fallbackGateCover(this)">
                         </div>
                         <div class="xmas-box-lid-wrap" id="xmasBoxLidWrap">
-                            <img class="xmas-layer-img xmas-static-lid-full" id="xmasStaticLidFull" src="${poolCfg.gateCover}" data-pool-id="pool5" alt="聖誕禮物箱盒蓋" onerror="fallbackGateCover(this)">
+                            <img class="xmas-layer-img xmas-static-lid-full" id="xmasStaticLidFull" src="${poolCfg.gateCover}" data-pool-id="xmas" alt="聖誕禮物箱盒蓋" onerror="fallbackGateCover(this)">
                         </div>
                         <div class="xmas-tail-diag-wrap is-left" id="xmasBlueBot">
                             <img src="${tailSrc}" alt="">
@@ -5206,7 +5755,7 @@ function mountGrandGate() {
     const arena = document.getElementById('sealArena');
     if (!arena) return;
 
-    if (normalizePoolId(activePoolId) === "pool5") {
+    if (normalizePoolId(activePoolId) === "xmas") {
         XMAS_GIFTBOX_ENGINE.mount();
         return;
     }
@@ -5239,7 +5788,7 @@ function mountGrandGate() {
             ? `<div class="soon-gate-box">
                    <span class="soon-gate-tag">${poolCfg.tabLabel}</span>
                    <div class="soon-gate-title">✨ 敬請期待 ✨</div>
-                   <div class="soon-gate-sub">秘境森語卡包準備中<br>開放後即可拉開大門抽卡</div>
+                   <div class="soon-gate-sub">${poolCfg.shortLabel}卡包準備中<br>開放後即可拉開大門抽卡</div>
                </div>`
             : (isExtraMode
                 ? `<div class="drag-pill" style="border-color:${poolCfg.pillBorder};color:${poolCfg.pillColor}">🎟️ 下拉使用額外獲得次數（剩 ${avail.extraCount} 次）</div>
@@ -5448,7 +5997,7 @@ function buildRevealBurstHtml(isNewUnlock = false) {
 
 async function completeXmasGiftSummon(nick) {
     if (isSummoning) return;
-    const targetPoolId = "pool5";
+    const targetPoolId = "xmas";
     const poolCfg = getPoolConfig(targetPoolId);
 
     if (!isXmasDrawOpenNow()) {
@@ -5528,6 +6077,8 @@ async function completeXmasGiftSummon(nick) {
     const finalChosen = resolved.card;
     const preloadedOrientation = resolved.orientation;
     const isNewUnlock = resolved.isNewUnlock;
+    const isConflictExisting = Boolean(resolved.alreadyPulled);
+    const hideRecycleOnReveal = Boolean(resolved.forceHideRecycle || isConflictExisting);
 
     XMAS_GIFTBOX_ENGINE.playClimaxFlip(isNewUnlock);
 
@@ -5535,16 +6086,27 @@ async function completeXmasGiftSummon(nick) {
         const meterWrap = document.getElementById('pullMeterWrap');
         if (meterWrap) meterWrap.style.display = 'none';
 
-        renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock);
+        activeRevealMeta = {
+            pullKey,
+            nick,
+            poolId: targetPoolId,
+            cardId: finalChosen.id,
+            cardName: finalChosen.name,
+            isNewUnlock,
+            forceHideRecycle: hideRecycleOnReveal
+        };
+        renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock, {
+            pullKey,
+            forceHideRecycle: hideRecycleOnReveal
+        });
+        if (hideRecycleOnReveal) removeRevealRecycleButtonIfPresent();
         isSummoning = false;
         justRevealed = true;
         refreshUI();
         if (titleEl) {
-            titleEl.textContent = isNewUnlock
-                ? `❄️ NEW 解鎖！【${nick}】在星霜童話夜發現了【${finalChosen.name}】！`
-                : `🎄 【${nick}】拆開聖誕禮物箱獲得了【${finalChosen.name}】！`;
+            titleEl.textContent = resolved.overrideTitle || buildRevealTitleByPool(targetPoolId, nick, finalChosen.name, isNewUnlock);
         }
-        if (isNewUnlock) {
+        if (isNewUnlock && !isConflictExisting) {
             showToast(`❄️ 恭喜【${nick}】解鎖聖誕限定全新圖鑑【${finalChosen.name}】！`, 3400);
         }
     }, 420);
@@ -5655,16 +6217,29 @@ async function completePackTearSummon(nick) {
                 }
             }
 
-            renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock);
+            const isConflictExisting = Boolean(resolved.alreadyPulled);
+            const hideRecycleOnReveal = Boolean(resolved.forceHideRecycle || isConflictExisting);
+            activeRevealMeta = {
+                pullKey,
+                nick,
+                poolId: targetPoolId,
+                cardId: finalChosen.id,
+                cardName: finalChosen.name,
+                isNewUnlock,
+                forceHideRecycle: hideRecycleOnReveal
+            };
+            renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock, {
+                pullKey,
+                forceHideRecycle: hideRecycleOnReveal
+            });
+            if (hideRecycleOnReveal) removeRevealRecycleButtonIfPresent();
             isSummoning = false;
             justRevealed = true;
             refreshUI();
             if (titleEl) {
-                titleEl.textContent = isNewUnlock
-                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${finalChosen.name}】！`
-                    : `🎉 【${nick}】拆包獲得了【${finalChosen.name}】！`;
+                titleEl.textContent = resolved.overrideTitle || buildRevealTitleByPool(targetPoolId, nick, finalChosen.name, isNewUnlock);
             }
-            if (isNewUnlock) {
+            if (isNewUnlock && !isConflictExisting) {
                 showToast(`🌟 恭喜【${nick}】解鎖第四彈全新圖鑑【${finalChosen.name}】！`, 3400);
             }
 
@@ -5777,16 +6352,29 @@ async function completeSingleCardSummon(nick) {
                 }
             }
 
-            renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock);
+            const isConflictExisting = Boolean(resolved.alreadyPulled);
+            const hideRecycleOnReveal = Boolean(resolved.forceHideRecycle || isConflictExisting);
+            activeRevealMeta = {
+                pullKey,
+                nick,
+                poolId: targetPoolId,
+                cardId: finalChosen.id,
+                cardName: finalChosen.name,
+                isNewUnlock,
+                forceHideRecycle: hideRecycleOnReveal
+            };
+            renderCardReveal(finalChosen, nick, preloadedOrientation, isNewUnlock, {
+                pullKey,
+                forceHideRecycle: hideRecycleOnReveal
+            });
+            if (hideRecycleOnReveal) removeRevealRecycleButtonIfPresent();
             isSummoning = false;
             justRevealed = true;
             refreshUI();
             if (titleEl) {
-                titleEl.textContent = isNewUnlock
-                    ? `🌟 NEW 解鎖！【${nick}】首次發現了【${finalChosen.name}】！`
-                    : `🎉 【${nick}】抽中了【${finalChosen.name}】！`;
+                titleEl.textContent = resolved.overrideTitle || buildRevealTitleByPool(targetPoolId, nick, finalChosen.name, isNewUnlock);
             }
-            if (isNewUnlock) {
+            if (isNewUnlock && !isConflictExisting) {
                 showToast(`🌟 恭喜【${nick}】解鎖全新圖鑑【${finalChosen.name}】！`, 3400);
             }
 
@@ -5855,7 +6443,7 @@ function refreshUI() {
 
     const activeCfg = getPoolConfig(activePoolId);
     const avail = getDrawAvailability(nick);
-    const isXmasClosed = (activeCfg.id === "pool5" && !isXmasDrawOpenNow());
+    const isXmasClosed = (activeCfg.id === "xmas" && !isXmasDrawOpenNow());
     if (cloudSyncStatus === "syncing") {
         pill.className = 'quota-pill';
         pill.textContent = '⏳ 雲端同步中...';
@@ -5963,13 +6551,13 @@ function refreshUI() {
         }
     }
 
-    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(pid => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].forEach(pid => {
         const list = getVisibleDexCards(pid);
         const dexMap = getPoolDex(pid);
         const uCnt = list.filter(c => Boolean(findDexRecord(dexMap, c.id))).length;
         const badgeEl = document.getElementById("poolTabCount_" + pid);
         if (badgeEl) {
-            if (pid === "pool5") {
+            if (pid === "xmas") {
                 if (list.length === 0) {
                     badgeEl.textContent = isXmasDrawOpenNow() ? "準備中" : "12/21–27";
                 } else {
@@ -5987,7 +6575,7 @@ function refreshUI() {
     document.getElementById('dexUnlockedCount').textContent = unlockedCount;
     document.getElementById('dexTotalCount').textContent = visibleDexCards.length;
 
-    const showPoolTags = isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || isPool5EnabledNow() || (cloudState.logs || []).some(e => normalizePoolId(e && e.poolId) !== "pool1");
+    const showPoolTags = isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || isPool5EnabledNow() || isXmasEnabledNow() || (cloudState.logs || []).some(e => normalizePoolId(e && e.poolId) !== "pool1");
     document.getElementById('todayDateLabel').textContent = showPoolTags
         ? `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（全卡池合併紀錄）`
         : `日期：${todayStr}｜時段 ${slotInfo.slotLabel}（重置 00/08/12/20 點）`;
@@ -6170,7 +6758,7 @@ async function confirmRecycleCard() {
     }
 }
 
-function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock = false) {
+function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock = false, options = {}) {
     const arena = document.getElementById('sealArena');
     const hasRealImg = Boolean(card.img && card.img.trim());
     const imgUrl = hasRealImg ? `${encodeRepoPath(card.img)}?v=${GACHA_CARD_VER}` : '';
@@ -6202,8 +6790,11 @@ function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock
            <div class="new-shockwave-ring delay"></div>`
         : '';
     const nextAvail = getDrawAvailability(memberName);
-    const allowRecycle = canRecycleDrawnCard(card, memberName, activePoolId, isNewUnlock);
-    const currentPullKey = `${memberName}_${activePoolId}_${card.id}_${Date.now()}`;
+    const forceHideRecycle = Boolean(options && options.forceHideRecycle);
+    const allowRecycle = !forceHideRecycle && canRecycleDrawnCard(card, memberName, activePoolId, isNewUnlock);
+    const currentPullKey = (options && options.pullKey)
+        ? String(options.pullKey)
+        : `${memberName}_${activePoolId}_${card.id}_${Date.now()}`;
     const recyclePtsNow = getMemberRecyclePoints(memberName);
     const recycleBtnHtml = allowRecycle
         ? `<div class="recycle-status-inline" id="recyclePointsBadge">♻️ ${escapeHtml(memberName)} 回收點數：${recyclePtsNow} / ${RECYCLE_THRESHOLD}</div>
@@ -6246,13 +6837,34 @@ function renderCardReveal(card, memberName, initialOrientation = "", isNewUnlock
 }
 
 function continueWithExtraDraw() {
+    if (isSummoning || isWaitingExtraSync) return;
+    const prevKey = activeRevealMeta && activeRevealMeta.pullKey;
+    const prevPromise = prevKey ? activeSyncPromisesByPullKey.get(prevKey) : null;
+
+    if (prevKey && inflightPullKeys.has(prevKey) && prevPromise) {
+        isWaitingExtraSync = true;
+        showToast("⏳ 正在確認上一抽雲端紀錄與 3+1 獎勵，請稍候...", 2200);
+        Promise.race([
+            prevPromise,
+            new Promise(resolve => setTimeout(resolve, 4000))
+        ]).finally(() => {
+            isWaitingExtraSync = false;
+            activeRevealMeta = null;
+            justRevealed = false;
+            mountGrandGate();
+            refreshUI();
+        });
+        return;
+    }
+
+    activeRevealMeta = null;
     justRevealed = false;
     mountGrandGate();
     refreshUI();
 }
 
 function openFullDex(targetPoolId = activePoolId) {
-    const openDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5"].filter(id => isPoolDexTabAllowed(id));
+    const openDexPools = ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].filter(id => isPoolDexTabAllowed(id));
     const hasMultiPools = openDexPools.length > 1;
     let pid = normalizePoolId(targetPoolId);
     if (!isPoolDexTabAllowed(pid)) pid = "pool1";
@@ -6267,10 +6879,11 @@ function openFullDex(targetPoolId = activePoolId) {
         dexTabsEl.style.display = hasMultiPools ? "" : "none";
         dexTabsEl.classList.toggle("cols-3", openPoolsCnt === 3);
         dexTabsEl.classList.toggle("cols-4", openPoolsCnt === 4);
-        dexTabsEl.classList.toggle("cols-5", openPoolsCnt >= 5);
+        dexTabsEl.classList.toggle("cols-5", openPoolsCnt === 5);
+        dexTabsEl.classList.toggle("cols-6", openPoolsCnt >= 6);
     }
 
-    ["pool1", "pool2", "pool3", "pool4", "pool5"].forEach(id => {
+    ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"].forEach(id => {
         const t = document.getElementById("dexTab_" + id);
         if (t) {
             t.style.display = isPoolDexTabAllowed(id) ? "" : "none";
@@ -6305,7 +6918,7 @@ function openFullDex(targetPoolId = activePoolId) {
         `;
         document.getElementById('dexModal').classList.add('open');
         return;
-    } else if (pid === "pool5") {
+    } else if (pid === "xmas") {
         const winState = getXmasWindowState();
         const xmasNote = winState === "ended"
             ? "12/21–12/27 期間限定抽取已結束・圖鑑不限時間永久珍藏"
@@ -6448,7 +7061,10 @@ window.addEventListener('DOMContentLoaded', async function() {
         if (slotChanged || treeStale || forceTree) {
             lastObservedSlotKey = nowSlotKey;
             const shouldRemountGate = slotChanged || forceTree || !justRevealed;
-            if (shouldRemountGate) justRevealed = false;
+            if (shouldRemountGate) {
+                justRevealed = false;
+                activeRevealMeta = null;
+            }
             await Promise.all([
                 loadGachaCardsFromGitHub(forceTree),
                 loadAllMembersStateOnInit(forceTree)
@@ -6505,7 +7121,7 @@ window.addEventListener('DOMContentLoaded', async function() {
             await syncIfNeeded(true);
             const _syncCfg = getPoolConfig(activePoolId);
             const _syncCnt = getVisibleDexCards(activePoolId).length;
-            showToast((isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || isPool5EnabledNow())
+            showToast((isPool2EnabledNow() || isPool3EnabledNow() || isPool4EnabledNow() || isPool5EnabledNow() || isXmasEnabledNow())
                 ? (_syncCnt > 0
                     ? `✨ 已清快取並同步（${_syncCfg.shortLabel}共 ${_syncCnt} 張｜連點兩下強制重整）`
                     : `✨ 已清快取並同步（${_syncCfg.tabLabel} 敬請期待）`)

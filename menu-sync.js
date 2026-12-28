@@ -2,10 +2,14 @@
 (function(){
     const GITHUB_OWNER = "qscxz19920516";
     const GITHUB_REPO = "Kakan";
-    const SITE_VER = "20261227_v05";
+<<<<<<< HEAD
+    const SITE_VER = "20261228_v05";
+=======
+    const SITE_VER = "20261228_v04";
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
     const TREE_CACHE_KEY = "huajian_kakan_raw_tree_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
     const CACHE_KEY = "huajian_kakan_series_" + SITE_VER + "_" + GITHUB_OWNER + "_" + GITHUB_REPO;
-    const EXCLUDED_FOLDERS = new Set([".github", "assets", "css", "js", "images", "img", "fonts", "職業", "職業介紹", "小卡", "小卡圖鑑", "角色圖鑑", "腳色圖鑑", "card", "cards", "御神籤", "遊戲攻略", "小說", "花間夜櫻抽卡", "花間夜櫻抽卡2", "花間夜櫻抽卡3", "花間夜櫻抽卡4", "花間夜櫻抽卡聖誕"]);
+    const EXCLUDED_FOLDERS = new Set([".github", "assets", "css", "js", "images", "img", "fonts", "職業", "職業介紹", "小卡", "小卡圖鑑", "角色圖鑑", "腳色圖鑑", "card", "cards", "御神籤", "遊戲攻略", "小說", "花間夜櫻抽卡", "花間夜櫻抽卡2", "花間夜櫻抽卡3", "花間夜櫻抽卡4", "花間夜櫻抽卡5", "花間夜櫻抽卡聖誕"]);
 
     const PINNED_NEW_SERIES = [
         "花間 × 水果精靈",
