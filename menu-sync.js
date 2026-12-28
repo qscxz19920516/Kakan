@@ -3,7 +3,11 @@
     const GITHUB_OWNER = "qscxz19920516";
     const GITHUB_REPO = "Kakan";
 <<<<<<< HEAD
+<<<<<<< HEAD
     const SITE_VER = "20261228_v05";
+=======
+    const SITE_VER = "20261228_v04";
+>>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
 =======
     const SITE_VER = "20261228_v04";
 >>>>>>> 2e291cb221f49969d74bdf04960b7d423e246fb0
