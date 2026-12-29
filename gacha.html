@@ -552,14 +552,10 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
     .dex-pool-tabs.cols-3 .dex-pool-tab{padding:6px 4px;font-size:.73rem}
     .dex-pool-tabs.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dex-pool-tabs.cols-4 .dex-pool-tab{padding:6px 6px;font-size:.74rem}
-    .pool-switcher.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .pool-switcher.cols-5 .pool-tab{grid-column:span 1;padding:7px 6px;font-size:.74rem;gap:4px}
-    .pool-switcher.cols-5 .pool-tab[data-pool="pool4"]{grid-column:span 1}
-    .pool-switcher.cols-5 .pool-tab[data-pool="pool5"],.pool-switcher.cols-5 .pool-tab[data-pool="xmas"]{grid-column:1/-1;font-size:.78rem}
-    .dex-pool-tabs.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .dex-pool-tabs.cols-5 .dex-pool-tab{grid-column:span 1;padding:6px 6px;font-size:.73rem}
-    .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"]{grid-column:span 1}
-    .dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="xmas"]{grid-column:1/-1;font-size:.77rem}
+    .pool-switcher.cols-5{display:flex;flex-wrap:wrap;gap:8px}
+    .pool-switcher.cols-5 .pool-tab{flex:1 1 calc(50% - 4px);min-width:0;padding:7px 6px;font-size:.74rem;gap:4px}
+    .dex-pool-tabs.cols-5{display:flex;flex-wrap:wrap;gap:8px}
+    .dex-pool-tabs.cols-5 .dex-pool-tab{flex:1 1 calc(50% - 4px);min-width:0;padding:6px 6px;font-size:.73rem}
     .pool-switcher.cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pool-switcher.cols-6 .pool-tab{grid-column:span 1;padding:7px 6px;font-size:.74rem;gap:4px}
     .dex-pool-tabs.cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -570,7 +566,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 聖誕特殊彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261229_v01") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261229_v02") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -624,21 +620,19 @@ body.pool-christmas .gacha-toast{background:rgba(13,22,44,.96);border-color:rgba
 body.pool-christmas .pool-switcher{background:rgba(10,18,38,.72);border-color:rgba(243,216,156,.38)}
 body.pool-christmas .pool-tab{color:#dbeafe}
 
-.pool-switcher.cols-5{grid-template-columns:repeat(6,minmax(0,1fr));max-width:700px}
-.pool-switcher.cols-5 .pool-tab{grid-column:span 2}
-.pool-switcher.cols-5 .pool-tab[data-pool="pool4"],.pool-switcher.cols-5 .pool-tab[data-pool="pool5"],.pool-switcher.cols-5 .pool-tab[data-pool="xmas"]{grid-column:span 3}
+.pool-switcher.cols-5{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:700px}
+.pool-switcher.cols-5 .pool-tab{flex:1 1 calc(33.333% - 6px);min-width:0}
 .pool-tab.active[data-pool="xmas"]{background:linear-gradient(135deg,#9f1239 0%,#6b1839 55%,#1e3a8a 100%);border-color:#fde68a;color:#fffbeb;box-shadow:0 4px 16px rgba(159,18,57,.52),0 0 14px rgba(186,230,253,.26)}
 .pool-tab[data-pool="xmas"] .pool-tab-badge{background:rgba(159,18,57,.45);border-color:rgba(253,230,138,.55);color:#fef3c7}
 .pool-tab.active[data-pool="xmas"] .pool-tab-badge{background:rgba(253,230,138,.24);border-color:#fde68a;color:#fffbeb}
-.dex-pool-tabs.cols-5{grid-template-columns:repeat(6,minmax(0,1fr))}
-.dex-pool-tabs.cols-5 .dex-pool-tab{grid-column:span 2}
-.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool4"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="pool5"],.dex-pool-tabs.cols-5 .dex-pool-tab[data-pool="xmas"]{grid-column:span 3}
+.dex-pool-tabs.cols-5{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dex-pool-tabs.cols-5 .dex-pool-tab{flex:1 1 calc(33.333% - 6px);min-width:0}
 .dex-pool-tab.active[data-pool="xmas"]{background:linear-gradient(135deg,#9f1239,#1e3a8a);border-color:#fde68a;color:#fffbeb}
 .log-pool-tag.xmas{background:rgba(159,18,57,.32);border:1px solid rgba(253,230,138,.72);color:#fef3c7}
 
 /* 第五彈：花箋密語（暖陽野外野薔薇花原 × 奶油水彩花箋 × 珊瑚粉金；ID pool5）主題切換 (body.pool-floralletter) */
 body.pool-floralletter{background:#fdf6ee;color:#4a3338}
-body.pool-floralletter::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,250,244,.34) 0%,rgba(255,247,238,.26) 45%,rgba(252,240,232,.46) 100%),radial-gradient(circle at 50% 24%,rgba(255,255,255,.32) 0%,rgba(255,228,216,.14) 50%,transparent 75%),url("花箋密語背景.jpg?v=20261229_v01") center center/cover no-repeat}
+body.pool-floralletter::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,250,244,.34) 0%,rgba(255,247,238,.26) 45%,rgba(252,240,232,.46) 100%),radial-gradient(circle at 50% 24%,rgba(255,255,255,.32) 0%,rgba(255,228,216,.14) 50%,transparent 75%),url("花箋密語背景.jpg?v=20261229_v02") center center/cover no-repeat}
 body.pool-floralletter .star-mote{width:11px !important;height:8px !important;border-radius:14px 0 14px 0;background:linear-gradient(135deg,#fff5f7 0%,#ffb7c5 55%,#f6c278 100%);box-shadow:0 2px 8px rgba(232,126,144,.36);animation-name:floralPetalDrift}
 @keyframes floralPetalDrift{0%{transform:translate3d(-12px,-10vh,0) rotate(0deg) scale(.75);opacity:0}14%{opacity:.92}50%{transform:translate3d(26px,46vh,0) rotate(160deg) scale(1);opacity:.88}86%{opacity:.78}100%{transform:translate3d(-18px,106vh,0) rotate(330deg) scale(.85);opacity:0}}
 body.pool-floralletter .top-panel{background:rgba(255,251,246,.88);border-color:rgba(229,152,163,.62);box-shadow:0 10px 28px rgba(154,96,105,.16),inset 0 0 24px rgba(255,244,230,.65);color:#4a3338}
@@ -831,10 +825,10 @@ body.pool-floralletter .log-pool-tag.xmas{background:#ffe4e6;border-color:#fda4a
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261229_v01">
+<link rel="stylesheet" href="site-menu.css?v=20261229_v02">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261229_v01";
+const SITE_VERSION = "20261229_v02";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -862,8 +856,8 @@ const SITE_VERSION = "20261229_v01";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261229_v01"></script>
-<script src="leaderboard-config.js?v=20261229_v01"></script>
+<script src="site-menu.js?v=20261229_v02"></script>
+<script src="leaderboard-config.js?v=20261229_v02"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -1028,10 +1022,10 @@ const SITE_VERSION = "20261229_v01";
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261229_v01"></script>
+<script src="menu-sync.js?v=20261229_v02"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261229_v01";
+const GACHA_CARD_VER = "20261229_v02";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v2";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v2";
 
@@ -1489,6 +1483,11 @@ const SELECTED_NICK_KEY = "huajian_tos_selected_nick_v1";
 const GACHA_RESET_HOURS = [0, 8, 12, 20];
 const DEFAULT_DAILY_MILESTONE_ENABLED = true;
 const DEFAULT_SOFT_BRAKE_ENABLED = true;
+const DEFAULT_SOFT_BRAKE_MODE = "daily_range";
+const DEFAULT_DAILY_NEW_RANGE_MIN = 3;
+const DEFAULT_DAILY_NEW_RANGE_MAX = 7;
+const DEFAULT_DAILY_DAY1_GUARD = 15;
+const DEFAULT_DAILY_POST_CAP_MULT = 0.02;
 const DEFAULT_DAILY_NEW_PITY_ENABLED = true;
 const DEFAULT_DAILY_NEW_PITY_START_HOUR = 20;
 const DEFAULT_DAILY_NEW_PITY_MAX_WINDOW = 12;
@@ -1701,8 +1700,14 @@ let cloudState = {
     recycleByMember: {},
     dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
     softBrakeEnabled: DEFAULT_SOFT_BRAKE_ENABLED,
+    softBrakeMode: DEFAULT_SOFT_BRAKE_MODE,
     softBrakeMultipliers: SOFT_BRAKE_SLOT_MULTIPLIERS.slice(),
     softBrakeMinUnlocked: SOFT_BRAKE_MIN_UNLOCKED_GUARD,
+    dailyNewRangeMin: DEFAULT_DAILY_NEW_RANGE_MIN,
+    dailyNewRangeMax: DEFAULT_DAILY_NEW_RANGE_MAX,
+    dailyNewTargetByPool: { pool1: 5, pool2: 5, pool3: 5, pool4: 5, pool5: 5, xmas: 5 },
+    dailyDay1Guard: DEFAULT_DAILY_DAY1_GUARD,
+    dailyPostCapMult: DEFAULT_DAILY_POST_CAP_MULT,
     dailyNewPityEnabled: DEFAULT_DAILY_NEW_PITY_ENABLED,
     dailyNewPityStartHour: DEFAULT_DAILY_NEW_PITY_START_HOUR,
     dailyNewPityMaxWindow: DEFAULT_DAILY_NEW_PITY_MAX_WINDOW,
@@ -1781,6 +1786,12 @@ function loadLocalDailyLock() {
             const savedRecycle = (raw.recycleByMember && typeof raw.recycleByMember === "object") ? raw.recycleByMember : {};
             const savedMilestoneEnabled = (typeof raw.dailyMilestoneEnabled === "boolean") ? raw.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED;
             const savedSoftBrakeEnabled = (typeof raw.softBrakeEnabled === "boolean") ? raw.softBrakeEnabled : DEFAULT_SOFT_BRAKE_ENABLED;
+            const savedSoftBrakeMode = (raw.softBrakeMode === "slot" || raw.softBrakeMode === "daily_range") ? raw.softBrakeMode : DEFAULT_SOFT_BRAKE_MODE;
+            const savedDailyRangeMin = Number.isFinite(Number(raw.dailyNewRangeMin)) ? Math.max(1, Math.min(50, Math.floor(Number(raw.dailyNewRangeMin)))) : DEFAULT_DAILY_NEW_RANGE_MIN;
+            const savedDailyRangeMax = Number.isFinite(Number(raw.dailyNewRangeMax)) ? Math.max(savedDailyRangeMin, Math.min(50, Math.floor(Number(raw.dailyNewRangeMax)))) : DEFAULT_DAILY_NEW_RANGE_MAX;
+            const savedDailyTargetByPool = (raw.dailyNewTargetByPool && typeof raw.dailyNewTargetByPool === "object") ? raw.dailyNewTargetByPool : { pool1: 5, pool2: 5, pool3: 5, pool4: 5, pool5: 5, xmas: 5 };
+            const savedDailyDay1Guard = Number.isFinite(Number(raw.dailyDay1Guard)) ? Math.max(0, Math.min(40, Math.floor(Number(raw.dailyDay1Guard)))) : DEFAULT_DAILY_DAY1_GUARD;
+            const savedDailyPostCapMult = Number.isFinite(Number(raw.dailyPostCapMult)) ? Math.max(0.005, Math.min(1, Number(raw.dailyPostCapMult))) : DEFAULT_DAILY_POST_CAP_MULT;
             const savedSoftBrakeMultipliers = normalizeSoftBrakeMultipliers(raw.softBrakeMultipliers);
             const savedSoftBrakeMinUnlocked = (raw.softBrakeMinUnlocked !== undefined && raw.softBrakeMinUnlocked !== null && Number.isFinite(Number(raw.softBrakeMinUnlocked)))
                 ? Math.max(0, Math.min(20, Math.floor(Number(raw.softBrakeMinUnlocked))))
@@ -1825,8 +1836,14 @@ function loadLocalDailyLock() {
                     recycleByMember: savedRecycle,
                     dailyMilestoneEnabled: savedMilestoneEnabled,
                     softBrakeEnabled: savedSoftBrakeEnabled,
+                    softBrakeMode: savedSoftBrakeMode,
                     softBrakeMultipliers: savedSoftBrakeMultipliers,
                     softBrakeMinUnlocked: savedSoftBrakeMinUnlocked,
+                    dailyNewRangeMin: savedDailyRangeMin,
+                    dailyNewRangeMax: savedDailyRangeMax,
+                    dailyNewTargetByPool: savedDailyTargetByPool,
+                    dailyDay1Guard: savedDailyDay1Guard,
+                    dailyPostCapMult: savedDailyPostCapMult,
                     dailyNewPityEnabled: savedDailyNewPityEnabled,
                     dailyNewPityStartHour: savedDailyNewPityStartHour,
                     dailyNewPityMaxWindow: savedDailyNewPityMaxWindow,
@@ -1859,8 +1876,14 @@ function loadLocalDailyLock() {
                 recycleByMember: savedRecycle,
                 dailyMilestoneEnabled: savedMilestoneEnabled,
                 softBrakeEnabled: savedSoftBrakeEnabled,
+                softBrakeMode: savedSoftBrakeMode,
                 softBrakeMultipliers: savedSoftBrakeMultipliers,
                 softBrakeMinUnlocked: savedSoftBrakeMinUnlocked,
+                dailyNewRangeMin: savedDailyRangeMin,
+                dailyNewRangeMax: savedDailyRangeMax,
+                dailyNewTargetByPool: savedDailyTargetByPool,
+                dailyDay1Guard: savedDailyDay1Guard,
+                dailyPostCapMult: savedDailyPostCapMult,
                 dailyNewPityEnabled: savedDailyNewPityEnabled,
                 dailyNewPityStartHour: savedDailyNewPityStartHour,
                 dailyNewPityMaxWindow: savedDailyNewPityMaxWindow,
@@ -1894,8 +1917,14 @@ function loadLocalDailyLock() {
         recycleByMember: {},
         dailyMilestoneEnabled: DEFAULT_DAILY_MILESTONE_ENABLED,
         softBrakeEnabled: DEFAULT_SOFT_BRAKE_ENABLED,
+        softBrakeMode: DEFAULT_SOFT_BRAKE_MODE,
         softBrakeMultipliers: SOFT_BRAKE_SLOT_MULTIPLIERS.slice(),
         softBrakeMinUnlocked: SOFT_BRAKE_MIN_UNLOCKED_GUARD,
+        dailyNewRangeMin: DEFAULT_DAILY_NEW_RANGE_MIN,
+        dailyNewRangeMax: DEFAULT_DAILY_NEW_RANGE_MAX,
+        dailyNewTargetByPool: { pool1: 5, pool2: 5, pool3: 5, pool4: 5, pool5: 5, xmas: 5 },
+        dailyDay1Guard: DEFAULT_DAILY_DAY1_GUARD,
+        dailyPostCapMult: DEFAULT_DAILY_POST_CAP_MULT,
         dailyNewPityEnabled: DEFAULT_DAILY_NEW_PITY_ENABLED,
         dailyNewPityStartHour: DEFAULT_DAILY_NEW_PITY_START_HOUR,
         dailyNewPityMaxWindow: DEFAULT_DAILY_NEW_PITY_MAX_WINDOW,
@@ -1936,6 +1965,12 @@ function saveLocalDailyLock(st) {
             recycleByMember: st.recycleByMember || {},
             dailyMilestoneEnabled: (typeof st.dailyMilestoneEnabled === "boolean") ? st.dailyMilestoneEnabled : DEFAULT_DAILY_MILESTONE_ENABLED,
             softBrakeEnabled: (typeof st.softBrakeEnabled === "boolean") ? st.softBrakeEnabled : DEFAULT_SOFT_BRAKE_ENABLED,
+            softBrakeMode: (st.softBrakeMode === "slot" || st.softBrakeMode === "daily_range") ? st.softBrakeMode : DEFAULT_SOFT_BRAKE_MODE,
+            dailyNewRangeMin: Number.isFinite(Number(st.dailyNewRangeMin)) ? Math.max(1, Math.min(50, Math.floor(Number(st.dailyNewRangeMin)))) : DEFAULT_DAILY_NEW_RANGE_MIN,
+            dailyNewRangeMax: Number.isFinite(Number(st.dailyNewRangeMax)) ? Math.max(1, Math.min(50, Math.floor(Number(st.dailyNewRangeMax)))) : DEFAULT_DAILY_NEW_RANGE_MAX,
+            dailyNewTargetByPool: (st.dailyNewTargetByPool && typeof st.dailyNewTargetByPool === "object") ? st.dailyNewTargetByPool : { pool1: 5, pool2: 5, pool3: 5, pool4: 5, pool5: 5, xmas: 5 },
+            dailyDay1Guard: Number.isFinite(Number(st.dailyDay1Guard)) ? Math.max(0, Math.min(40, Math.floor(Number(st.dailyDay1Guard)))) : DEFAULT_DAILY_DAY1_GUARD,
+            dailyPostCapMult: Number.isFinite(Number(st.dailyPostCapMult)) ? Math.max(0.005, Math.min(1, Number(st.dailyPostCapMult))) : DEFAULT_DAILY_POST_CAP_MULT,
             softBrakeMultipliers: normalizeSoftBrakeMultipliers(st.softBrakeMultipliers),
             softBrakeMinUnlocked: (st.softBrakeMinUnlocked !== undefined && st.softBrakeMinUnlocked !== null && Number.isFinite(Number(st.softBrakeMinUnlocked)))
                 ? Math.max(0, Math.min(20, Math.floor(Number(st.softBrakeMinUnlocked))))
@@ -2200,6 +2235,24 @@ function applyServerState(data) {
     const softBrakeEnabled = (typeof data.softBrakeEnabled === "boolean")
         ? data.softBrakeEnabled
         : DEFAULT_SOFT_BRAKE_ENABLED;
+    const softBrakeMode = (data.softBrakeMode === "slot" || data.softBrakeMode === "daily_range")
+        ? data.softBrakeMode
+        : DEFAULT_SOFT_BRAKE_MODE;
+    const dailyNewRangeMin = Number.isFinite(Number(data.dailyNewRangeMin))
+        ? Math.max(1, Math.min(50, Math.floor(Number(data.dailyNewRangeMin))))
+        : DEFAULT_DAILY_NEW_RANGE_MIN;
+    const dailyNewRangeMax = Number.isFinite(Number(data.dailyNewRangeMax))
+        ? Math.max(dailyNewRangeMin, Math.min(50, Math.floor(Number(data.dailyNewRangeMax))))
+        : DEFAULT_DAILY_NEW_RANGE_MAX;
+    const dailyNewTargetByPool = (data.dailyNewTargetByPool && typeof data.dailyNewTargetByPool === "object")
+        ? data.dailyNewTargetByPool
+        : { pool1: 5, pool2: 5, pool3: 5, pool4: 5, pool5: 5, xmas: 5 };
+    const dailyDay1Guard = Number.isFinite(Number(data.dailyDay1Guard))
+        ? Math.max(0, Math.min(40, Math.floor(Number(data.dailyDay1Guard))))
+        : DEFAULT_DAILY_DAY1_GUARD;
+    const dailyPostCapMult = Number.isFinite(Number(data.dailyPostCapMult))
+        ? Math.max(0.005, Math.min(1, Number(data.dailyPostCapMult)))
+        : DEFAULT_DAILY_POST_CAP_MULT;
     const softBrakeMultipliers = normalizeSoftBrakeMultipliers(data.softBrakeMultipliers);
     const softBrakeMinUnlocked = (data.softBrakeMinUnlocked !== undefined && data.softBrakeMinUnlocked !== null && Number.isFinite(Number(data.softBrakeMinUnlocked)))
         ? Math.max(0, Math.min(20, Math.floor(Number(data.softBrakeMinUnlocked))))
@@ -2340,8 +2393,14 @@ function applyServerState(data) {
         recycleByMember: normRecycle,
         dailyMilestoneEnabled: dailyMilestoneEnabled,
         softBrakeEnabled: softBrakeEnabled,
+        softBrakeMode: softBrakeMode,
         softBrakeMultipliers: softBrakeMultipliers,
         softBrakeMinUnlocked: softBrakeMinUnlocked,
+        dailyNewRangeMin: dailyNewRangeMin,
+        dailyNewRangeMax: dailyNewRangeMax,
+        dailyNewTargetByPool: dailyNewTargetByPool,
+        dailyDay1Guard: dailyDay1Guard,
+        dailyPostCapMult: dailyPostCapMult,
         dailyNewPityEnabled: dailyNewPityEnabled,
         dailyNewPityStartHour: dailyNewPityStartHour,
         dailyNewPityMaxWindow: dailyNewPityMaxWindow,
@@ -3373,12 +3432,50 @@ function getSlotNewCountForPool(poolId = activePoolId) {
     return 0;
 }
 
-// 無感控速：計算本時段該池的未解鎖卡平滑係數（倍率與開池保護皆由試算表管理選單即時同步，跨時段自動歸零）
+// 無感控速：支援「每日浮動範圍（做法二 A）」與「分時段平滑」雙模式（全由試算表管理選單即時同步）
 function getSoftBrakeUnownedMultiplier(poolId = activePoolId) {
     const enabled = (cloudState && typeof cloudState.softBrakeEnabled === "boolean")
         ? cloudState.softBrakeEnabled
         : DEFAULT_SOFT_BRAKE_ENABLED;
     if (!enabled) return 1.0;
+
+    const pid = normalizePoolId(poolId);
+    const mode = (cloudState && (cloudState.softBrakeMode === "slot" || cloudState.softBrakeMode === "daily_range"))
+        ? cloudState.softBrakeMode
+        : DEFAULT_SOFT_BRAKE_MODE;
+
+    if (mode === "daily_range") {
+        const day1Guard = (cloudState && cloudState.dailyDay1Guard !== undefined && cloudState.dailyDay1Guard !== null && Number.isFinite(Number(cloudState.dailyDay1Guard)))
+            ? Math.max(0, Math.min(40, Math.floor(Number(cloudState.dailyDay1Guard))))
+            : DEFAULT_DAILY_DAY1_GUARD;
+        if (day1Guard > 0) {
+            const pool = getDrawableCards(pid);
+            const dexObj = getPoolDex(pid);
+            let unlockedCount = 0;
+            for (let i = 0; i < pool.length; i++) {
+                if (findDexRecord(dexObj, pool[i].id)) unlockedCount++;
+            }
+            if (unlockedCount < day1Guard) return 1.0;
+        }
+        const todayStr = getActiveSlotInfo().date || getTaipeiNowParts().date;
+        const todayNew = (cloudState && cloudState.date === todayStr && cloudState.todayNewCountByPool)
+            ? Math.max(0, Math.floor(Number(cloudState.todayNewCountByPool[pid] || 0)) || 0)
+            : 0;
+        const rMin = (cloudState && Number.isFinite(Number(cloudState.dailyNewRangeMin))) ? Number(cloudState.dailyNewRangeMin) : DEFAULT_DAILY_NEW_RANGE_MIN;
+        const rMax = (cloudState && Number.isFinite(Number(cloudState.dailyNewRangeMax))) ? Number(cloudState.dailyNewRangeMax) : DEFAULT_DAILY_NEW_RANGE_MAX;
+        const rawTarget = (cloudState && cloudState.dailyNewTargetByPool && Number.isFinite(Number(cloudState.dailyNewTargetByPool[pid])))
+            ? Math.floor(Number(cloudState.dailyNewTargetByPool[pid]))
+            : Math.round((rMin + rMax) / 2);
+        const todayTarget = Math.max(1, rawTarget);
+        const postMult = (cloudState && Number.isFinite(Number(cloudState.dailyPostCapMult)))
+            ? Math.max(0.005, Math.min(1, Number(cloudState.dailyPostCapMult)))
+            : DEFAULT_DAILY_POST_CAP_MULT;
+
+        if (todayNew < todayTarget - 1) return 1.0;
+        if (todayNew === todayTarget - 1) return 0.6;
+        if (todayNew === todayTarget) return 0.15;
+        return postMult;
+    }
 
     const minGuard = (cloudState && cloudState.softBrakeMinUnlocked !== undefined && cloudState.softBrakeMinUnlocked !== null && Number.isFinite(Number(cloudState.softBrakeMinUnlocked)))
         ? Math.max(0, Math.min(20, Math.floor(Number(cloudState.softBrakeMinUnlocked))))
