@@ -991,6 +991,57 @@ const SITE_VERSION = "20261229_v04";
 .recycle-cancel-btn{padding:10px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e9d5ff;font-size:.88rem;font-weight:800;cursor:pointer}
 .recycle-ok-btn{padding:10px 14px;border-radius:14px;border:none;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;font-size:.88rem;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(190,18,60,.4)}
 .recycle-ok-btn:disabled,.recycle-cancel-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* ===== 第五彈・花箋密語（pool5 / body.pool-christmas）：舞台暗角＋深粉卡背描邊＋降過曝補丁 ===== */
+body.pool-christmas .gacha-stage {
+    position: relative;
+    overflow: hidden;
+}
+body.pool-christmas .gacha-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(46, 16, 32, 0.14) 0%, rgba(36, 12, 26, 0.42) 64%, rgba(24, 8, 18, 0.62) 100%);
+}
+body.pool-christmas .gacha-stage > * {
+    position: relative;
+    z-index: 2;
+}
+body.pool-christmas .single-card-back,
+body.pool-christmas .charge-card-3d {
+    border: 2px solid #db2777;
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px rgba(251, 207, 232, 0.72),
+        0 10px 24px rgba(131, 24, 67, 0.42),
+        0 0 18px rgba(219, 39, 119, 0.35);
+}
+body.pool-christmas .charge-card-wrap,
+body.pool-christmas .charge-card-3d,
+body.pool-christmas .charge-card-3d img {
+    filter: brightness(0.96) contrast(1.06);
+}
+body.pool-christmas .charge-card-wrap.climax .charge-card-3d,
+body.pool-christmas .charge-card-wrap.is-new-unlock .charge-card-3d {
+    border-color: #f472b6;
+    filter: brightness(1.18) contrast(1.08);
+    box-shadow:
+        0 0 0 2px rgba(190, 24, 93, 0.85),
+        0 0 22px rgba(219, 39, 119, 0.58),
+        0 14px 30px rgba(74, 4, 42, 0.52);
+}
+body.pool-christmas .flash-overlay.active {
+    opacity: 0.45;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 241, 242, 0.72) 0%, rgba(219, 39, 119, 0.28) 55%, transparent 82%);
+}
+body.pool-christmas .flash-overlay.is-new-flash.active {
+    opacity: 0.58;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.82) 0%, rgba(236, 72, 153, 0.34) 52%, transparent 85%);
+}
+
 </style>
 
 <div class="recycle-confirm-modal" id="recycleConfirmModal" onclick="if(event.target===this) closeRecycleConfirmModal()">
