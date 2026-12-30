@@ -3173,11 +3173,15 @@ function isPoolSelectableForDraw(poolId) {
 function getVisiblePoolSwitcherIds() {
     const allPools = ["pool1", "pool2", "pool3", "pool4", "pool5", "xmas"];
     const activeIncomplete = allPools.filter(id => isPoolSelectableForDraw(id));
-    if (activeIncomplete.length > 0) return activeIncomplete;
-    // 全系列皆已集滿時，保留最後一池作為提示畫面，避免上方切換列完全空白
-    const allowedPools = allPools.filter(id => isPoolAllowedNow(id));
-    if (allowedPools.length > 0) return [allowedPools[allowedPools.length - 1]];
-    return ["pool1"];
+    let result = activeIncomplete.length > 0 ? activeIncomplete.slice() : null;
+    if (!result) {
+        const allowedPools = allPools.filter(id => isPoolAllowedNow(id));
+        result = allowedPools.length > 0 ? [allowedPools[allowedPools.length - 1]] : ["pool1"];
+    }
+    if (isXmasPreviewMode() && !result.includes("xmas")) {
+        result.push("xmas");
+    }
+    return result;
 }
 
 function applyPoolTheme(poolId = activePoolId) {
@@ -3295,6 +3299,12 @@ function pickBestDefaultPoolId() {
 
 function autoSelectDefaultPool(isInitialLoad = false) {
     if (isSummoning || dragState) return;
+    if (isInitialLoad && isXmasPreviewMode()) {
+        activePoolId = "xmas";
+        dexModalPoolId = "xmas";
+        try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "xmas"); } catch (e) {}
+        return;
+    }
     const currentSelectable = isPoolSelectableForDraw(activePoolId) && hasDrawableCards(activePoolId) && !isPoolEffectivelyExhausted(activePoolId);
     if (!isInitialLoad && userManuallySelectedPool && currentSelectable) {
         return;
