@@ -992,32 +992,19 @@ const SITE_VERSION = "20261229_v04";
 .recycle-ok-btn{padding:10px 14px;border-radius:14px;border:none;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;font-size:.88rem;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(190,18,60,.4)}
 .recycle-ok-btn:disabled,.recycle-cancel-btn:disabled{opacity:.55;cursor:not-allowed}
 
-/* ===== 第五彈・花箋密語（pool5 / body.pool-floralletter）：舞台暗角＋深粉卡背描邊＋根治下拉／旋轉洗白補丁 ===== */
+/* ===== 第五彈・花箋密語（pool5 / body.pool-floralletter）：回歸粉嫩柔光背景＋深粉卡背描邊＋根治下拉／旋轉洗白補丁 ===== */
 body.pool-floralletter .gacha-stage {
     position: relative;
     overflow: hidden;
-}
-body.pool-floralletter .gacha-stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    background:
-        radial-gradient(circle at 50% 48%, rgba(44, 16, 28, 0.24) 0%, rgba(36, 12, 24, 0.50) 58%, rgba(22, 6, 16, 0.72) 100%);
-}
-body.pool-floralletter .gacha-stage > * {
-    position: relative;
-    z-index: 2;
 }
 body.pool-floralletter .single-card-back,
 body.pool-floralletter .charge-card-3d {
     border: 2.5px solid #db2777;
     border-radius: 14px;
     box-shadow:
-        0 0 0 1px rgba(251, 207, 232, 0.78),
-        0 12px 26px rgba(100, 14, 52, 0.52),
-        0 0 18px rgba(219, 39, 119, 0.38);
+        0 0 0 1px rgba(251, 207, 232, 0.85),
+        0 10px 22px rgba(154, 96, 105, 0.36),
+        0 0 16px rgba(236, 72, 153, 0.28);
 }
 body.pool-floralletter .single-card-back img,
 body.pool-floralletter .charge-card-3d img {
