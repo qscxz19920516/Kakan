@@ -2138,9 +2138,13 @@ function getDrawAvailability(nick) {
     if (!hasDrawableCards()) return { canDraw: false, mode: "none", reason: "POOL_EMPTY", extraCount: 0 };
     if (!cleanNick) return { canDraw: false, mode: "none", reason: "NO_NICK", extraCount: 0 };
 
+    const extraCount = getMemberExtraDraws(cleanNick);
+    if (normalizePoolId(activePoolId) === "xmas" && isXmasTestDrawMode()) {
+        return { canDraw: true, mode: extraCount > 0 ? "extra" : "slot", reason: "OK", extraCount, deviceLockedByOther: false, forceExtra: false };
+    }
+
     const slotPulled = hasPulledToday(cleanNick);
     const devRec = getDevicePullRecordToday();
-    const extraCount = getMemberExtraDraws(cleanNick);
     const deviceLockedByOther = Boolean(devRec && devRec.member !== cleanNick);
 
     if (!slotPulled && !devRec) {
@@ -2202,6 +2206,7 @@ function getVisibleDexCards(poolId = activePoolId) {
 
 function isFullDexCompleted(poolId = activePoolId) {
     const pid = normalizePoolId(poolId);
+    if (pid === "xmas" && isXmasTestDrawMode()) return false;
     const drawable = getDrawableCards(pid);
     if (drawable.length === 0) return false;
     const dexObj = getPoolDex(pid);
@@ -3083,6 +3088,16 @@ function isPool4EnabledNow() {
     return Boolean((cloudState && cloudState.pool4Enabled) || isPool4PreviewMode());
 }
 
+function isXmasTestDrawMode() {
+    try {
+        const sp = new URLSearchParams(window.location.search);
+        const v = sp.get("xmasdrawtest") || sp.get("testXmasDraw");
+        return v === "1" || v === "true";
+    } catch (e) {
+        return false;
+    }
+}
+
 function isXmasPreviewMode() {
     try {
         const sp = new URLSearchParams(window.location.search);
@@ -3159,6 +3174,7 @@ function isPoolDexTabAllowed(poolId) {
 
 function isPoolCompletedForOption(poolId) {
     const pid = normalizePoolId(poolId);
+    if (pid === "xmas" && isXmasTestDrawMode()) return false;
     if (!hasDrawableCards(pid)) return false;
     return isFullDexCompleted(pid);
 }
@@ -3178,7 +3194,7 @@ function getVisiblePoolSwitcherIds() {
         const allowedPools = allPools.filter(id => isPoolAllowedNow(id));
         result = allowedPools.length > 0 ? [allowedPools[allowedPools.length - 1]] : ["pool1"];
     }
-    if (isXmasPreviewMode() && !result.includes("xmas")) {
+    if ((isXmasPreviewMode() || isXmasTestDrawMode()) && !result.includes("xmas")) {
         result.push("xmas");
     }
     return result;
@@ -3299,7 +3315,7 @@ function pickBestDefaultPoolId() {
 
 function autoSelectDefaultPool(isInitialLoad = false) {
     if (isSummoning || dragState) return;
-    if (isInitialLoad && isXmasPreviewMode()) {
+    if (isInitialLoad && (isXmasPreviewMode() || isXmasTestDrawMode())) {
         activePoolId = "xmas";
         dexModalPoolId = "xmas";
         try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "xmas"); } catch (e) {}
@@ -5657,7 +5673,7 @@ const XMAS_GIFTBOX_ENGINE = (() => {
             e.stopPropagation();
             if (!canInteract) {
                 const winState = getXmasWindowState();
-                if (!isXmasDrawOpenNow()) {
+                if (!isXmasDrawOpenNow() && !isXmasTestDrawMode()) {
                     showToast(winState === "before"
                         ? "🎄 聖誕限定池僅限 12/21～12/27 開放抽取（圖鑑不限時間永久可看）！"
                         : "🎄 聖誕限定抽取期間（12/21～12/27）已結束，點右下角全圖鑑仍可永久欣賞喔！");
@@ -5779,8 +5795,9 @@ const XMAS_GIFTBOX_ENGINE = (() => {
         const sel = document.getElementById("memberSelect");
         const nick = sel ? String(sel.value || "").trim() : "";
         const winState = getXmasWindowState();
-        const isDrawOpen = isXmasDrawOpenNow();
-        const isPreview = isXmasPreviewMode() || Boolean(cloudState && cloudState.xmasTestBypass);
+        const isTestDraw = isXmasTestDrawMode();
+        const isDrawOpen = isXmasDrawOpenNow() || isTestDraw;
+        const isPreview = isXmasPreviewMode() || isTestDraw || Boolean(cloudState && cloudState.xmasTestBypass);
         const completed = isFullDexCompleted("xmas");
         const poolEmpty = !hasDrawableCards("xmas");
         const avail = getDrawAvailability(nick);
@@ -6211,7 +6228,7 @@ async function completeXmasGiftSummon(nick) {
     const targetPoolId = "xmas";
     const poolCfg = getPoolConfig(targetPoolId);
 
-    if (!isXmasDrawOpenNow()) {
+    if (!isXmasDrawOpenNow() && !isXmasTestDrawMode()) {
         mountGrandGate();
         refreshUI();
         const winState = getXmasWindowState();
@@ -6318,7 +6335,9 @@ async function completeXmasGiftSummon(nick) {
             titleEl.textContent = resolved.overrideTitle || buildRevealTitleByPool(targetPoolId, nick, finalChosen.name, isNewUnlock);
         }
         if (isNewUnlock && !isConflictExisting) {
-            showToast(`❄️ 恭喜【${nick}】解鎖聖誕限定全新圖鑑【${finalChosen.name}】！`, 3400);
+            showToast(isXmasTestDrawMode()
+            ? `🧪 測試抽卡完成：【${nick}】抽到【${finalChosen.name}】（記得視需要清理測試紀錄）`
+            : `❄️ 恭喜【${nick}】解鎖聖誕限定全新圖鑑【${finalChosen.name}】！`, 3400);
         }
     }, 420);
 }
@@ -6654,7 +6673,7 @@ function refreshUI() {
 
     const activeCfg = getPoolConfig(activePoolId);
     const avail = getDrawAvailability(nick);
-    const isXmasClosed = (activeCfg.id === "xmas" && !isXmasDrawOpenNow());
+    const isXmasClosed = (activeCfg.id === "xmas" && !isXmasDrawOpenNow() && !isXmasTestDrawMode());
     if (cloudSyncStatus === "syncing") {
         pill.className = 'quota-pill';
         pill.textContent = '⏳ 雲端同步中...';
