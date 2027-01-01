@@ -15,7 +15,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei","Rounded Mplus 1c",sans-serif}
-body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 100%);color:#f8f4ff;line-height:1.6;min-height:100vh;overflow-x:hidden;position:relative;padding-bottom:84px}
+html{overscroll-behavior-y:none}
+body{background:radial-gradient(circle at 50% 0%,#2d1b4e 0%,#160f26 55%,#0c0814 100%);color:#f8f4ff;line-height:1.6;min-height:100vh;overflow-x:hidden;overscroll-behavior-y:none;position:relative;padding-bottom:84px}
 .fx-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .star-mote{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(192,132,252,.75) 55%,transparent 100%);animation:twinkle linear infinite;opacity:0}
 @keyframes twinkle{0%{transform:translateY(100vh) scale(.4);opacity:0}18%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
@@ -568,7 +569,7 @@ body.pool-forest .reveal-meta.is-new-meta{color:#d4b679}
 
 /* 聖誕特殊彈（期間限定 12/21–12/27）：聖誕限定・星霜童話夜 主題切換 (body.pool-christmas) */
 body.pool-christmas{background:#0b1326;color:#f6f8ff}
-body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261231_v02") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
+body.pool-christmas::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(8,14,30,.64) 0%,rgba(14,20,42,.52) 45%,rgba(10,15,32,.76) 100%),radial-gradient(circle at 50% 24%,rgba(186,230,253,.14) 0%,rgba(253,224,171,.08) 38%,transparent 68%),url("聖誕背景.jpg?v=20261231_v04") center center/cover no-repeat;filter:saturate(.88) contrast(.94)}
 body.pool-christmas .star-mote{background:radial-gradient(circle,#ffffff 0%,rgba(224,242,254,.92) 48%,rgba(186,230,253,.35) 78%,transparent 100%);box-shadow:0 0 8px rgba(224,242,254,.65);animation-name:xmasSnowDrift}
 @keyframes xmasSnowDrift{0%{transform:translate3d(0,-12vh,0) scale(.65);opacity:0}12%{opacity:.85}50%{transform:translate3d(18px,46vh,0) scale(1);opacity:.82}88%{opacity:.72}100%{transform:translate3d(-14px,106vh,0) scale(.8);opacity:0}}
 body.pool-christmas .top-panel{background:rgba(13,22,44,.84);border-color:rgba(243,216,156,.52);box-shadow:0 12px 32px rgba(4,9,24,.58),inset 0 0 24px rgba(186,230,253,.08)}
@@ -634,7 +635,7 @@ body.pool-christmas .pool-tab{color:#dbeafe}
 
 /* 第五彈：花箋密語（暖陽野外野薔薇花原 × 奶油水彩花箋 × 珊瑚粉金；ID pool5）主題切換 (body.pool-floralletter) */
 body.pool-floralletter{background:#fdf6ee;color:#4a3338}
-body.pool-floralletter::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,250,244,.34) 0%,rgba(255,247,238,.26) 45%,rgba(252,240,232,.46) 100%),radial-gradient(circle at 50% 24%,rgba(255,255,255,.32) 0%,rgba(255,228,216,.14) 50%,transparent 75%),url("花箋密語背景.jpg?v=20261231_v02") center center/cover no-repeat}
+body.pool-floralletter::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,250,244,.34) 0%,rgba(255,247,238,.26) 45%,rgba(252,240,232,.46) 100%),radial-gradient(circle at 50% 24%,rgba(255,255,255,.32) 0%,rgba(255,228,216,.14) 50%,transparent 75%),url("花箋密語背景.jpg?v=20261231_v04") center center/cover no-repeat}
 body.pool-floralletter .star-mote{width:11px !important;height:8px !important;border-radius:14px 0 14px 0;background:linear-gradient(135deg,#fff5f7 0%,#ffb7c5 55%,#f6c278 100%);box-shadow:0 2px 8px rgba(232,126,144,.36);animation-name:floralPetalDrift}
 @keyframes floralPetalDrift{0%{transform:translate3d(-12px,-10vh,0) rotate(0deg) scale(.75);opacity:0}14%{opacity:.92}50%{transform:translate3d(26px,46vh,0) rotate(160deg) scale(1);opacity:.88}86%{opacity:.78}100%{transform:translate3d(-18px,106vh,0) rotate(330deg) scale(.85);opacity:0}}
 body.pool-floralletter .top-panel{background:rgba(255,251,246,.88);border-color:rgba(229,152,163,.62);box-shadow:0 10px 28px rgba(154,96,105,.16),inset 0 0 24px rgba(255,244,230,.65);color:#4a3338}
@@ -827,10 +828,10 @@ body.pool-floralletter .log-pool-tag.xmas{background:#ffe4e6;border-color:#fda4a
 .xmas-closed-dex-btn{margin-top:2px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#9f1239,#1d4ed8);color:#fff;padding:7px 15px;border-radius:999px;font-size:.8rem;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(159,18,57,.42);transition:.18s}
 .xmas-closed-dex-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 </style>
-<link rel="stylesheet" href="site-menu.css?v=20261231_v02">
+<link rel="stylesheet" href="site-menu.css?v=20261231_v04">
 <style>.topbar{margin-bottom:14px}</style>
 <script>
-const SITE_VERSION = "20261231_v02";
+const SITE_VERSION = "20261231_v04";
 (function(){
     const url = new URL(window.location.href);
     const verKey = "huajian_gacha_ver_checked";
@@ -858,8 +859,8 @@ const SITE_VERSION = "20261231_v02";
 <div class="flash-overlay" id="flashOverlay"></div>
 <div class="gacha-toast" id="gachaToast" role="status" aria-live="polite"></div>
 <div id="siteMenu"></div>
-<script src="site-menu.js?v=20261231_v02"></script>
-<script src="leaderboard-config.js?v=20261231_v02"></script>
+<script src="site-menu.js?v=20261231_v04"></script>
+<script src="leaderboard-config.js?v=20261231_v04"></script>
 
 <div class="wrap">
     <div class="top-panel">
@@ -1077,10 +1078,10 @@ body.pool-floralletter .flash-overlay.is-new-flash.active {
     </div>
 </div>
 
-<script src="menu-sync.js?v=20261231_v02"></script>
+<script src="menu-sync.js?v=20261231_v04"></script>
 <script>
 const DEFAULT_GACHA_API_URL = "https://script.google.com/macros/s/AKfycbzwTkb2na_1mfW8_jYIVqjgj6dsk7QeC67lHjLwJXgHvSvlu9T3J5nOIO7sFs5PSlsJ3A/exec";
-const GACHA_CARD_VER = "20261231_v02";
+const GACHA_CARD_VER = "20261231_v04";
 const ACTIVE_POOL_SESSION_KEY = "huajian_gacha_active_pool_v2";
 const MANUAL_POOL_SESSION_KEY = "huajian_gacha_manual_pool_v2";
 
@@ -3250,7 +3251,9 @@ function getVisiblePoolSwitcherIds() {
 function applyPoolTheme(poolId = activePoolId) {
     let pid = normalizePoolId(poolId);
     const switcherPools = getVisiblePoolSwitcherIds();
-    if (!switcherPools.includes(pid)) {
+    // 只有當目前卡池真的被關閉（!isPoolAllowedNow）或不在可用切換列時才退回；
+    // 同步／背景更新期間保留玩家所在卡池，避免因短暫空 dex/快取跳池
+    if (!isPoolAllowedNow(pid) && !switcherPools.includes(pid)) {
         pid = switcherPools[switcherPools.length - 1] || "pool1";
     }
     if (activePoolId !== pid) {
@@ -3368,8 +3371,12 @@ function autoSelectDefaultPool(isInitialLoad = false) {
         try { sessionStorage.setItem(ACTIVE_POOL_SESSION_KEY, "xmas"); } catch (e) {}
         return;
     }
+    // 非首次載入時，只要玩家曾手動選過卡池且該池仍開放，就絕對不要自動切走
+    if (!isInitialLoad && userManuallySelectedPool && isPoolAllowedNow(activePoolId)) {
+        return;
+    }
     const currentSelectable = isPoolSelectableForDraw(activePoolId) && hasDrawableCards(activePoolId) && !isPoolEffectivelyExhausted(activePoolId);
-    if (!isInitialLoad && userManuallySelectedPool && currentSelectable) {
+    if (currentSelectable || isPoolAllowedNow(activePoolId)) {
         return;
     }
     const bestPool = pickBestDefaultPoolId();
@@ -3545,7 +3552,11 @@ async function loadAllMembersStateOnInit(forceFresh = false) {
         }
     } finally {
         isInitialLoading = false;
-        applyPoolTheme(activePoolId);
+        if (userManuallySelectedPool && isPoolAllowedNow(activePoolId)) {
+            applyPoolTheme(activePoolId);
+        } else {
+            applyPoolTheme(activePoolId);
+        }
         if (!isSummoning && !dragState && !justRevealed) {
             mountGrandGate();
         }
@@ -4041,6 +4052,28 @@ function onMemberChange() {
     dragState = null;
     mountGrandGate();
     refreshUI();
+}
+
+// ★ iOS / LINE 內建瀏覽器觸控防護：脫離頁面最頂端（scrollY >= 2）＋ passive:false 攔截 touchmove，避免下拉開門被系統誤判成關閉視窗或下拉重整
+function nudgeAwayFromTopForIosDrag() {
+    try {
+        if (window.scrollY <= 0 && document.documentElement.scrollHeight > window.innerHeight + 2) {
+            window.scrollTo(0, 2);
+        }
+    } catch (e) {}
+}
+
+function attachIosDragTouchGuard(el, shouldInterceptFn) {
+    if (!el || el.dataset.iosTouchGuardBound === "1") return;
+    el.dataset.iosTouchGuardBound = "1";
+    el.addEventListener("touchstart", function() {
+        nudgeAwayFromTopForIosDrag();
+    }, { passive: true });
+    el.addEventListener("touchmove", function(e) {
+        if (typeof shouldInterceptFn !== "function" || shouldInterceptFn(e)) {
+            if (e.cancelable) e.preventDefault();
+        }
+    }, { passive: false });
 }
 
 function applyGateProgress(ratio, instant = false) {
@@ -4879,8 +4912,11 @@ const V9_PACK_ENGINE = (() => {
             return { lx, ly, rect };
         }
 
+        attachIosDragTouchGuard(wrapper, () => Boolean(isDragging));
+
         wrapper.addEventListener('pointerdown', (e) => {
             if (isOpened || isSummoning) return;
+            nudgeAwayFromTopForIosDrag();
             if (e.button !== undefined && e.button !== 0) return;
             unlockAudio();
 
@@ -5715,7 +5751,9 @@ const XMAS_GIFTBOX_ENGINE = (() => {
 
     function bindBowTailDrag(gripEl, side, canInteract, nick) {
         if (!gripEl) return;
+        attachIosDragTouchGuard(gripEl, () => Boolean(dragCtx) || Boolean(canInteract));
         gripEl.addEventListener("pointerdown", (e) => {
+            nudgeAwayFromTopForIosDrag();
             if (isSummoning || justRevealed) return;
             e.stopPropagation();
             if (!canInteract) {
@@ -6110,7 +6148,10 @@ function bindGateDragEvents() {
     const gate = document.getElementById('grandGate');
     if (!gate) return;
 
+    attachIosDragTouchGuard(gate, () => Boolean(dragState) || !gate.classList.contains('disabled'));
+
     gate.addEventListener('pointerdown', function(e) {
+        nudgeAwayFromTopForIosDrag();
         if (isSummoning) return;
         if (e.button !== undefined && e.button !== 0) return;
 
@@ -6163,6 +6204,7 @@ function bindGateDragEvents() {
 
     gate.addEventListener('pointermove', function(e) {
         if (!dragState || e.pointerId !== dragState.pointerId || isSummoning) return;
+        if (e.cancelable) e.preventDefault();
         const dy = Math.max(0, e.clientY - dragState.startY);
         const ratio = Math.min(1, dy / DRAG_MAX_PX);
         dragState.ratio = ratio;
@@ -7333,6 +7375,9 @@ document.addEventListener('keydown', function(e) {
 
 window.addEventListener('DOMContentLoaded', async function() {
     createStarMotes();
+    if (/\bLine\//i.test(navigator.userAgent || "")) {
+        setTimeout(nudgeAwayFromTopForIosDrag, 150);
+    }
     fetchClientIpOnce();
     pruneExpiredPendingSummons();
     hydrateCachedGachaCardsSync();
@@ -7377,15 +7422,19 @@ window.addEventListener('DOMContentLoaded', async function() {
                 justRevealed = false;
                 activeRevealMeta = null;
             }
+            const lockedPoolBeforeSync = activePoolId;
             await Promise.all([
                 loadGachaCardsFromGitHub(forceTree),
                 loadAllMembersStateOnInit(forceTree)
             ]);
             if (!isSummoning && !dragState) {
-                const prevPool = activePoolId;
-                autoSelectDefaultPool(false);
+                if (userManuallySelectedPool && isPoolAllowedNow(lockedPoolBeforeSync)) {
+                    activePoolId = lockedPoolBeforeSync;
+                } else {
+                    autoSelectDefaultPool(false);
+                }
                 applyPoolTheme(activePoolId);
-                if (shouldRemountGate || activePoolId !== prevPool) mountGrandGate();
+                if (shouldRemountGate) mountGrandGate();
                 refreshUI();
             }
         }
